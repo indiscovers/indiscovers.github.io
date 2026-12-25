@@ -5,6 +5,7 @@ const translations = {
     "homeLabel": "Indiscovers, beranda",
     "navLabel": "Navigasi utama",
     "languageLabel": "Pilihan bahasa",
+    "themeLabel": "Mode gelap",
     "aboutNav": "Tentang",
     "socialNav": "Media Sosial",
     "follow": "Ikuti",
@@ -32,6 +33,7 @@ const translations = {
     "homeLabel": "Indiscovers, home",
     "navLabel": "Main navigation",
     "languageLabel": "Language selection",
+    "themeLabel": "Dark mode",
     "aboutNav": "About",
     "socialNav": "Social Media",
     "follow": "Follow",
@@ -63,7 +65,7 @@ function setLanguage(lang) {
   document.querySelectorAll("[data-i18n]").forEach(el => {
     el.textContent = strings[el.dataset.i18n];
   });
-  for (const [suffix, attr] of [["aria", "aria-label"], ["alt", "alt"], ["content", "content"]]) {
+  for (const [suffix, attr] of [["aria", "aria-label"], ["alt", "alt"], ["content", "content"], ["title", "title"]]) {
     document.querySelectorAll("[data-i18n-" + suffix + "]").forEach(el => {
       const key = el.getAttribute("data-i18n-" + suffix);
       el.setAttribute(attr, strings[key]);
@@ -82,3 +84,37 @@ document.querySelectorAll(".language-switch button[data-lang]").forEach(button =
 });
 setLanguage(preferredLanguage);
 document.getElementById("year").textContent = new Date().getFullYear();
+
+const themeButton = document.querySelector(".theme-toggle");
+const themeMedia = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+let savedTheme;
+try { savedTheme = localStorage.getItem("indiscovers-theme"); } catch (_) {}
+if (savedTheme !== "dark" && savedTheme !== "light") savedTheme = null;
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const dark = theme === "dark";
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", dark ? "#101e2b" : "#f1efe8");
+  if (themeButton) themeButton.setAttribute("aria-pressed", String(dark));
+}
+
+applyTheme(savedTheme || (themeMedia && themeMedia.matches ? "dark" : "light"));
+if (themeButton) {
+  themeButton.hidden = false;
+  themeButton.addEventListener("click", () => {
+    savedTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("indiscovers-theme", savedTheme); } catch (_) {}
+    applyTheme(savedTheme);
+  });
+}
+if (themeMedia && themeMedia.addEventListener) {
+  themeMedia.addEventListener("change", event => {
+    if (!savedTheme) applyTheme(event.matches ? "dark" : "light");
+  });
+}
+window.addEventListener("storage", event => {
+  if (event.key !== "indiscovers-theme") return;
+  savedTheme = event.newValue === "dark" || event.newValue === "light" ? event.newValue : null;
+  applyTheme(savedTheme || (themeMedia && themeMedia.matches ? "dark" : "light"));
+});
