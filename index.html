@@ -4,16 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f1efe8">
+<script>
+(function () {
+  let theme;
+  try { theme = localStorage.getItem("indiscovers-theme"); } catch (_) {}
+  if (theme !== "light" && theme !== "dark") {
+    theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.dataset.theme = theme;
+})();
+</script>
 <meta name="description" data-i18n-content="description" content="Indiscovers adalah ruang untuk mengenal game menarik dan mengikuti informasi seputar dunia gaming.">
 <title>Indiscovers — Game Content Creator</title>
 <link rel="icon" href="logo.png" type="image/png">
-<link rel="stylesheet" href="style.css?v=spacing-1">
+<link rel="stylesheet" href="style.css?v=blue-dark-1">
 </head>
 <body>
 <header class="header wrap">
 <a class="brand" href="#home" aria-label="Indiscovers, beranda" data-i18n-aria="homeLabel"><img src="logo.png" alt="" width="38" height="38"><span>indiscovers<span class="dot">.</span></span></a>
 <nav aria-label="Navigasi utama" data-i18n-aria="navLabel"><a href="#about" data-i18n="aboutNav">Tentang</a><a href="#social" data-i18n="socialNav">Media Sosial</a></nav>
 <div class="language-switch" role="group" aria-label="Pilihan bahasa" data-i18n-aria="languageLabel"><button type="button" data-lang="id" aria-pressed="true" lang="id" aria-label="Bahasa Indonesia">ID</button><button type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button></div>
+<button class="theme-toggle" type="button" aria-label="Mode gelap" data-i18n-aria="themeLabel" data-i18n-title="themeLabel" title="Mode gelap" aria-pressed="false" hidden>
+<svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14z"/></svg>
+<svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg>
+</button>
 <a class="nav-cta" href="#social"><span data-i18n="follow">Ikuti</span> <span aria-hidden="true">↗</span></a>
 </header>
 <main id="home">
@@ -46,7 +60,7 @@
 </section>
 </main>
 <footer class="footer wrap"><a class="brand" href="#home"><img src="logo.png" alt="" width="26" height="26"><span>indiscovers<span class="dot">.</span></span></a><span>© <span id="year"></span> Indiscovers</span><a href="#home"><span data-i18n="backTop">Kembali ke atas</span> ↑</a></footer>
-<script src="config.js?v=media-sosial-1"></script>
+<script src="config.js?v=blue-dark-1"></script>
 </body>
 </html>
 
