@@ -158,3 +158,12 @@ button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
   .hero-copy,.interactive-art,.reveal-in{animation:none!important}
   .interactive-art.art-moving .landscape{transform:none}
 }
+
+/* Keep navigation visible while scrolling. */
+.header-shell{position:sticky;top:0;z-index:20;background:var(--bg);transition:background-color .28s ease,box-shadow .28s ease,backdrop-filter .28s ease}
+.header-shell.is-scrolled{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 5px 20px #203b4d1a}
+[data-theme="dark"] .header-shell.is-scrolled{box-shadow:0 5px 20px #0004}
+html{scroll-padding-top:104px}
+@media(max-width:850px){html{scroll-padding-top:88px}}
+@media(max-width:640px){html{scroll-padding-top:80px}}
+@media(prefers-reduced-motion:reduce){.header-shell{transition:none}}

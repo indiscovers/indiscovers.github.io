@@ -40,8 +40,21 @@ function ThemeIcon() {
 
 function Header({ t, language, setLanguage, theme, setTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 12);
+  useEffect(() => {
+    let previous = window.scrollY > 12;
+    const onScroll = () => {
+      const next = window.scrollY > 12;
+      if (next !== previous) {
+        previous = next;
+        setScrolled(next);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   const links = [['about', 'aboutNav'], ['social', 'socialNav'], ['contact', 'contactNav']];
-  return <header className="header wrap">
+  return <div className={`header-shell${scrolled ? ' is-scrolled' : ''}`}><header className="header wrap">
     <a className="brand" href="#home" aria-label={t.homeLabel}>
       <img src={asset('logo.png')} alt="" width="38" height="38" />
       <span>indiscovers<span className="dot">.</span></span>
@@ -62,7 +75,7 @@ function Header({ t, language, setLanguage, theme, setTheme }) {
     <nav id="mobile-navigation" className="mobile-nav" aria-label={t.navLabel} hidden={!menuOpen}>
       {links.map(([id, key]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{t[key]}</a>)}
     </nav>
-  </header>;
+  </header></div>;
 }
 
 function InteractiveArt({ alt }) {
