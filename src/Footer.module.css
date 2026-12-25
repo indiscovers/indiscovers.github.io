@@ -1,0 +1,5 @@
+.footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:24px;color:var(--muted);font-size:13px}
+.footer a:hover{color:var(--lime)}
+.footer a:first-child{font-size:19px;color:var(--text);letter-spacing:-1px;gap:7px}
+@media(max-width:640px){.footer{flex-wrap:wrap}}
+
