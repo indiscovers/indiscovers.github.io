@@ -12,7 +12,7 @@ nav{margin-left:auto;display:flex;gap:32px;font-size:14px;font-weight:600;color:
 nav a:hover,.text-link:hover,.footer a:hover{color:var(--lime)}
 .nav-cta{border:1px solid #a8b4ba;border-radius:7px;padding:10px 16px;font-size:14px;font-weight:700}
 .nav-cta span[aria-hidden]{color:var(--lime);margin-left:8px}
-.hero{display:grid;grid-template-columns:1fr 1.08fr;gap:48px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero{display:grid;grid-template-columns:1fr 1.08fr;gap:48px;align-items:center;padding-top:32px;padding-bottom:32px}
 .hero-copy{padding-block:24px}
 .eyebrow,.index,.art-top,.art-bottom{font-family:"Consolas","Courier New",monospace;font-size:12px;font-weight:700;letter-spacing:1.4px}
 .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--lime);border:1px solid #b2bfc4;background:#e1e6e5;border-radius:4px;padding:8px 11px}
@@ -36,7 +36,7 @@ h1 em{font-style:normal;color:var(--lime)}
 .art-top i{width:6px;height:6px}
 .art-bottom{bottom:16px;left:16px;padding:8px 10px;gap:8px}
 .cross{color:var(--lime);font-size:16px}
-.about{border-top:1px solid var(--line);padding-top:27px;padding-bottom:50px}
+.about{border-top:1px solid var(--line);padding-top:18px;padding-bottom:50px}
 .section-head{display:flex;align-items:center;gap:18px;margin-bottom:24px}
 .index{color:var(--lime);white-space:nowrap}
 .rule{height:1px;background:var(--line);flex:1}
@@ -57,9 +57,9 @@ h2{font-size:clamp(32px,3.5vw,52px);line-height:1.08;letter-spacing:-.055em;font
 .arrow{margin-left:auto;color:var(--lime);font-size:21px}
 .footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:24px;color:var(--muted);font-size:13px}
 .footer .brand{font-size:19px;color:var(--text);letter-spacing:-1px;gap:7px}
-@media(min-width:1500px){.hero{padding-top:76px;padding-bottom:80px}}
+@media(min-width:1500px){.hero{padding-top:40px;padding-bottom:36px}}
 @media(max-width:850px){.wrap{width:calc(100% - 48px)}.hero{gap:26px}.header{height:72px}h1{font-size:clamp(46px,7vw,65px)}.hero-copy p,.about-grid p{font-size:16px}.actions{gap:14px}.art-top{top:9px;left:9px;right:9px}.art-bottom{bottom:9px;left:9px}}
-@media(max-width:640px){.wrap{width:calc(100% - 36px)}.header{gap:12px;height:66px}.brand{font-size:22px;gap:8px}.brand img{width:32px;height:32px}nav{display:none}.nav-cta{margin-left:auto}.hero{grid-template-columns:1fr;gap:20px;padding-top:28px;padding-bottom:32px}.hero-copy{padding:0}h1{font-size:clamp(54px,13vw,80px);margin:19px 0 16px}.actions{margin-top:22px}.art{aspect-ratio:1.25}.about{padding-bottom:30px}.about-grid,.cards{grid-template-columns:1fr;gap:15px}.section-head{margin-bottom:18px}.footer{flex-wrap:wrap}.social{padding-bottom:28px}}
+@media(max-width:640px){.wrap{width:calc(100% - 36px)}.header{gap:12px;height:66px}.brand{font-size:22px;gap:8px}.brand img{width:32px;height:32px}nav{display:none}.nav-cta{margin-left:auto}.hero{grid-template-columns:1fr;gap:20px;padding-top:20px;padding-bottom:24px}.hero-copy{padding:0}h1{font-size:clamp(54px,13vw,80px);margin:19px 0 16px}.actions{margin-top:22px}.art{aspect-ratio:1.25}.about{padding-bottom:30px}.about-grid,.cards{grid-template-columns:1fr;gap:15px}.section-head{margin-bottom:18px}.footer{flex-wrap:wrap}.social{padding-bottom:28px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 
 /* Palet Indiscovers */
