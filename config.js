@@ -10,6 +10,9 @@ const translations = {
     "contactIndex": "03 / KONTAK",
     "contactHeading": "Hubungi Indiscovers.",
     "contactText": "Punya pertanyaan atau ingin bekerja sama? Kirim email ke Indiscovers.",
+    "copyEmail": "Salin email",
+    "copySuccess": "Email berhasil disalin.",
+    "copyManual": "Email dipilih. Salin secara manual.",
     "aboutNav": "Tentang",
     "socialNav": "Media Sosial",
     "follow": "Ikuti",
@@ -42,6 +45,9 @@ const translations = {
     "contactIndex": "03 / CONTACT",
     "contactHeading": "Contact Indiscovers.",
     "contactText": "Have a question or interested in collaborating? Send Indiscovers an email.",
+    "copyEmail": "Copy email",
+    "copySuccess": "Email copied.",
+    "copyManual": "Email selected. Copy it manually.",
     "aboutNav": "About",
     "socialNav": "Social Media",
     "follow": "Follow",
@@ -69,6 +75,8 @@ const translations = {
 function setLanguage(lang) {
   if (!Object.prototype.hasOwnProperty.call(translations, lang)) lang = "id";
   const strings = translations[lang];
+  const copyStatus = document.querySelector('.copy-status');
+  if (copyStatus) copyStatus.textContent = '';
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach(el => {
     el.textContent = strings[el.dataset.i18n];
@@ -126,3 +134,40 @@ window.addEventListener("storage", event => {
   savedTheme = event.newValue === "dark" || event.newValue === "light" ? event.newValue : null;
   applyTheme(savedTheme || (themeMedia && themeMedia.matches ? "dark" : "light"));
 });
+
+const copyButton = document.querySelector(".copy-email");
+const emailAddress = document.getElementById("contact-address");
+const copyStatus = document.querySelector(".copy-status");
+if (copyButton && emailAddress && copyStatus) {
+  copyButton.hidden = false;
+  copyButton.addEventListener("click", async () => {
+    const email = emailAddress.textContent.trim();
+    let copied = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(email);
+        copied = true;
+      }
+    } catch (_) {}
+    if (!copied) {
+      const field = document.createElement("textarea");
+      field.value = email;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      try { copied = document.execCommand("copy"); } catch (_) {}
+      field.remove();
+      copyButton.focus();
+    }
+    if (!copied) {
+      const range = document.createRange();
+      range.selectNodeContents(emailAddress);
+      const selection = window.getSelection();
+      if (selection) { selection.removeAllRanges(); selection.addRange(range); }
+    }
+    const strings = translations[document.documentElement.lang] || translations.id;
+    copyStatus.textContent = copied ? strings.copySuccess : strings.copyManual;
+  });
+}

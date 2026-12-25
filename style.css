@@ -123,3 +123,13 @@ h1 em{color:#426b83}
 .art{aspect-ratio:1}
 .landscape{object-fit:contain}
 @media(max-width:640px){.art{aspect-ratio:1}}
+
+.contact-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+.copy-email{display:inline-flex;align-items:center;gap:8px;padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.copy-email[hidden]{display:none}
+.copy-email svg{width:19px;height:19px;flex:none}
+.copy-email:hover{border-color:var(--lime)}
+.copy-email:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.copy-status{flex-basis:100%;text-align:right;color:var(--muted);font-size:14px}
+.copy-status:empty{display:none}
+@media(max-width:640px){.contact-actions{justify-content:flex-start}.copy-status{text-align:left}}
