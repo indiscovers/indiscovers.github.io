@@ -27,7 +27,7 @@ content:
       - name: image
         label: Thumbnail (opsional)
         type: image
-        description: Gunakan gambar horizontal dengan fokus di tengah.
+        description: Gunakan gambar vertikal 9:16, misalnya 1080 × 1920 px.
   - name: x
     label: Konten terbaru · X
     type: file
@@ -52,4 +52,4 @@ content:
       - name: image
         label: Thumbnail (opsional)
         type: image
-        description: Gunakan gambar horizontal dengan fokus di tengah.
+        description: Gunakan gambar horizontal 16:9, misalnya 1920 × 1080 px.
