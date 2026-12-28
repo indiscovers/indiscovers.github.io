@@ -32,3 +32,19 @@
   .mobileNav a{padding:11px 12px;font-size:14px;font-weight:600}
 }
 
+/* Keep the space reserved for the header constant throughout the transition. */
+.shell{--shrink:0px;margin-bottom:var(--shrink);transition:margin-bottom .24s ease,background-color .24s ease,box-shadow .24s ease,backdrop-filter .24s ease}
+.header{height:calc(88px - var(--shrink));transition:height .24s ease}
+.scrolled{--shrink:18px}
+.desktopNav{position:relative;white-space:nowrap}
+.desktopNav a{transition:color .18s ease}
+.desktopNav a[aria-current]{color:var(--lime)}
+.underline{pointer-events:none;position:absolute;left:0;bottom:-8px;height:3px;border-radius:3px;background:var(--lime);width:var(--width,0px);transform:translateX(var(--left,0px));opacity:0;transition:transform .28s cubic-bezier(.2,.7,.2,1),width .24s ease,opacity .16s ease}
+.desktopNav a[aria-current]~.underline{opacity:1}
+.progress{position:absolute;bottom:0;left:0;width:100%;height:2px;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--lime),#69a7cd);pointer-events:none}
+.mobileNav a[aria-current]{background:var(--panel);color:var(--lime);box-shadow:inset 3px 0 var(--lime);border-radius:5px}
+@media(max-width:850px){.header{height:calc(72px - var(--shrink))}.scrolled{--shrink:10px}}
+@media(max-width:780px){.cta{display:none}}
+@media(max-width:700px){.header,.desktopNav{gap:9px}.desktopNav{font-size:13px}}
+@media(max-width:640px){.header{height:calc(66px - var(--shrink));gap:8px}.scrolled{--shrink:8px}}
+@media(max-width:360px){.header{gap:5px}.languageSwitch button{padding:6px 4px}}
