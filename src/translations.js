@@ -1,6 +1,6 @@
 export const translations = {
   "id": {
-    "description": "Indiscovers adalah ruang untuk mengenal game menarik dan mengikuti informasi seputar dunia gaming.",
+    "description": "Kenali game indie dan game menarik lainnya bersama Indiscovers. Temukan info game di TikTok dan X, atau hubungi Indiscovers untuk kolaborasi.",
     "homeLabel": "Indiscovers, beranda",
     "navLabel": "Navigasi utama",
     "languageLabel": "Pilihan bahasa",
@@ -18,9 +18,7 @@ export const translations = {
     "intro": "Halo, aku Indiscovers! Aku senang mengenalkan game indie maupun game lain yang menarik, serta berbagi informasi seru tentang game tersebut.",
     "followBrand": "Ikuti Indiscovers",
     "meet": "Kenalan dulu",
-    "artAlt": "Indiscovers logo in a pixel art platformer scene",
-    "worldPreview": "PRATINJAU DUNIA",
-    "indieWorlds": "DUNIA INDIE",
+    "artAlt": "Logo Indiscovers dalam adegan game platformer pixel art",
     "aboutIndex": "01 / TENTANG",
     "aboutHeading": "Kenalan dengan",
     "aboutText": "Indiscovers adalah ruangku untuk berbagi hal-hal menarik seputar game. Aku senang mengenalkan game indie, membahas game lain yang menurutku menarik, dan sesekali berbagi kabar atau informasi seru dari dunia gaming.",
@@ -29,10 +27,16 @@ export const translations = {
     "socialText": "Ikuti akun media sosial Indiscovers.",
     "tiktok": "Kunjungi profil TikTok",
     "twitter": "Kunjungi profil di X",
-    "backTop": "Kembali ke atas"
+    "backTop": "Kembali ke atas",
+    "lightMode": "Aktifkan mode terang",
+    "copyEmail": "Salin email",
+    "copied": "Email berhasil disalin.",
+    "manual": "Email dipilih. Salin secara manual.",
+    "openMenu": "Buka navigasi",
+    "closeMenu": "Tutup navigasi"
   },
   "en": {
-    "description": "Indiscovers is a space to discover interesting games and keep up with news from the world of gaming.",
+    "description": "Discover indie games and other interesting titles with Indiscovers. Find game updates on TikTok and X or get in touch for collaborations.",
     "homeLabel": "Indiscovers, home",
     "navLabel": "Main navigation",
     "languageLabel": "Language selection",
@@ -50,9 +54,7 @@ export const translations = {
     "intro": "Hi, I'm Indiscovers! I love introducing indie games and other games I find interesting, and sharing fun information about them.",
     "followBrand": "Follow Indiscovers",
     "meet": "Learn more",
-    "artAlt": "Pixel art illustration of an indie game world with mountains, forests, and a cabin at sunset",
-    "worldPreview": "WORLD PREVIEW",
-    "indieWorlds": "INDIE WORLDS",
+    "artAlt": "Indiscovers logo in a pixel art platformer scene",
     "aboutIndex": "01 / ABOUT",
     "aboutHeading": "Meet",
     "aboutText": "Indiscovers is my space to share interesting things about games. I enjoy introducing indie games, discussing other games I find interesting, and occasionally sharing news and fun information from the gaming world.",
@@ -61,8 +63,12 @@ export const translations = {
     "socialText": "Follow Indiscovers on social media.",
     "tiktok": "Visit the TikTok profile",
     "twitter": "Visit the profile on X",
-    "backTop": "Back to top"
+    "backTop": "Back to top",
+    "lightMode": "Enable light mode",
+    "copyEmail": "Copy email",
+    "copied": "Email copied.",
+    "manual": "Email selected. Copy it manually.",
+    "openMenu": "Open navigation",
+    "closeMenu": "Close navigation"
   }
 };
-
-

@@ -15,10 +15,12 @@ Buka alamat yang ditampilkan Vite. Untuk membuat build produksi, jalankan `npm r
 
 ## Struktur
 
-- `src/main.jsx` berisi komponen React dan interaksi.
+- `src/main.jsx` memuat `src/App.jsx`. Komponen dan hook ada di `src/components` dan `src/hooks`.
 - `src/translations.js` berisi teks Indonesia dan Inggris.
-- `src/style.css` berisi gaya dan tema.
+- `src/global.css` dan `src/*.module.css` berisi gaya dan tema.
 - `public/assets` berisi logo dan ilustrasi.
+
+Metadata pencarian dan kartu sosial ada di `index.html`. Saat mengganti domain, perbarui juga `public/robots.txt` dan `public/sitemap.xml`.
 
 ## GitHub Pages
 
