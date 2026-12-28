@@ -8,8 +8,14 @@
 .platform{display:grid;gap:3px}
 .platform strong{font-size:19px;letter-spacing:-.5px}
 .platform small{color:var(--muted);font-size:14px}
-.visit{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650;color:var(--lime)}
-.visit span{font-size:20px;transition:transform .2s}
+.visit{
+  margin-left:auto;display:inline-flex;align-items:center;justify-content:center;flex:none;
+  gap:7px;padding:0 16px;min-height:40px;border-radius:9px;
+  background:var(--lime);color:var(--bg);font-size:14px;font-weight:700;
+  transition:background .2s;
+}
+.visit span{font-size:18px;line-height:1;transition:transform .2s}
+.profile:is(:hover,:focus-visible) .visit{background:var(--text)}
 .card:focus-within,.card:hover{border-color:var(--lime)}
 .profile:is(:hover,:focus-visible) .visit span{transform:translate(2px,-2px)}
 .profile:is(:hover,:focus-visible) .icon{background:#101820;color:white}
@@ -25,7 +31,7 @@
 .pick div{min-width:0;overflow-wrap:anywhere}
 .pick span{display:inline-block;margin-top:9px;font-weight:650;font-size:14px;color:var(--lime)}
 @media(max-width:960px){.cards{grid-template-columns:1fr}.pick img{height:150px}}
-@media(max-width:640px){.social{padding-bottom:28px}.cards{gap:14px}.profile{padding:15px;gap:10px}.icon{width:40px;height:40px}.platform strong{font-size:16px}.platform small,.visit{font-size:12px}.visit{gap:4px}.pick{margin:0 15px;padding:14px 0;gap:12px}.pick img{height:auto}
+@media(max-width:640px){.social{padding-bottom:28px}.cards{gap:14px}.profile{padding:15px;gap:10px}.icon{width:40px;height:40px}.platform strong{font-size:16px}.platform small,.visit{font-size:12px}.visit{gap:4px;padding:0 12px;min-height:36px}.pick{margin:0 15px;padding:14px 0;gap:12px}.pick img{height:auto}
 [data-platform="tiktok"] .pick img{width:min(29%,90px)}
 [data-platform="twitter"] .pick img{width:min(46%,240px)}.pick small{font-size:10px;letter-spacing:.5px}}
-@media(max-width:360px){.visit{font-size:0}.pick h3{font-size:14px}}
+@media(max-width:360px){.profile{padding-inline:10px;gap:7px}.visit{padding:0 9px}.pick h3{font-size:14px}}
