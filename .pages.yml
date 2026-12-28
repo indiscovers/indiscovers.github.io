@@ -3,6 +3,45 @@ media:
   output: /uploads
 
 content:
+  - name: descriptions
+    label: Deskripsi Website
+    type: file
+    path: src/content/descriptions.json
+    fields:
+      - name: id
+        label: Bahasa Indonesia
+        type: object
+        required: true
+        fields:
+          - name: intro
+            label: Banner
+            type: text
+            required: true
+          - name: aboutText
+            label: Tentang
+            type: text
+            required: true
+          - name: contactText
+            label: Kontak
+            type: text
+            required: true
+      - name: en
+        label: Bahasa Inggris
+        type: object
+        required: true
+        fields:
+          - name: intro
+            label: Banner
+            type: text
+            required: true
+          - name: aboutText
+            label: Tentang
+            type: text
+            required: true
+          - name: contactText
+            label: Kontak
+            type: text
+            required: true
   - name: tiktok
     label: Konten terbaru · TikTok
     type: file

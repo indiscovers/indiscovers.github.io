@@ -12,14 +12,16 @@ export default function App() {
   const preferences = usePreferences();
   const t = translations[preferences.language];
   useReveal();
-  return <div id="home">
-    <Header t={t} {...preferences} />
-    <main>
-      <Hero t={t} />
-      <About t={t} />
-      <Social t={t} language={preferences.language} />
-      <Contact t={t} />
-    </main>
-    <Footer t={t} />
-  </div>;
+  return (
+    <div id="home">
+      <Header t={t} {...preferences} />
+      <main>
+        <Hero t={t} />
+        <About t={t} />
+        <Social t={t} language={preferences.language} />
+        <Contact t={t} />
+      </main>
+      <Footer t={t} />
+    </div>
+  );
 }
