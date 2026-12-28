@@ -38,3 +38,7 @@ Halaman ini mencakup Tentang, Media Sosial, Kontak, pilihan bahasa, tema gelap, 
 Setiap platform memuat maksimal tiga entri termasuk yang disembunyikan. Urutkan dari yang terbaru. Saat penuh, ganti atau hapus satu entri sebelum menambah konten baru. Navigasi muncul jika sedikitnya dua entri ditampilkan. Pengunjung dapat memakai tombol, titik, tombol panah keyboard, atau geser horizontal. Tidak ada pemutaran otomatis. Matikan sakelar untuk menyembunyikannya tanpa menghilangkan tautan profil. Isian dan gambar tersimpan di repo publik meskipun disembunyikan. Jangan unggah materi rahasia.
 
 Konfigurasi ada di `.pages.yml`, data di `src/content/`, dan gambar di `public/uploads/`. Tidak ada sinkronisasi otomatis dengan TikTok atau X.
+
+## Deskripsi Website
+
+Di Pages CMS, buka **Deskripsi Website**. Pilih **Bahasa Indonesia** atau **Bahasa Inggris** dan edit teks Banner, Tentang, atau Kontak. Isi kedua bahasa secara terpisah. Baris baru akan tampil di halaman. Simpan, lalu tunggu deployment dari branch main selesai. Data tersimpan di src/content/descriptions.json.

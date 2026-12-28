@@ -1,9 +1,12 @@
+import ContactForm from './ContactForm.jsx';
+import Icon from './Icon.jsx';
 import { useRef, useEffect, useState } from 'react';
 import { cx } from '../utils.js';
 import SectionHead from './SectionHead.jsx';
 import layout from '../Layout.module.css';
 import contact from '../Contact.module.css';
 
+const email = 'indiscovers@gmail.com';
 export default function Contact({ t }) {
   const [feedback, setFeedback] = useState('');
   const address = useRef(null);
@@ -13,41 +16,41 @@ export default function Contact({ t }) {
     return () => clearTimeout(timer);
   }, [feedback]);
   const copyEmail = async () => {
-    let copied = false;
     try {
-      if (navigator.clipboard) {
-        await navigator.clipboard.writeText('indiscovers@gmail.com');
-        copied = true;
+      await navigator.clipboard.writeText(email);
+      setFeedback('copied');
+      return;
+    } catch {
+      if (address.current) {
+        const range = document.createRange();
+        range.selectNodeContents(address.current);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
       }
-    } catch {}
-    if (!copied) {
-      const field = document.createElement('textarea');
-      field.value = 'indiscovers@gmail.com';
-      field.style.position = 'fixed';
-      field.style.opacity = '0';
-      document.body.appendChild(field);
-      field.select();
-      try { copied = document.execCommand('copy'); } catch {}
-      field.remove();
+      setFeedback('manual');
     }
-    if (!copied && address.current) {
-      const range = document.createRange();
-      range.selectNodeContents(address.current);
-      const selection = window.getSelection();
-      selection?.removeAllRanges();
-      selection?.addRange(range);
-    }
-    setFeedback(copied ? 'copied' : 'manual');
   };
-  return <section id="contact" className={cx(contact.contact, layout.wrap)} data-reveal>
-    <SectionHead>{t.contactIndex}</SectionHead>
-    <div className={contact.panel}>
-      <div><h2>{t.contactHeading}</h2><p>{t.contactText}</p></div>
-      <div className={contact.actions}>
-        <a className={contact.email} href="mailto:indiscovers@gmail.com"><span ref={address}>indiscovers@gmail.com</span><span aria-hidden="true">↗</span></a>
-        <button className={contact.copy} type="button" onClick={copyEmail}>{t.copyEmail}</button>
-        <span className={contact.feedback} role="status" aria-live="polite">{feedback ? t[feedback] : ''}</span>
+  return (
+    <section id="contact" className={cx(contact.contact, layout.wrap)} data-reveal>
+      <SectionHead>{t.contactIndex}</SectionHead>
+      <div className={contact.panel}>
+        <div className={contact.info}>
+          <h2>{t.contactHeading}</h2>
+          <p>{t.contactText}</p>
+          <div className={contact.label}>Email</div>
+          <div className={contact.email}>
+            <a href={'mailto:' + email} ref={address}>
+              {email}
+            </a>
+            <button type="button" title={t.copyEmail} aria-label={t.copyEmail} onClick={copyEmail}>
+              <Icon name={feedback === 'copied' ? 'check' : 'copy'} size={20} />
+            </button>
+            <span role="status">{feedback ? t[feedback] : ''}</span>
+          </div>
+        </div>
+        <ContactForm t={t} />
       </div>
-    </div>
-  </section>;
+    </section>
+  );
 }
