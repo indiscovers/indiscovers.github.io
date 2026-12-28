@@ -51,13 +51,7 @@ export default function Hero({ t }) {
       <section className={hero.hero} aria-labelledby="hero-title">
         <div className={hero.copy}>
           <div className={hero.eyebrow}>
-            <img
-              src={asset('hearts.svg')}
-              width="46"
-              height="14"
-              style={{ height: 'auto' }}
-              alt=""
-            />
+            <img src={asset('hearts.svg')} width="46" height="14" alt="" />
             GAME CONTENT CREATOR
           </div>
           <h1 id="hero-title">

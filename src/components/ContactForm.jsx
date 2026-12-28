@@ -1,17 +1,28 @@
 import { useState } from 'react';
 import { useSubmit } from '@formspree/react';
+import { formId } from '../contact.js';
 import Icon from './Icon.jsx';
 import contact from '../Contact.module.css';
 export default function ContactForm({ t }) {
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState('');
-  const submit = useSubmit('xqpbnlpl');
+  const submit = useSubmit(formId);
   const pending = status === 'sending';
   async function send(event) {
     event.preventDefault();
     if (pending || !message.trim()) return;
     const form = event.currentTarget;
     const data = new FormData(form);
+    for (const field of ['name', 'email', 'message']) {
+      const input = form.elements.namedItem(field);
+      const value = input.value.trim();
+      if (!value || value.length > input.maxLength || !input.checkValidity()) {
+        setStatus('invalidForm');
+        input.focus();
+        return;
+      }
+      data.set(field, value);
+    }
     setStatus('sending');
     try {
       const result = await submit(data);
@@ -52,6 +63,7 @@ export default function ContactForm({ t }) {
           name="email"
           readOnly={pending}
           type="email"
+          maxLength={254}
           autoComplete="email"
           required
           placeholder={t.emailHint}

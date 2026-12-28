@@ -23,6 +23,7 @@
   margin-bottom: 18px;
 }
 .eyebrow img {
+  height: auto;
   width: 72px;
   image-rendering: pixelated;
 }
