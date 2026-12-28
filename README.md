@@ -27,3 +27,14 @@ Metadata pencarian dan kartu sosial ada di `index.html`. Saat mengganti domain, 
 Di Settings → Pages → Build and deployment, pilih GitHub Actions sebagai sumber. Workflow deploy membangun situs dari `main` dan menerbitkan hasil `dist` ke GitHub Pages. Situs ditujukan untuk https://indiscovers.github.io/.
 
 Halaman ini mencakup Tentang, Media Sosial, Kontak, pilihan bahasa, tema gelap, dan tombol salin email.
+
+## Mengelola konten terbaru
+
+1. Masuk di [Pages CMS](https://app.pagescms.org/) dengan GitHub dan beri aplikasi akses hanya ke repo `indiscovers/indiscovers.github.io`.
+2. Pilih repo dan branch `main` setelah integrasi digabungkan. Untuk mencoba tanpa menerbitkan, pilih branch pengujian yang memuat konfigurasi CMS.
+3. Buka **Konten terbaru · TikTok** atau **Konten terbaru · X**. Isi judul Indonesia dan tautan postingan. Judul Inggris dan thumbnail horizontal opsional. Gunakan tautan postingan asli dari akun Indiscovers.
+4. Aktifkan **Tampilkan di website** dan simpan. Cek proses **Actions** di GitHub. Setelah deploy dari `main` berhasil, periksa bagian [Media Sosial](https://indiscovers.github.io/#social).
+
+Setiap platform punya satu slot. Untuk mengganti konten, edit kembali formulir yang sama. Matikan sakelar untuk menyembunyikannya tanpa menghilangkan tautan profil. Isian dan gambar tersimpan di repo publik meskipun disembunyikan. Jangan unggah materi rahasia.
+
+Konfigurasi ada di `.pages.yml`, data di `src/content/`, dan gambar di `public/uploads/`. Tidak ada sinkronisasi otomatis dengan TikTok atau X.

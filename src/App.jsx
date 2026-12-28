@@ -17,7 +17,7 @@ export default function App() {
     <main>
       <Hero t={t} />
       <About t={t} />
-      <Social t={t} />
+      <Social t={t} language={preferences.language} />
       <Contact t={t} />
     </main>
     <Footer t={t} />
