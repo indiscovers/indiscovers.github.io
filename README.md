@@ -32,9 +32,9 @@ Halaman ini mencakup Tentang, Media Sosial, Kontak, pilihan bahasa, tema gelap, 
 
 1. Masuk di [Pages CMS](https://app.pagescms.org/) dengan GitHub dan beri aplikasi akses hanya ke repo `indiscovers/indiscovers.github.io`.
 2. Pilih repo dan branch `main` setelah integrasi digabungkan. Untuk mencoba tanpa menerbitkan, pilih branch pengujian yang memuat konfigurasi CMS.
-3. Buka **Konten terbaru · TikTok** atau **Konten terbaru · X**. Isi judul Indonesia dan tautan postingan. Judul Inggris dan thumbnail horizontal opsional. Gunakan tautan postingan asli dari akun Indiscovers.
+3. Buka **Konten terbaru · TikTok** atau **Konten terbaru · X**. Tambahkan entri ke **Daftar konten**. Isi judul Indonesia dan tautan postingan. Judul Inggris dan thumbnail opsional. Gunakan rasio 9:16 untuk TikTok dan 16:9 untuk X. Gunakan tautan postingan asli dari akun Indiscovers.
 4. Aktifkan **Tampilkan di website** dan simpan. Cek proses **Actions** di GitHub. Setelah deploy dari `main` berhasil, periksa bagian [Media Sosial](https://indiscovers.github.io/#social).
 
-Setiap platform punya satu slot. Untuk mengganti konten, edit kembali formulir yang sama. Matikan sakelar untuk menyembunyikannya tanpa menghilangkan tautan profil. Isian dan gambar tersimpan di repo publik meskipun disembunyikan. Jangan unggah materi rahasia.
+Setiap platform memuat maksimal tiga entri termasuk yang disembunyikan. Urutkan dari yang terbaru. Saat penuh, ganti atau hapus satu entri sebelum menambah konten baru. Navigasi muncul jika sedikitnya dua entri ditampilkan. Pengunjung dapat memakai tombol, titik, tombol panah keyboard, atau geser horizontal. Tidak ada pemutaran otomatis. Matikan sakelar untuk menyembunyikannya tanpa menghilangkan tautan profil. Isian dan gambar tersimpan di repo publik meskipun disembunyikan. Jangan unggah materi rahasia.
 
 Konfigurasi ada di `.pages.yml`, data di `src/content/`, dan gambar di `public/uploads/`. Tidak ada sinkronisasi otomatis dengan TikTok atau X.
