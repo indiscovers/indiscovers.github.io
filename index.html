@@ -2,16 +2,8 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <script>
-      (() => {
-        let theme;
-        try { theme = localStorage.getItem('indiscovers-theme'); } catch {}
-        if (theme !== 'light' && theme !== 'dark') {
-          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        document.documentElement.dataset.theme = theme;
-      })();
-    </script>
+    <meta name="referrer" content="strict-origin" />
+    <script src="/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f1efe8" />
     <link rel="icon" href="./assets/logo.png" type="image/png" />

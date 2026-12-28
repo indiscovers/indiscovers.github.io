@@ -42,3 +42,11 @@ Konfigurasi ada di `.pages.yml`, data di `src/content/`, dan gambar di `public/u
 ## Deskripsi Website
 
 Di Pages CMS, buka **Deskripsi Website**. Pilih **Bahasa Indonesia** atau **Bahasa Inggris** dan edit teks Banner, Tentang, atau Kontak. Isi kedua bahasa secara terpisah. Baris baru akan tampil di halaman. Simpan, lalu tunggu deployment dari branch main selesai. Data tersimpan di src/content/descriptions.json.
+
+## Pemeriksaan keamanan
+
+Jalankan `npm ci --ignore-scripts`, `npm audit --audit-level=high`, `npm test`, lalu `npm run build` untuk mengulangi pemeriksaan PR. Dependabot memeriksa pembaruan npm dan GitHub Actions setiap minggu.
+
+Build memeriksa konten kedua bahasa dan tautan sesuai pola di `.pages.yml`. Gunakan thumbnail JPG, PNG, WebP, GIF, atau AVIF. Hindari karakter `?`, `#`, dan `%` pada nama file. Jika validasi gagal, perbaiki entri atau unggahan yang disebutkan di log Actions. Situs yang sudah terbit tetap tersedia.
+
+Uji kebijakan CSP pada hasil build dengan `npm run preview`. ID publik Formspree di `src/contact.js` dipakai oleh formulir dan kebijakan koneksi. Atur filter spam dan pembatasan pengiriman di Formspree karena validasi browser hanya berlaku untuk pengunjung yang memakai formulir situs.
