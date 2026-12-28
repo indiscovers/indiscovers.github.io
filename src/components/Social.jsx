@@ -32,7 +32,7 @@ function Profile({ profile, language, t }) {
     </a>
     {showPost && <a className={social.pick} href={link.href} target="_blank" rel="noopener noreferrer">
       {post.image?.startsWith('/uploads/') &&
-        <img key={post.image} src={post.image} alt="" loading="lazy" width="320" height="173"
+        <img key={post.image} src={post.image} alt="" loading="lazy" width={id === 'tiktok' ? 90 : 320} height={id === 'tiktok' ? 160 : 180}
           onError={event => { event.currentTarget.hidden = true; }} />}
       <div>
         <small>{t.latestContent}</small>
