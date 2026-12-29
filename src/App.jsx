@@ -14,8 +14,11 @@ export default function App() {
   useReveal();
   return (
     <div id="home">
+      <a className="skip" href="#main">
+        {t.skip}
+      </a>
       <Header t={t} {...preferences} />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero t={t} />
         <About t={t} />
         <Social t={t} language={preferences.language} />

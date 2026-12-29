@@ -2,15 +2,17 @@
   "posts": [
     {
       "visible": true,
-      "title": "Cara baru buat nikmatin Hogwarts Legacy dengan Mod Multiplayer-nya!",
+      "title": "Main Hogwarts Legacy bareng lewat mod multiplayer",
       "url": "https://x.com/indiscovers/status/2135287179572326453?EC=PLL0Ed6SPdYOmKj59Lc&s=20",
-      "image": "/uploads/arce.jpg"
+      "image": "/uploads/arce.jpg",
+      "titleEn": "Play Hogwarts Legacy together with a multiplayer mod"
     },
     {
       "visible": true,
-      "title": "ReStory: Chill Electronics Repairs rilis di platform Mobile!",
+      "title": "ReStory kini hadir di ponsel",
       "url": "https://x.com/indiscovers/status/2135283686883131518?WB=YXr7unCVvSVvcSyuoV0&s=20",
-      "image": "/uploads/mobs.jpg"
+      "image": "/uploads/mobs.jpg",
+      "titleEn": "ReStory comes to mobile"
     }
   ]
 }

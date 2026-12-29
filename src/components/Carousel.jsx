@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react';
+import useAutoplay from '../hooks/useAutoplay.js';
 import Icon from './Icon.jsx';
 import social from '../Social.module.css';
+
 function visiblePosts({ posts, hosts }) {
   return posts
     .filter((post) => {
@@ -16,11 +18,23 @@ export default function Carousel({ profile, language, t }) {
   const posts = visiblePosts(profile);
   const count = posts.length;
   const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
   const slides = useRef(null);
   const start = useRef(null);
+  const hasMultiplePosts = count > 1;
+  const [reading, setReading] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [paused, setPaused] = useAutoplay(slides, hasMultiplePosts, index, reading || focused, () =>
+    move(1),
+  );
+  const playbackLabel = paused ? t.play : t.pause;
   if (!count) return null;
 
-  const move = (delta) => setIndex((current) => (current + count + delta) % count);
+  function move(delta) {
+    if (!delta) return;
+    setDirection(Math.sign(delta));
+    setIndex((current) => (current + count + delta) % count);
+  }
   function onKeyDown(event) {
     if (count < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
@@ -34,6 +48,7 @@ export default function Carousel({ profile, language, t }) {
   }
 
   function onTouchEnd(event) {
+    setReading(false);
     const point = start.current;
     start.current = null;
     if (!point || count < 2) return;
@@ -47,11 +62,20 @@ export default function Carousel({ profile, language, t }) {
     <div role="group" aria-label={name + ' · ' + t.latestContent} onKeyDown={onKeyDown}>
       <div
         ref={slides}
+        onPointerEnter={(e) => {
+          if (e.pointerType === 'mouse') setReading(true);
+        }}
+        onPointerLeave={() => setReading(false)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        data-direction={direction}
         className={social.slides}
         onTouchStart={(event) => {
+          setReading(true);
           start.current = event.touches.length === 1 ? event.touches[0] : null;
         }}
         onTouchCancel={() => {
+          setReading(false);
           start.current = null;
         }}
         onTouchEnd={onTouchEnd}
@@ -84,7 +108,6 @@ export default function Carousel({ profile, language, t }) {
                 />
               )}
               <div>
-                <small>{t.latestContent}</small>
                 <h3>{URL.canParse(title) ? fallback : title}</h3>
                 <span>
                   {id === 'tiktok' ? t.watch : t.readPost} <Icon name="external-link" size={15} />
@@ -94,11 +117,20 @@ export default function Carousel({ profile, language, t }) {
           );
         })}
       </div>
-      {count > 1 && (
+      {hasMultiplePosts && (
         <div className={social.navigation}>
-          <span className={social.count} aria-live="polite" aria-atomic="true">
-            0{index + 1} / 0{count}
-          </span>
+          <button
+            type="button"
+            className={social.playback}
+            title={playbackLabel}
+            aria-label={playbackLabel + ' · ' + name}
+            onClick={() => setPaused((value) => !value)}
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+              <path d={paused ? 'M4 2v14L16 9Z' : 'M3 2h4v14H3zM11 2h4v14h-4z'} />
+            </svg>
+          </button>
+
           <div className={social.dots}>
             {posts.map((post, i) => (
               <button
@@ -106,7 +138,7 @@ export default function Carousel({ profile, language, t }) {
                 type="button"
                 aria-label={t.goToPost + ' ' + (i + 1)}
                 aria-current={i === index ? 'true' : undefined}
-                onClick={() => setIndex(i)}
+                onClick={() => move(i - index)}
               />
             ))}
           </div>
