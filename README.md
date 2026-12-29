@@ -24,7 +24,7 @@ Metadata pencarian dan kartu sosial ada di `index.html`. Saat mengganti domain, 
 
 ## GitHub Pages
 
-Di Settings → Pages → Build and deployment, pilih GitHub Actions sebagai sumber. Workflow deploy membangun situs dari `main` dan menerbitkan hasil `dist` ke GitHub Pages. Situs ditujukan untuk https://indiscovers.github.io/.
+Di Settings → Pages → Build and deployment, pilih GitHub Actions sebagai sumber. Workflow deploy membangun situs dari `main` dan menerbitkan hasil `dist` ke GitHub Pages. Situs ditujukan untuk https://indiscovers.com/.
 
 Halaman ini mencakup Tentang, Media Sosial, Kontak, pilihan bahasa, tema gelap, dan tombol salin email.
 
@@ -33,7 +33,7 @@ Halaman ini mencakup Tentang, Media Sosial, Kontak, pilihan bahasa, tema gelap, 
 1. Masuk di [Pages CMS](https://app.pagescms.org/) dengan GitHub dan beri aplikasi akses hanya ke repo `indiscovers/indiscovers.github.io`.
 2. Pilih repo dan branch `main` setelah integrasi digabungkan. Untuk mencoba tanpa menerbitkan, pilih branch pengujian yang memuat konfigurasi CMS.
 3. Buka **Konten terbaru · TikTok** atau **Konten terbaru · X**. Tambahkan entri ke **Daftar konten**. Isi judul Indonesia dan tautan postingan. Judul Inggris dan thumbnail opsional. Gunakan rasio 9:16 untuk TikTok dan 16:9 untuk X. Gunakan tautan postingan asli dari akun Indiscovers.
-4. Aktifkan **Tampilkan di website** dan simpan. Cek proses **Actions** di GitHub. Setelah deploy dari `main` berhasil, periksa bagian [Media Sosial](https://indiscovers.github.io/#social).
+4. Aktifkan **Tampilkan di website** dan simpan. Cek proses **Actions** di GitHub. Setelah deploy dari `main` berhasil, periksa bagian [Media Sosial](https://indiscovers.com/#social).
 
 Setiap platform memuat maksimal tiga entri termasuk yang disembunyikan. Urutkan dari yang terbaru. Saat penuh, ganti atau hapus satu entri sebelum menambah konten baru. Navigasi muncul jika sedikitnya dua entri ditampilkan. Pengunjung dapat memakai tombol, titik, tombol panah keyboard, atau geser horizontal. Konten berganti setiap 8 detik selama setidaknya separuh area konten terlihat dan tab aktif. Tombol jeda berlaku per platform. Pemutaran berhenti sementara saat konten disentuh, disorot kursor, atau menerima fokus. Jika pengunjung memilih pengurangan gerakan, pemutaran dimulai dalam keadaan dijeda. Matikan sakelar untuk menyembunyikannya tanpa menghilangkan tautan profil. Isian dan gambar tersimpan di repo publik meskipun disembunyikan. Jangan unggah materi rahasia.
 

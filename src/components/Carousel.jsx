@@ -95,7 +95,7 @@ export default function Carousel({ profile, language, t }) {
             >
               {post.image?.startsWith('/uploads/') && (
                 <img
-                  src={post.image}
+                  src={import.meta.env.PROD && /\.png$/i.test(post.image) ? post.image + '.webp' : post.image}
                   alt=""
                   decoding="async"
                   loading="lazy"

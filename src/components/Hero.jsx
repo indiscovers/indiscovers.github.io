@@ -35,7 +35,7 @@ function InteractiveArt({ alt }) {
       <img
         fetchPriority="high"
         className={hero.landscape}
-        src={asset('platformer.png')}
+        src={asset('platformer.webp')}
         alt={alt}
         width="1280"
         height="1280"
