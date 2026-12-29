@@ -22,9 +22,9 @@ Buka alamat yang ditampilkan Vite. Untuk membuat build produksi, jalankan `npm r
 
 Metadata pencarian dan kartu sosial ada di `index.html`. Saat mengganti domain, perbarui juga `public/robots.txt` dan `public/sitemap.xml`.
 
-## GitHub Pages
+## Deployment Cloudflare Workers
 
-Di Settings → Pages → Build and deployment, pilih GitHub Actions sebagai sumber. Workflow deploy membangun situs dari `main` dan menerbitkan hasil `dist` ke GitHub Pages. Situs ditujukan untuk https://indiscovers.com/.
+Setiap push ke `main` memicu Cloudflare Workers Builds. Build menjalankan `npm run build` dan menerbitkan isi `dist` ke [indiscovers.com](https://indiscovers.com/) melalui Worker `indiscovers-github-io`. Konfigurasi Worker ada di `wrangler.json`. Pemicu GitHub dikelola di Cloudflare pada Workers & Pages → indiscovers-github-io → Settings → Build.
 
 Halaman ini mencakup Tentang, Media Sosial, Kontak, pilihan bahasa, tema gelap, dan tombol salin email.
 
@@ -33,7 +33,7 @@ Halaman ini mencakup Tentang, Media Sosial, Kontak, pilihan bahasa, tema gelap, 
 1. Masuk di [Pages CMS](https://app.pagescms.org/) dengan GitHub dan beri aplikasi akses hanya ke repo `indiscovers/indiscovers.github.io`.
 2. Pilih repo dan branch `main` setelah integrasi digabungkan. Untuk mencoba tanpa menerbitkan, pilih branch pengujian yang memuat konfigurasi CMS.
 3. Buka **Konten terbaru · TikTok** atau **Konten terbaru · X**. Tambahkan entri ke **Daftar konten**. Isi judul Indonesia dan tautan postingan. Judul Inggris dan thumbnail opsional. Gunakan rasio 9:16 untuk TikTok dan 16:9 untuk X. Gunakan tautan postingan asli dari akun Indiscovers.
-4. Aktifkan **Tampilkan di website** dan simpan. Cek proses **Actions** di GitHub. Setelah deploy dari `main` berhasil, periksa bagian [Media Sosial](https://indiscovers.com/#social).
+4. Aktifkan **Tampilkan di website** dan simpan. Periksa status **Workers Builds: indiscovers-github-io** pada commit di GitHub. Setelah deploy dari `main` berhasil, periksa bagian [Media Sosial](https://indiscovers.com/#social).
 
 Setiap platform memuat maksimal tiga entri termasuk yang disembunyikan. Urutkan dari yang terbaru. Saat penuh, ganti atau hapus satu entri sebelum menambah konten baru. Navigasi muncul jika sedikitnya dua entri ditampilkan. Pengunjung dapat memakai tombol, titik, tombol panah keyboard, atau geser horizontal. Konten berganti setiap 8 detik selama setidaknya separuh area konten terlihat dan tab aktif. Tombol jeda berlaku per platform. Pemutaran berhenti sementara saat konten disentuh, disorot kursor, atau menerima fokus. Jika pengunjung memilih pengurangan gerakan, pemutaran dimulai dalam keadaan dijeda. Matikan sakelar untuk menyembunyikannya tanpa menghilangkan tautan profil. Isian dan gambar tersimpan di repo publik meskipun disembunyikan. Jangan unggah materi rahasia.
 
@@ -47,6 +47,6 @@ Di Pages CMS, buka **Deskripsi Website**. Pilih **Bahasa Indonesia** atau **Baha
 
 Jalankan `npm ci --ignore-scripts`, `npm audit --audit-level=high`, `npm test`, lalu `npm run build` untuk mengulangi pemeriksaan PR. Dependabot memeriksa pembaruan npm dan GitHub Actions setiap minggu.
 
-Build memeriksa konten kedua bahasa dan tautan sesuai pola di `.pages.yml`. Gunakan thumbnail JPG, PNG, WebP, GIF, atau AVIF. Hindari karakter `?`, `#`, dan `%` pada nama file. Jika validasi gagal, perbaiki entri atau unggahan yang disebutkan di log Actions. Situs yang sudah terbit tetap tersedia.
+Build memeriksa konten kedua bahasa dan tautan sesuai pola di `.pages.yml`. Gunakan thumbnail JPG, PNG, WebP, GIF, atau AVIF. Hindari karakter `?`, `#`, dan `%` pada nama file. Jika validasi gagal, perbaiki entri atau unggahan yang disebutkan di log build Cloudflare. Situs yang sudah terbit tetap tersedia.
 
 Uji kebijakan CSP pada hasil build dengan `npm run preview`. ID publik Formspree di `src/contact.js` dipakai oleh formulir dan kebijakan koneksi. Atur filter spam dan pembatasan pengiriman di Formspree karena validasi browser hanya berlaku untuk pengunjung yang memakai formulir situs.
