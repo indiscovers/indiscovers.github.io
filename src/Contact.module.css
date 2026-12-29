@@ -1,11 +1,10 @@
 .contact {
-  padding: 42px 0 56px;
+  padding: var(--section-gap) 0;
 }
 .panel {
   display: grid;
   grid-template-columns: 0.85fr 1fr;
   gap: 10%;
-  padding-top: 10px;
   font-size: 1rem;
 }
 .info,
@@ -113,6 +112,7 @@
   line-height: 1.55;
 }
 .actions button {
+  min-height: 48px;
   flex: none;
 }
 .actions button:disabled {
@@ -128,11 +128,9 @@
 @media (max-width: 780px) {
   .panel {
     grid-template-columns: 100%;
-    gap: 36px;
+    gap: 24px;
   }
-  .contact {
-    padding: 28px 0 40px;
-  }
+
   .info h2 {
     max-width: none;
   }
@@ -141,7 +139,7 @@
   }
   .form {
     border-top: 1px solid var(--line);
-    padding-top: 24px;
+    padding-top: 20px;
   }
   .email {
     font-size: 13px;

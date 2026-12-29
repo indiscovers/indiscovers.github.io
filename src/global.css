@@ -10,6 +10,7 @@
   font-display: swap;
 }
 :root {
+  --section-gap: clamp(32px, 4vw, 56px);
   color-scheme: light;
   --bg: #f1efe8;
   --panel: #e6e4dc;
@@ -72,18 +73,13 @@ a {
 button {
   font: inherit;
 }
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--lime);
-  outline-offset: 4px;
-}
 h1,
 h2,
 p {
   margin: 0;
 }
 h2 {
-  font: 400 var(--heading-size)/0.98 var(--pix);
+  font: 400 var(--heading-size) / 0.98 var(--pix);
   text-transform: uppercase;
 }
 @media (max-width: 850px) {
@@ -124,7 +120,7 @@ img[src*='svg'] {
   box-shadow: 0 3px 0 var(--stroke);
   border-radius: 5px;
   padding: 12px 18px;
-  font: 500 var(--action-size)/1.35 var(--mono);
+  font: 500 var(--action-size) / 1.35 var(--mono);
   transition:
     transform 0.16s,
     box-shadow 0.16s;
@@ -158,4 +154,42 @@ img[src*='svg'] {
 main p {
   white-space: pre-line;
   overflow-wrap: anywhere;
+}
+
+.skip {
+  position: fixed;
+  top: -100px;
+  background: var(--bg);
+  padding: 12px;
+  z-index: 1000;
+}
+.skip:focus {
+  top: 0;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+footer > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  header button {
+    transition:
+      transform 0.14s,
+      background-color 0.18s,
+      color 0.18s;
+  }
+  header button:active {
+    transform: translateY(2px);
+  }
+  .pixelLink svg {
+    transition: transform 0.18s ease-out;
+  }
+  .pixelLink:is(:hover, :focus-visible) svg {
+    transform: scale(1.14);
+  }
 }

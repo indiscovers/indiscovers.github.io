@@ -63,7 +63,7 @@ export default function Hero({ t }) {
           <p>{t.intro}</p>
           <div className={hero.actions}>
             <a className="pixelLink solid" href="#social">
-              {t.followBrand} <Icon name="heart" size={18} />
+              {t.browse} <Icon name="heart" size={18} />
             </a>
             <a
               className="pixelLink"

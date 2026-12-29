@@ -4,19 +4,16 @@
   grid-template-columns: 51% 49%;
   align-items: center;
   border-bottom: 3px solid var(--stroke);
-  padding-top: 36px;
+  padding-block: clamp(24px, 3vw, 44px);
 }
 .copy {
   position: relative;
-  padding: 12px 0 46px 1.2%;
   z-index: 1;
 }
 .eyebrow {
-  font: 500 var(--label-size)/1.3 var(--mono);
+  font: 500 var(--label-size) / 1.3 var(--mono);
   letter-spacing: 1.4px;
   text-transform: uppercase;
-}
-.eyebrow {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -28,7 +25,7 @@
   image-rendering: pixelated;
 }
 .copy h1 {
-  font: 400 min(7.7vw, 6.4375rem)/0.89 var(--pix);
+  font: 400 min(7.7vw, 6.4375rem) / 0.89 var(--pix);
   text-transform: uppercase;
   white-space: nowrap;
   margin: 0;
@@ -41,15 +38,15 @@
 .copy p {
   font-size: var(--body-size);
   line-height: 1.7;
-  margin: 23px 0 28px;
-  max-width: 51ch;
+  margin: 20px 0 28px;
+  max-width: 43ch;
   width: 91%;
   color: var(--muted);
   text-wrap: pretty;
 }
 .actions {
   display: flex;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 .art {
@@ -57,7 +54,7 @@
   justify-self: end;
   align-self: center;
   aspect-ratio: 1;
-  margin: 0 2px 34px 0;
+  margin: 0 2px 0 0;
   overflow: hidden;
   border-radius: 10px;
   background: var(--text);
@@ -71,101 +68,99 @@
   image-rendering: pixelated;
   transition: transform 0.35s ease-out;
 }
+.actions a {
+  min-height: 48px;
+}
 @media (prefers-reduced-motion: no-preference) {
   .moving .landscape {
     transform: translate(var(--shift-x, 0px), var(--shift-y, 0px)) scale(1.035);
   }
 }
-
-@media (max-width: 1050px) {
-  .hero {
-    padding-top: 24px;
-  }
-  .copy h1 {
-    font-size: 7.5vw;
-  }
-  .actions {
-    gap: 10px;
-  }
+@media (max-width: 1150px) {
   .actions a {
-    padding: 10px 12px;
     font-size: 13px;
+    padding-inline: 10px;
     gap: 6px;
-  }
-  .copy p {
-    margin: 16px 0 20px;
-  }
-  .copy {
-    padding-bottom: 36px;
   }
 }
 @media (max-width: 850px) {
-  .actions a {
-    font-size: 12px;
-    padding-inline: 9px;
-  }
   .eyebrow img {
     width: 54px;
   }
 }
-@media (max-width: 780px) {
+@media (max-width: 700px) {
   .hero {
     display: block;
-    padding-top: 32px;
   }
   .copy {
-    padding: 0;
     text-align: center;
   }
   .copy h1 {
     font-size: min(14.7vw, 88px);
+  }
+  .copy p {
+    width: 100%;
   }
   .eyebrow,
   .actions {
     justify-content: center;
   }
   .copy p {
-    margin: 18px auto 22px;
-    width: 100%;
+    margin: 14px auto 20px;
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+  .eyebrow {
+    margin-bottom: 14px;
   }
   .art {
-    margin: 28px auto 22px;
-    width: min(96%, 400px);
+    width: min(89%, 350px);
+    margin: 26px auto 4px;
   }
-}
-@media (max-width: 360px) {
   .actions {
-    gap: 6px;
+    gap: 12px;
   }
   .actions a {
-    font-size: 11px;
-    padding-inline: 7px;
+    padding-inline: 12px;
+    font-size: 14px;
   }
 }
-@media (max-width: 1150px) {
-  .actions {
-    gap: 11px;
-  }
-  .actions > a {
-    font-size: 13px;
-    padding-inline: 10px;
-    gap: 6px;
-  }
-}
-@media (max-width: 980px) and (min-width: 781px), (max-width: 520px) {
-  .actions {
+@media (min-width: 701px) and (max-width: 980px) {
+  .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 320px;
-    gap: 14px;
+    grid-template-columns: 54% 46%;
   }
-  .actions > a {
-    font-size: var(--action-size);
-    min-height: 46px;
+  .copy {
+    text-align: left;
+  }
+  .copy h1 {
+    font-size: 7.7vw;
+  }
+  .copy p {
+    margin: 16px 0 20px;
+    width: 96%;
+  }
+  .actions,
+  .eyebrow {
+    justify-content: start;
+    gap: 10px;
+  }
+  .actions a {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  .art {
+    margin: 0;
+    width: 94%;
+    justify-self: end;
   }
 }
-@media (max-width: 520px) {
+@media (max-width: 370px) {
   .actions {
-    margin-inline: auto;
+    gap: 8px;
+  }
+  .actions a {
+    padding-inline: 8px;
+    font-size: 13px;
   }
 }
