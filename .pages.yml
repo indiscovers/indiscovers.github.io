@@ -112,3 +112,7 @@ content:
             label: Thumbnail (opsional)
             type: image
             description: Gunakan gambar horizontal 16:9, misalnya 1920 × 1080 px.
+          - name: embed
+            label: Kode embed X (opsional)
+            type: text
+            description: Tempel kode lengkap dari X Publish untuk postingan yang sama dengan tautan di atas. Kosongkan untuk kartu manual.

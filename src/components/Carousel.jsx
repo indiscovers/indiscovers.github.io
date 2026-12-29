@@ -1,3 +1,4 @@
+import XPost, { PostDialog } from './XPost.jsx';
 import { useRef, useState } from 'react';
 import useAutoplay from '../hooks/useAutoplay.js';
 import Icon from './Icon.jsx';
@@ -22,10 +23,15 @@ export default function Carousel({ profile, language, t }) {
   const slides = useRef(null);
   const start = useRef(null);
   const hasMultiplePosts = count > 1;
+  const [popup, setPopup] = useState(null);
   const [reading, setReading] = useState(false);
   const [focused, setFocused] = useState(false);
-  const [paused, setPaused] = useAutoplay(slides, hasMultiplePosts, index, reading || focused, () =>
-    move(1),
+  const [paused, setPaused] = useAutoplay(
+    slides,
+    hasMultiplePosts,
+    index,
+    reading || focused || Boolean(popup),
+    () => move(1),
   );
   const playbackLabel = paused ? t.play : t.pause;
   if (!count) return null;
@@ -40,10 +46,11 @@ export default function Carousel({ profile, language, t }) {
     event.preventDefault();
     const delta = event.key === 'ArrowLeft' ? -1 : 1;
     move(delta);
-    if (event.target.tagName === 'A') {
-      requestAnimationFrame(() =>
-        slides.current?.children[(index + count + delta) % count]?.focus({ preventScroll: true }),
-      );
+    if (slides.current.contains(event.target)) {
+      requestAnimationFrame(() => {
+        const next = slides.current?.children[(index + count + delta) % count];
+        (next?.querySelector('button') || next)?.focus({ preventScroll: true });
+      });
     }
   }
 
@@ -82,6 +89,18 @@ export default function Carousel({ profile, language, t }) {
       >
         {posts.map((post, i) => {
           const title = (language === 'en' && post.titleEn?.trim()) || post.title.trim();
+          if (id === 'twitter' && post.embed) {
+            return (
+              <XPost
+                key={post.embed.id + '-' + i}
+                post={post}
+                title={title}
+                active={i === index}
+                language={language}
+                onPopup={setPopup}
+              />
+            );
+          }
           const fallback = id === 'tiktok' ? t.videoTitle : t.postTitle;
           return (
             <a
@@ -95,7 +114,11 @@ export default function Carousel({ profile, language, t }) {
             >
               {post.image?.startsWith('/uploads/') && (
                 <img
-                  src={import.meta.env.PROD && /\.png$/i.test(post.image) ? post.image + '.webp' : post.image}
+                  src={
+                    import.meta.env.PROD && /\.png$/i.test(post.image)
+                      ? post.image + '.webp'
+                      : post.image
+                  }
                   alt=""
                   decoding="async"
                   loading="lazy"
@@ -117,6 +140,7 @@ export default function Carousel({ profile, language, t }) {
           );
         })}
       </div>
+      {popup && <PostDialog {...popup} language={language} close={() => setPopup(null)} />}
       {hasMultiplePosts && (
         <div className={social.navigation}>
           <button

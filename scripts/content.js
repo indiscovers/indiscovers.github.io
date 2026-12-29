@@ -1,3 +1,4 @@
+import { prepareXPost } from './x-embed.js';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 
@@ -37,6 +38,13 @@ export function checkPosts(platform, posts, images) {
       throw new Error('Invalid visibility: ' + label);
     if (typeof post.url !== 'string' || !patterns.get(platform).test(post.url)) {
       throw new Error('Invalid post URL: ' + label);
+    }
+    if (platform === 'x') {
+      try {
+        prepareXPost(post);
+      } catch (error) {
+        throw new Error(label + ': ' + error.message);
+      }
     }
     if (post.image != null && post.image !== '' && !images.has(post.image)) {
       throw new Error('Unknown thumbnail: ' + label);
