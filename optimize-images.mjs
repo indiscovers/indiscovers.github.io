@@ -15,7 +15,9 @@ async function resize(file, width, height, webp = false) {
   ).toBuffer();
   const optimized = bytes.length < original.length ? bytes : original;
   if (webp) {
-    await sharp(optimized).webp({ lossless: true, effort: 6 }).toFile(file + '.webp');
+    await sharp(optimized)
+      .webp({ lossless: true, effort: 6 })
+      .toFile(file + '.webp');
   } else if (optimized !== original) {
     await writeFile(file, optimized);
   }
