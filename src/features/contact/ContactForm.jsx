@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { useSubmit } from '@formspree/react';
 import { formId } from '../../config/contact.js';
+import { Button } from '../../components/ui/Button.jsx';
 import Icon from '../../components/ui/Icon.jsx';
 import contact from './Contact.module.css';
+
 export default function ContactForm({ t }) {
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState('');
@@ -86,10 +88,10 @@ export default function ContactForm({ t }) {
       </label>
       <div className={contact.actions}>
         <small role="status">{status ? t[status] : ''}</small>
-        <button className="pixelLink solid" type="submit" disabled={pending || !message.trim()}>
+        <Button type="submit" loading={pending} disabled={!message.trim()}>
           {pending ? t.sending : t.send}
           <Icon name="arrow-right" size={20} />
-        </button>
+        </Button>
       </div>
     </form>
   );

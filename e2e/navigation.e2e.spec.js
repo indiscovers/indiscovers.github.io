@@ -36,6 +36,7 @@ test('landing page, skip link, artwork and media kit', async ({ page, request })
   await expect(page.getByRole('main')).toBeFocused();
   const kit = page.getByRole('link', { name: 'Media Kit' });
   await expect(kit).toHaveAttribute('target', '_blank');
+  await expect(kit).toHaveAttribute('rel', 'noopener noreferrer');
   await expect(kit).toHaveAttribute('href', '/assets/Indiscovers-Media-Kit.pdf');
   const pdf = await request.get('/assets/Indiscovers-Media-Kit.pdf');
   expect(pdf.status()).toBe(200);
@@ -45,6 +46,28 @@ test('landing page, skip link, artwork and media kit', async ({ page, request })
   await expect(art).not.toHaveCSS('transform', 'none');
   await page.mouse.move(1, 1);
   await expect(art).toHaveCSS('transform', 'none');
+});
+
+test('keyboard focus order and navigation from the hero to social and back home', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const browse = page.getByRole('link', { name: 'Lihat konten' });
+  const home = page.getByRole('banner').getByRole('link', { name: 'Indiscovers, beranda' });
+  await page.getByRole('main').focus();
+  await page.keyboard.press('Tab');
+  await expect(browse).toBeFocused();
+  await expect(browse).toHaveAttribute('href', '#social');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Media Kit' })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#social$/);
+  await expect(page.locator('#social')).toBeInViewport();
+  await home.press('Enter');
+  await expect(page).toHaveURL(/#home$/);
+  await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
 });
 
 test('production metadata, theme bootstrap and CSP match public settings', async ({ page }) => {

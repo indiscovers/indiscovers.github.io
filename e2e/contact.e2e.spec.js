@@ -13,6 +13,7 @@ test('copy email and select it manually when clipboard permission is denied', as
   });
   await page.goto('/');
   const copy = page.getByRole('button', { name: 'Salin email' });
+  await expect(copy).toHaveAttribute('type', 'button');
   const address = 'indiscovers@gmail.com';
   await expect(page.getByRole('link', { name: address })).toHaveAttribute(
     'href',
@@ -42,6 +43,7 @@ test('form validation, pending, failure, retry and reset', async ({ page, baseUR
   const email = page.getByLabel('Alamat email');
   const message = page.getByRole('textbox', { name: /Pesan/ });
   const submit = page.getByRole('button', { name: 'Kirim Pesan' });
+  await expect(submit).toHaveAttribute('type', 'submit');
   const status = page.locator('form').getByRole('status');
   await expect(submit).toBeDisabled();
   await message.fill('   ');

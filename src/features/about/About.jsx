@@ -1,14 +1,12 @@
-import { cx } from '../../utils/cx.js';
 import { aboutSection } from '../../config/navigation.js';
 import { siteName } from '../../config/site.js';
-import SectionHead from '../../components/layout/SectionHead.jsx';
+import Section from '../../components/layout/Section.jsx';
 import layout from '../../components/layout/Layout.module.css';
 import section from '../../components/layout/Section.module.css';
 
 export default function About({ t }) {
   return (
-    <section id={aboutSection.id} className={cx(section.about, layout.wrap)} data-reveal>
-      <SectionHead>{t.aboutIndex}</SectionHead>
+    <Section id={aboutSection.id} className={section.about} index={t.aboutIndex}>
       <div className={section.aboutGrid}>
         <h2>
           {t.aboutHeading}
@@ -21,6 +19,6 @@ export default function About({ t }) {
           <span aria-hidden="true">▼</span>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

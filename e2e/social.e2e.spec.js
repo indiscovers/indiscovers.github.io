@@ -14,6 +14,7 @@ test('carousel arrows, dots, keyboard focus and wrapping', async ({ page }) => {
   const link = group.getByRole('link');
   const first = await link.getAttribute('href');
   await expect(link).toHaveAttribute('target', '_blank');
+  await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   await link.focus();
   await page.keyboard.press('ArrowRight');
   await current(group, 2);

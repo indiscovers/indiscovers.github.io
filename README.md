@@ -17,7 +17,7 @@ Buka alamat yang ditampilkan Vite. Untuk membuat build produksi, jalankan `npm r
 
 - `src/main.jsx` memuat `src/styles/global.css` sebelum merender `src/app/App.jsx`. App mengatur preferensi, tautan lewati navigasi, header, halaman utama dan footer.
 - `src/pages/HomePage.jsx` menyusun isi `<main>` dari `src/features/hero`, `about`, `social` dan `contact`. Komponen, hook dan CSS khusus setiap fitur berada dalam folder fitur tersebut.
-- `src/components/ui` berisi ikon bersama. `src/components/layout` berisi header, footer, navigasi, judul section dan CSS tata letak bersama. `Section.module.css` dipakai oleh SectionHead, About dan useReveal.
+- `src/components/ui` berisi tombol, ikon dan tautan bersama. `src/components/layout` berisi header, footer, navigasi, logo, container, section dan CSS tata letak bersama. `Section.module.css` dipakai oleh SectionHead, About dan useReveal.
 - `src/hooks` berisi usePreferences dan useReveal. Fungsi pembentuk URL aset dan penggabung nama kelas berada di `src/utils`.
 - `src/i18n/translations.js` berisi teks antarmuka Indonesia dan Inggris. Konten Pages CMS berada di `src/content` dan konfigurasi publik di `src/config`.
 - `public/assets` berisi font, logo, ilustrasi dan Media Kit. Thumbnail CMS berada di `public/uploads`.
@@ -25,6 +25,17 @@ Buka alamat yang ditampilkan Vite. Untuk membuat build produksi, jalankan `npm r
 Token warna, tipografi, jarak, bayangan dan animasi berada di [tokens.css](src/styles/tokens.css). Lihat [panduan desain](docs/design-system.md) untuk nilai tema, breakpoint dan pemeriksaan visual.
 
 Metadata pencarian dan kartu sosial ada di `index.html`. Saat mengganti domain, perbarui juga `public/robots.txt` dan `public/sitemap.xml`.
+
+## Komponen bersama
+
+| Komponen | Pemakaian |
+|---|---|
+| `Button` | Dengan `href` menghasilkan tautan. Tanpa `href` menghasilkan tombol. Gunakan `type="submit"` untuk mengirim formulir. Gaya awal `primary`, pilihan lain `variant="outline"`. Saat `loading` atau `disabled` aktif, tombol dinonaktifkan. Formulir menentukan teks status sesuai bahasa. |
+| `ExternalLink` | Untuk tautan yang membuka tab baru dengan `rel="noopener noreferrer"`. Pada Button dengan href, gunakan `external` untuk perilaku yang sama. |
+| `IconButton` | Gunakan `icon` untuk nama ikon dan `label` untuk nama aksesibel. Teruskan atribut ARIA, ref dan handler sesuai kontrol. |
+| `BrandLink` | Logo menuju `#home`. Header memakai ukuran 38 dengan label beranda, footer memakai ukuran 26 dengan nama merek sebagai teks tautan. |
+| `Container` | Menerapkan lebar konten pada elemen itu sendiri. Gunakan `as` untuk header, footer atau section. Elemen awalnya div. |
+| `Section` | Menggabungkan id navigasi, `data-reveal` dan SectionHead. Isi `index` dengan label section. Opsi `fullWidth` mempertahankan latar selebar layar dan membatasi lebar isi seperti pada Media Sosial. |
 
 ## Deployment Cloudflare Workers
 

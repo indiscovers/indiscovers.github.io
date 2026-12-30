@@ -2,6 +2,8 @@ import XPost, { PostDialog } from './XPost.jsx';
 import { useRef, useState } from 'react';
 import useAutoplay from './useAutoplay.js';
 import { carousel } from '../../config/social.js';
+import { IconButton } from '../../components/ui/Button.jsx';
+import ExternalLink from '../../components/ui/ExternalLink.jsx';
 import Icon from '../../components/ui/Icon.jsx';
 import social from './Social.module.css';
 
@@ -105,12 +107,10 @@ export default function Carousel({ profile, language, t }) {
           }
           const fallback = id === 'tiktok' ? t.videoTitle : t.postTitle;
           return (
-            <a
+            <ExternalLink
               key={i}
               className={social.pick}
               href={post.url}
-              target="_blank"
-              rel="noopener noreferrer"
               aria-hidden={i !== index}
               tabIndex={i === index ? 0 : -1}
             >
@@ -138,7 +138,7 @@ export default function Carousel({ profile, language, t }) {
                   {id === 'tiktok' ? t.watch : t.readPost} <Icon name="external-link" size={15} />
                 </span>
               </div>
-            </a>
+            </ExternalLink>
           );
         })}
       </div>
@@ -169,12 +169,8 @@ export default function Carousel({ profile, language, t }) {
             ))}
           </div>
           <div className={social.arrows}>
-            <button type="button" aria-label={t.previousPost} onClick={() => move(-1)}>
-              <Icon name="arrow-left" size={20} />
-            </button>
-            <button type="button" aria-label={t.nextPost} onClick={() => move(1)}>
-              <Icon name="arrow-right" size={20} />
-            </button>
+            <IconButton label={t.previousPost} icon="arrow-left" onClick={() => move(-1)} />
+            <IconButton label={t.nextPost} icon="arrow-right" onClick={() => move(1)} />
           </div>
         </div>
       )}

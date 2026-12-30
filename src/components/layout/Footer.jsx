@@ -1,20 +1,13 @@
 import Icon from '../ui/Icon.jsx';
-import { cx } from '../../utils/cx.js';
-import { asset } from '../../utils/asset.js';
-import { iconsUrl, licenseUrl, logo, siteName } from '../../config/site.js';
-import layout from './Layout.module.css';
+import { iconsUrl, licenseUrl, siteName } from '../../config/site.js';
+import BrandLink from './BrandLink.jsx';
+import Container from './Container.jsx';
 import footer from './Footer.module.css';
 
 export default function Footer({ t }) {
   return (
-    <footer className={cx(footer.footer, layout.wrap)}>
-      <a className={layout.brand} href="#home">
-        <img src={asset(logo)} alt="" width="26" height="26" />
-        <span>
-          {siteName.toLowerCase()}
-          <span className={layout.dot}>.</span>
-        </span>
-      </a>
+    <Container as="footer" className={footer.footer}>
+      <BrandLink size={26} />
       <div className={footer.credits}>
         © {new Date().getFullYear()}
         {` ${siteName}`}
@@ -26,6 +19,6 @@ export default function Footer({ t }) {
       <a href="#home">
         {t.backTop} <Icon name="arrow-up" size={16} />
       </a>
-    </footer>
+    </Container>
   );
 }

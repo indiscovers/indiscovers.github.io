@@ -3,7 +3,8 @@ import { useRef } from 'react';
 import { asset } from '../../utils/asset.js';
 import { mediaKit } from '../../config/site.js';
 import { socialSection } from '../../config/navigation.js';
-import layout from '../../components/layout/Layout.module.css';
+import Container from '../../components/layout/Container.jsx';
+import { Button } from '../../components/ui/Button.jsx';
 import hero from './Hero.module.css';
 
 function InteractiveArt({ alt }) {
@@ -48,7 +49,7 @@ function InteractiveArt({ alt }) {
 
 export default function Hero({ t }) {
   return (
-    <div className={layout.wrap}>
+    <Container>
       <section className={hero.hero} aria-labelledby="hero-title">
         <div className={hero.copy}>
           <div className={hero.eyebrow}>
@@ -63,22 +64,16 @@ export default function Hero({ t }) {
           </h1>
           <p>{t.intro}</p>
           <div className={hero.actions}>
-            <a className="pixelLink solid" href={`#${socialSection.id}`}>
+            <Button href={`#${socialSection.id}`}>
               {t.browse} <Icon name="heart" size={18} />
-            </a>
-            <a
-              className="pixelLink"
-              href={asset(mediaKit)}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={t.openKit}
-            >
+            </Button>
+            <Button variant="outline" href={asset(mediaKit)} external title={t.openKit}>
               {t.mediaKit} <Icon name="external-link" size={18} />
-            </a>
+            </Button>
           </div>
         </div>
         <InteractiveArt alt={t.artAlt} />
       </section>
-    </div>
+    </Container>
   );
 }

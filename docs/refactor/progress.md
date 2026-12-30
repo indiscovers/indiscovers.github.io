@@ -1,6 +1,6 @@
 # Progres refactor Indiscovers
 
-**Checkpoint Phase 4 — COMPLETED.** Berhenti dan tunggu persetujuan eksplisit sebelum Phase 5.
+**Checkpoint Phase 5 — COMPLETED.** Berhenti dan tunggu persetujuan eksplisit sebelum Phase 6.
 
 Master plan lokal berada di [Indiscovers-Foundation-Refactor.md](../Indiscovers-Foundation-Refactor.md). File asli pengguna tetap untracked. Branch kerja `refactor/indiscovers-foundation`. Acuan sebelum audit `7036390d2f4ba564f64ccda32417a896cbb81a77`. Commit Phase 0 adalah `a33a8d0`.
 
@@ -11,7 +11,7 @@ Master plan lokal berada di [Indiscovers-Foundation-Refactor.md](../Indiscovers-
 | 2 Konfigurasi dan logika | COMPLETED | Konfigurasi publik terpusat, navigasi mengikuti section yang tersedia, 11 tes Node dan 59 tes Playwright lulus |
 | 3 Struktur berdasarkan fitur | COMPLETED | App dan HomePage terpisah, empat fitur tertata, 74 import lokal valid dan 632 PNG identik |
 | 4 Fondasi design system | COMPLETED | 71 token, 99 perbandingan gaya dan 632 PNG identik. Dialog X memakai CSS Modules |
-| 5 Komponen UI bersama | Belum dimulai | Pertahankan semantik dan DOM |
+| 5 Komponen UI bersama | COMPLETED | Enam komponen bersama, 7 perbandingan DOM, 99 perbandingan gaya dan 632 PNG identik |
 | 6 Carousel dan media sosial | Belum dimulai | Pertahankan fokus, swipe, timer dan dialog |
 | 7 Bahasa | Belum dimulai | UI dan konten editorial |
 | 8 Aset dan build | Belum dimulai | Gambar, CSP dan deployment |
@@ -102,6 +102,22 @@ Acuan kode Phase 3 adalah `5e36f87`. Acuan visual tetap 632 PNG Phase 0. [Pandua
 - CSS bertambah dari 23.975 ke 29.393 byte (+5.418), JavaScript dari 278.998 ke 279.316 byte (+318). Total dist naik dari 5.042.538 ke 5.048.274 byte (+5.736). Sebanyak 18 dari 21 berkas identik. HTML hanya berbeda pada nama bundle CSS dan JavaScript.
 - Browser yang diuji adalah Edge 159.0.4402.78 di Windows. Clipboard, iframe X dan Formspree disimulasikan. Axe tidak menemukan pelanggaran. Kontras tetap perlu diperiksa manual. Tidak ada push, merge, PR atau deploy.
 
+## Phase 5
+
+Acuan kode Phase 4 adalah `b66daf7`. Acuan visual tetap 632 PNG Phase 0. [Panduan komponen](../../README.md#komponen-bersama) menjelaskan pemakaian dan semantik enam komponen baru.
+
+- Button menghasilkan tautan untuk navigasi di hero dan tombol submit untuk formulir. IconButton meneruskan nama aksesibel, atribut ARIA, handler dan ref ke tombol asli. ExternalLink menyatukan atribut tab baru. Tautan kredit footer dan mailto tetap memakai perilaku aslinya.
+- Container menerapkan lebar konten pada elemen yang ada. BrandLink menyatukan logo header dan footer dengan ukuran serta label semula. Section memakai SectionHead dan menjaga pembungkus bagian sosial agar latarnya tetap selebar layar.
+- Dalam JSX, deklarasi `target="_blank"` berkurang dari 6 menjadi 1, pemakaian langsung `layout.wrap` dari 6 menjadi 1 dan `pixelLink` dari 3 menjadi 1. Kontrol khusus dialog, logika carousel dan isian formulir tetap di fitur masing-masing. CSS, token, aset, CMS, dependensi dan konfigurasi deployment tetap.
+
+### Hasil verifikasi
+
+- `npm run check` lulus. ESLint, Prettier, 11/11 tes Node, validasi CMS, build produksi, 16/16 E2E, 8/8 pemindaian axe dan 36/36 skenario visual lulus. Tes mencakup urutan Tab dan Shift+Tab di hero, Enter menuju Media Sosial dan beranda, tipe tombol salin dan submit serta atribut tautan tab baru.
+- Pemeriksaan lokal membandingkan elemen, atribut yang diurutkan dan simpul teks di body dengan Phase 4. Tujuh kondisi cocok, mencakup desktop, bahasa Inggris, menu seluler, tema gelap, kartu embed, dialog X dan formulir terisi. Seluruh 99 perbandingan gaya dan dimensi cocok tanpa overflow horizontal. Perbandingan byte independen mengonfirmasi 632/632 PNG identik. Seluruh 87 import relatif termasuk CSS valid tanpa siklus.
+- JavaScript turun dari 279.316 menjadi 279.257 byte (−59). CSS tetap identik sebesar 29.393 byte. Total dist turun dari 5.048.274 menjadi 5.048.215 byte. Sebanyak 19 dari 21 berkas identik. HTML hanya berubah pada nama bundle JavaScript.
+- Uji tambahan server pengembangan sempat menghasilkan pesan React `Invalid hook call` saat optimasi dependensi Vite dengan HMR dimatikan. Masalah tidak muncul kembali dengan konfigurasi proyek maupun cache baru dengan dan tanpa HMR. Menu, Escape dan pemulihan fokus lulus sebelum dan sesudah reload tanpa error atau warning. Tidak ada perubahan konfigurasi.
+- Browser yang diuji adalah Edge 159.0.4402.78 di Windows. Clipboard, iframe X dan Formspree disimulasikan. Axe tidak menemukan pelanggaran. Kontras tetap perlu ditinjau manual. Tidak ada push, merge, PR atau deploy.
+
 ## Langkah berikutnya
 
-Tunggu persetujuan untuk Phase 5. Baca kembali master plan dan progres sebelum mengekstrak pola UI bersama. Pertahankan semantik tombol dan tautan, struktur DOM, nama aksesibel, urutan fokus dan selector animasi. Jalankan `npm run check` dengan baseline yang sama. Hash commit checkpoint ini dapat dilihat dengan `git log -1 --format=%H -- docs/refactor/progress.md` sebelum fase berikutnya.
+Tunggu persetujuan untuk Phase 6. Baca kembali master plan dan progres sebelum memisahkan mekanisme carousel dari konten media sosial. Pertahankan fokus keyboard, swipe, autoplay, reduced motion, slide nonaktif, sanitasi embed, perilaku dialog dan pemeriksaan pesan iframe. Uji nol, satu dan beberapa postingan. Jalankan `npm run check` dengan baseline yang sama. Hash commit checkpoint ini dapat dilihat dengan `git log -1 --format=%H -- docs/refactor/progress.md` sebelum fase berikutnya.

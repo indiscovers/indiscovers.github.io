@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { logo } from '../../config/site.js';
 import { xOrigin, xTimeoutMs, xWidgetUrl } from '../../config/social.js';
 import { asset } from '../../utils/asset.js';
+import ExternalLink from '../../components/ui/ExternalLink.jsx';
 import Icon from '../../components/ui/Icon.jsx';
 import styles from './XPost.module.css';
 
@@ -58,9 +59,7 @@ export function PostDialog({ post, title, language, close }) {
             {title}
           </strong>
           <span className={styles.postLines} />
-          <a href={post.url} target="_blank" rel="noopener noreferrer">
-            {en ? 'Open X' : 'Buka X'} ↗
-          </a>
+          <ExternalLink href={post.url}>{en ? 'Open X' : 'Buka X'} ↗</ExternalLink>
           <button
             type="button"
             aria-label={en ? 'Close' : 'Tutup'}
@@ -84,9 +83,7 @@ export function PostDialog({ post, title, language, close }) {
               ) : (
                 <>
                   {en ? 'Could not load this post.' : 'Postingan belum bisa dimuat.'}
-                  <a href={post.url} target="_blank" rel="noopener noreferrer">
-                    {en ? 'Read on X' : 'Baca di X'} ↗
-                  </a>
+                  <ExternalLink href={post.url}>{en ? 'Read on X' : 'Baca di X'} ↗</ExternalLink>
                 </>
               )}
             </div>
@@ -118,9 +115,7 @@ export default function XPost({ post, title, language, active, onPopup }) {
         <button type="button" aria-haspopup="dialog" onClick={() => onPopup({ post, title })}>
           {en ? 'View post' : 'Lihat postingan'} <span aria-hidden="true">⛶</span>
         </button>
-        <a href={post.url} target="_blank" rel="noopener noreferrer">
-          {en ? 'Open X' : 'Buka X'} ↗
-        </a>
+        <ExternalLink href={post.url}>{en ? 'Open X' : 'Buka X'} ↗</ExternalLink>
       </div>
     </div>
   );

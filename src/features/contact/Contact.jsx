@@ -1,11 +1,9 @@
 import ContactForm from './ContactForm.jsx';
-import Icon from '../../components/ui/Icon.jsx';
+import { IconButton } from '../../components/ui/Button.jsx';
 import { useRef, useEffect, useState } from 'react';
 import { copyFeedbackMs, email } from '../../config/contact.js';
 import { contactSection } from '../../config/navigation.js';
-import { cx } from '../../utils/cx.js';
-import SectionHead from '../../components/layout/SectionHead.jsx';
-import layout from '../../components/layout/Layout.module.css';
+import Section from '../../components/layout/Section.jsx';
 import contact from './Contact.module.css';
 
 export default function Contact({ t }) {
@@ -33,8 +31,7 @@ export default function Contact({ t }) {
     }
   };
   return (
-    <section id={contactSection.id} className={cx(contact.contact, layout.wrap)} data-reveal>
-      <SectionHead>{t.contactIndex}</SectionHead>
+    <Section id={contactSection.id} className={contact.contact} index={t.contactIndex}>
       <div className={contact.panel}>
         <div className={contact.info}>
           <h2>{t.contactHeading}</h2>
@@ -44,14 +41,17 @@ export default function Contact({ t }) {
             <a href={'mailto:' + email} ref={address}>
               {email}
             </a>
-            <button type="button" title={t.copyEmail} aria-label={t.copyEmail} onClick={copyEmail}>
-              <Icon name={feedback === 'copied' ? 'check' : 'copy'} size={20} />
-            </button>
+            <IconButton
+              label={t.copyEmail}
+              title={t.copyEmail}
+              icon={feedback === 'copied' ? 'check' : 'copy'}
+              onClick={copyEmail}
+            />
             <span role="status">{feedback ? t[feedback] : ''}</span>
           </div>
         </div>
         <ContactForm t={t} />
       </div>
-    </section>
+    </Section>
   );
 }

@@ -1,10 +1,11 @@
 import Icon from '../../components/ui/Icon.jsx';
+import ExternalLink from '../../components/ui/ExternalLink.jsx';
 import Carousel from './Carousel.jsx';
 import tiktok from '../../content/tiktok.json';
 import x from '../../content/x.json';
 import { socialSection } from '../../config/navigation.js';
 import { tiktokProfile, xProfile } from '../../config/social.js';
-import SectionHead from '../../components/layout/SectionHead.jsx';
+import Section from '../../components/layout/Section.jsx';
 import layout from '../../components/layout/Layout.module.css';
 import social from './Social.module.css';
 
@@ -17,7 +18,7 @@ function Profile({ profile, language, t }) {
   const { id, name, handle, url } = profile;
   return (
     <article className={social.card} data-platform={id}>
-      <a href={url} target="_blank" rel="noopener noreferrer" className={social.profile}>
+      <ExternalLink href={url} className={social.profile}>
         <span className={social.icon}>
           <Icon name={id === 'twitter' ? 'x' : 'tiktok'} size={24} />
         </span>
@@ -31,7 +32,7 @@ function Profile({ profile, language, t }) {
             <Icon name="external-link" size={16} />
           </span>
         </span>
-      </a>
+      </ExternalLink>
       <Carousel profile={profile} language={language} t={t} />
     </article>
   );
@@ -39,21 +40,18 @@ function Profile({ profile, language, t }) {
 
 export default function Social({ t, language }) {
   return (
-    <section id={socialSection.id} className={social.social} data-reveal>
-      <div className={layout.wrap}>
-        <SectionHead>{t.socialIndex}</SectionHead>
-        <div className={social.title}>
-          <h2>
-            {t.socialHeading}
-            <span className={layout.dot}>.</span>
-          </h2>
-        </div>
-        <div className={social.cards}>
-          {profiles.map((profile) => (
-            <Profile key={profile.id} profile={profile} language={language} t={t} />
-          ))}
-        </div>
+    <Section id={socialSection.id} className={social.social} index={t.socialIndex} fullWidth>
+      <div className={social.title}>
+        <h2>
+          {t.socialHeading}
+          <span className={layout.dot}>.</span>
+        </h2>
       </div>
-    </section>
+      <div className={social.cards}>
+        {profiles.map((profile) => (
+          <Profile key={profile.id} profile={profile} language={language} t={t} />
+        ))}
+      </div>
+    </Section>
   );
 }

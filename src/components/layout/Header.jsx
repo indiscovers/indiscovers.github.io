@@ -1,10 +1,10 @@
-import Icon from '../ui/Icon.jsx';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import useNavigation from './useNavigation.js';
-import { languages, logo, siteName } from '../../config/site.js';
+import { languages } from '../../config/site.js';
 import { cx } from '../../utils/cx.js';
-import { asset } from '../../utils/asset.js';
-import layout from './Layout.module.css';
+import { IconButton } from '../ui/Button.jsx';
+import BrandLink from './BrandLink.jsx';
+import Container from './Container.jsx';
 import header from './Header.module.css';
 
 export default function Header({ t, language, setLanguage, theme, setTheme }) {
@@ -62,14 +62,8 @@ export default function Header({ t, language, setLanguage, theme, setTheme }) {
   }
   return (
     <div className={cx(header.shell, compact && header.scrolled)}>
-      <header className={cx(header.header, layout.wrap)}>
-        <a className={layout.brand} href="#home" aria-label={t.homeLabel}>
-          <img src={asset(logo)} alt="" width="38" height="38" />
-          <span>
-            {siteName.toLowerCase()}
-            <span className={layout.dot}>.</span>
-          </span>
-        </a>
+      <Container as="header" className={header.header}>
+        <BrandLink size={38} label={t.homeLabel} />
         <nav ref={nav} className={header.desktopNav} aria-label={t.navLabel}>
           {renderLinks()}
           <span className={header.underline} aria-hidden="true" />
@@ -88,27 +82,23 @@ export default function Header({ t, language, setLanguage, theme, setTheme }) {
             </button>
           ))}
         </div>
-        <button
+        <IconButton
           className={header.themeToggle}
-          type="button"
-          aria-label={themeLabel}
+          icon={isDark ? 'sun' : 'moon'}
+          label={themeLabel}
           title={themeLabel}
           aria-pressed={isDark}
           onClick={() => setTheme(isDark ? 'light' : 'dark')}
-        >
-          <Icon name={isDark ? 'sun' : 'moon'} size={20} />
-        </button>
-        <button
+        />
+        <IconButton
           ref={toggle}
           className={header.menuToggle}
-          type="button"
-          aria-label={menuOpen ? t.closeMenu : t.openMenu}
+          icon={menuOpen ? 'times' : 'bars'}
+          label={menuOpen ? t.closeMenu : t.openMenu}
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
           onClick={() => setMenuOpen(!menuOpen)}
-        >
-          <Icon name={menuOpen ? 'times' : 'bars'} size={20} />
-        </button>
+        />
         <nav
           id="mobile-navigation"
           className={header.mobileNav}
@@ -117,7 +107,7 @@ export default function Header({ t, language, setLanguage, theme, setTheme }) {
         >
           {renderLinks(() => setMenuOpen(false))}
         </nav>
-      </header>
+      </Container>
       <div ref={progress} className={header.progress} aria-hidden="true" />
     </div>
   );
