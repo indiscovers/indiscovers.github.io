@@ -51,4 +51,6 @@ Jalankan `npm ci --ignore-scripts`, `npm audit --audit-level=high`, `npm test`, 
 
 Build memeriksa konten kedua bahasa dan tautan sesuai pola di `.pages.yml`. Gunakan thumbnail JPG, PNG, WebP, GIF, atau AVIF. Hindari karakter `?`, `#`, dan `%` pada nama file. Jika validasi gagal, perbaiki entri atau unggahan yang disebutkan di log build Cloudflare. Situs yang sudah terbit tetap tersedia.
 
-Uji kebijakan CSP pada hasil build dengan `npm run preview`. ID publik Formspree di `src/contact.js` dipakai oleh formulir dan kebijakan koneksi. Atur filter spam dan pembatasan pengiriman di Formspree karena validasi browser hanya berlaku untuk pengunjung yang memakai formulir situs.
+Konfigurasi publik ada di `src/config/`. File `site.js` mengatur identitas situs, bahasa dan tema. Urutan tautan header mengikuti `navigation.js`. Profil sosial dan pengaturan carousel ada di `social.js`. Pastikan domain tetap sesuai dengan `public/robots.txt` dan `public/sitemap.xml`, serta akun dan batas postingan sesuai dengan `.pages.yml`.
+
+Uji kebijakan CSP pada hasil build dengan `npm run preview`. ID publik Formspree di `src/config/contact.js` dipakai oleh formulir dan kebijakan koneksi. Atur filter spam dan pembatasan pengiriman di Formspree karena validasi browser hanya berlaku untuk pengunjung yang memakai formulir situs.

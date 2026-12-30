@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useState } from 'react';
 
-const INTERVAL_MS = 8000;
+import { carousel } from '../config/social.js';
 
 export default function useAutoplay(slides, enabled, index, reading, onAdvance) {
   const advance = useEffectEvent(onAdvance);
@@ -19,10 +19,10 @@ export default function useAutoplay(slides, enabled, index, reading, onAdvance) 
     const update = () => setVisible(inView && !document.hidden);
     const observer = new IntersectionObserver(
       ([entry]) => {
-        inView = entry.intersectionRatio >= 0.5;
+        inView = entry.intersectionRatio >= carousel.visibilityThreshold;
         update();
       },
-      { threshold: 0.5 },
+      { threshold: carousel.visibilityThreshold },
     );
     observer.observe(slides.current);
     motion.addEventListener('change', stop);
@@ -36,7 +36,7 @@ export default function useAutoplay(slides, enabled, index, reading, onAdvance) 
 
   useEffect(() => {
     if (!enabled || paused || reading || !visible) return;
-    const timer = setTimeout(() => advance(), INTERVAL_MS);
+    const timer = setTimeout(() => advance(), carousel.intervalMs);
     return () => clearTimeout(timer);
   }, [enabled, paused, reading, visible, index]);
 

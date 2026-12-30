@@ -1,4 +1,7 @@
 import { test, expect } from './fixtures.js';
+import { siteName, siteUrl, storageKeys } from '../src/config/site.js';
+import { tiktokProfile, xProfile, xWidgetUrl } from '../src/config/social.js';
+import { formEndpoint } from '../src/config/contact.js';
 
 // Hit sticky controls where the user sees them, without scrolling them into view.
 async function clickAtCenter(page, control) {
@@ -42,6 +45,31 @@ test('landing page, skip link, artwork and media kit', async ({ page, request })
   await expect(art).not.toHaveCSS('transform', 'none');
   await page.mouse.move(1, 1);
   await expect(art).toHaveCSS('transform', 'none');
+});
+
+test('production metadata, theme bootstrap and CSP match public settings', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveTitle(siteName);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', siteUrl);
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', siteUrl);
+  await expect(page.locator('meta[name="twitter:site"]')).toHaveAttribute(
+    'content',
+    xProfile.handle,
+  );
+  const data = await page.locator('script[type="application/ld+json"]').textContent();
+  expect(JSON.parse(data)).toMatchObject({
+    name: siteName,
+    url: siteUrl,
+    sameAs: [tiktokProfile.url, xProfile.url],
+  });
+  const policy = await page
+    .locator('meta[http-equiv="Content-Security-Policy"]')
+    .getAttribute('content');
+  expect(policy.split('; ')).toEqual(
+    expect.arrayContaining([`frame-src ${xWidgetUrl}`, `connect-src ${formEndpoint}`]),
+  );
+  const bootstrap = await page.locator('head script:not([type])').textContent();
+  expect(bootstrap).toContain(storageKeys.theme);
 });
 
 test('language and theme persist across reloads', async ({ page }) => {
@@ -91,6 +119,77 @@ test('desktop anchors, active indicator and scroll progress', async ({ page }) =
   await page.getByRole('link', { name: 'Kembali ke atas' }).click();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await expect(nav.locator('[aria-current]')).toHaveCount(0);
+});
+
+test('anchors sharing the end of a short page retain the right indicator', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const nav = page.getByRole('navigation');
+  const progress = page.locator('header + div');
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  await page.setViewportSize({ width: 1366, height: height - 240 });
+  await page.evaluate(() => scrollTo(0, 120));
+  await expect(progress).toHaveCSS('transform', 'matrix(0.5, 0, 0, 1, 0, 0)');
+  for (const id of ['contact', 'social']) {
+    const link = nav.locator(`a[href="#${id}"]`);
+    await clickAtCenter(page, link);
+    await expect(page).toHaveURL(new RegExp('#' + id + '$'));
+    await expect(link).toHaveAttribute('aria-current', 'location');
+    await expect(progress).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
+  }
+  await clickAtCenter(page, page.getByRole('button', { name: 'EN — English' }));
+  await expect(nav.locator('[aria-current]')).toHaveAttribute('href', '#social');
+  await expect
+    .poll(() =>
+      nav.evaluate((bar) => {
+        const link = bar.querySelector('[aria-current]').getBoundingClientRect();
+        const line = bar.querySelector('span').getBoundingClientRect();
+        return Math.max(Math.abs(link.x - line.x), Math.abs(link.width - line.width));
+      }),
+    )
+    .toBeLessThanOrEqual(1);
+});
+
+test('two targets reserve the last third of a short scroll for the first link', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const nav = page.getByRole('navigation');
+  // Keep the original layout while making the first anchor unavailable.
+  await page.locator('#about').evaluate((section) => section.removeAttribute('id'));
+  await page.setViewportSize({ width: 1365, height: 768 });
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  await page.setViewportSize({ width: 1365, height: height - 240 });
+  await expect(nav.getByRole('link')).toHaveCount(2);
+  const active = nav.locator('[aria-current]');
+  await page.evaluate(() => scrollTo(0, 144));
+  await expect(page.locator('header + div')).toHaveCSS('transform', 'matrix(0.6, 0, 0, 1, 0, 0)');
+  await expect(active).toHaveCount(0);
+  await page.evaluate(() => scrollTo(0, 170));
+  await expect(active).toHaveAttribute('href', '#social');
+  await page.evaluate(() => scrollTo(0, 240));
+  await expect(active).toHaveAttribute('href', '#contact');
+});
+
+test('a non-scrollable page handles missing sections in both menus', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 3600 });
+  await page.goto('/');
+  const nav = page.getByRole('navigation');
+  await expect(page.locator('header + div')).toHaveCSS('transform', 'matrix(0, 0, 0, 1, 0, 0)');
+  await page.locator('#social').evaluate((section) => section.remove());
+  await expect(page.locator('header nav a[href="#social"]')).toHaveCount(0);
+  await expect(nav.getByRole('link')).toHaveCount(2);
+  for (const id of ['contact', 'about']) {
+    const link = nav.locator(`a[href="#${id}"]`);
+    await clickAtCenter(page, link);
+    await expect(link).toHaveAttribute('aria-current', 'location');
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: /navigasi/ }).click();
+  await expect(nav.getByRole('link')).toHaveCount(2);
+  await navigate(page, nav.locator('a[href="#contact"]'), 'contact');
 });
 
 test('mobile menu opens, dismisses and navigates', async ({ page }) => {

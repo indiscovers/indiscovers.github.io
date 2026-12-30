@@ -1,6 +1,6 @@
 # Progres refactor Indiscovers
 
-**Checkpoint Phase 1 — COMPLETED.** Berhenti dan tunggu persetujuan eksplisit sebelum Phase 2.
+**Checkpoint Phase 2 — COMPLETED.** Berhenti dan tunggu persetujuan eksplisit sebelum Phase 3.
 
 Master plan lokal berada di [Indiscovers-Foundation-Refactor.md](../Indiscovers-Foundation-Refactor.md). File asli pengguna tetap untracked. Branch kerja `refactor/indiscovers-foundation`. Acuan sebelum audit `7036390d2f4ba564f64ccda32417a896cbb81a77`. Commit Phase 0 adalah `a33a8d0`.
 
@@ -8,7 +8,7 @@ Master plan lokal berada di [Indiscovers-Foundation-Refactor.md](../Indiscovers-
 |---|---|---|
 | 0 Audit dan baseline | COMPLETED | Audit lokal dan pengukuran selesai, temuan lama dicatat |
 | 1 Kualitas kode dan pengujian | COMPLETED | 9 tes Node dan 55 tes Playwright lulus. Nama aksesibel ID dan EN diperbaiki sesuai persetujuan |
-| 2 Konfigurasi dan logika | Belum dimulai | Navigasi, section dan konfigurasi publik |
+| 2 Konfigurasi dan logika | COMPLETED | Konfigurasi publik terpusat, navigasi mengikuti section yang tersedia, 11 tes Node dan 59 tes Playwright lulus |
 | 3 Struktur berdasarkan fitur | Belum dimulai | Pertahankan transformasi X, CMS dan import |
 | 4 Fondasi design system | Belum dimulai | Pertahankan nilai, cascade dan motion |
 | 5 Komponen UI bersama | Belum dimulai | Pertahankan semantik dan DOM |
@@ -56,6 +56,21 @@ Gunakan Node 26.14.0, npm 11.21.3 dan Edge 159.0.4402.78 seperti pada baseline. 
 - Latar buram dialog menunjukkan variasi satu tingkat RGB saat komposisi frame. Pengujian mempertahankan hash acuan asli dan menunggu gambar yang sama persis. Dua putaran khusus pada 1024 × 768 dan 1920 × 1080 menghasilkan 16/16 skenario lulus. Rincian ada di [prosedur visual](visual-regression.md).
 - Browser yang diuji hanya Edge di Windows. Clipboard, iframe X dan Formspree disimulasikan. Swipe memakai sentuhan Chromium melalui CDP. Pemeriksaan otomatis belum menggantikan tinjauan kontras dan pembaca layar. Tidak ada push, merge, PR atau deploy.
 
+## Phase 2
+
+Acuan kode Phase 1 adalah `68031f6`. Acuan visual tetap 632 PNG Phase 0. Tidak ada perubahan CSS, konten CMS, dependensi, konfigurasi Cloudflare atau baseline.
+
+- `src/config/site.js`, `navigation.js`, `social.js` dan `contact.js` menyatukan konfigurasi publik. Vite memakai nilai yang sama untuk metadata, skrip tema sebelum render, URL iframe X dan koneksi Formspree. Kunci tema disisipkan sebelum hash CSP dihitung. Validasi build mengikuti bahasa dan batas postingan yang sama dengan aplikasi.
+- Sebelumnya daftar tautan muncul di Header dan useNavigation. Perhitungan scroll memakai angka tetap untuk tiga section. Kedua menu dan indikator kini memakai satu daftar. Perhitungan hanya memakai target yang tersedia. Untuk tiga target, ambang tetap sama. Anchor yang berbagi posisi akhir tetap dapat dibedakan.
+- Pengujian baru mencakup konsistensi CMS, domain, metadata dan CSP, progress pada halaman pendek, posisi garis aktif setelah pergantian bahasa, dua target, target hilang serta halaman tanpa scroll. Saat menyusun tes, isi skrip dibaca melalui textContent dan tinggi halaman diukur setelah perubahan lebar viewport.
+- Perbandingan awal menemukan perbedaan piksel di footer pada 34 dari 36 skenario. Pemisahan spasi dan nama situs menjadi dua simpul teks memengaruhi cara Edge merender huruf. Uji terisolasi pada 320 × 568 mengonfirmasi penyebabnya. Spasi dan nama situs dikembalikan ke satu simpul teks. Seluruh pengujian diulang tanpa mengubah toleransi.
+
+### Hasil verifikasi
+
+- `npm run check` lulus. ESLint tanpa warning, Prettier sesuai, 11/11 tes Node, validasi CMS, build produksi, 15/15 E2E, 8/8 pemindaian axe dan 36/36 skenario visual lulus. Pemeriksaan byte independen mengonfirmasi 632/632 PNG identik. Transformasi HTML mode pengembangan juga diperiksa.
+- JavaScript berubah dari 278.483 menjadi 278.924 byte (+441). CSS tetap 23.975 byte. Total dist berubah dari 5.042.023 menjadi 5.042.464 byte. Sebanyak 19 dari 21 berkas identik. HTML hasil build sama setelah nama bundle JavaScript dinormalisasi.
+- Cakupan browser terbatas pada Edge lokal. Clipboard, iframe X dan Formspree disimulasikan. Axe tidak menemukan pelanggaran. Kontras tetap memerlukan pemeriksaan manual. Tidak ada push, merge, PR atau deploy.
+
 ## Langkah berikutnya
 
-Hanya setelah mendapat persetujuan, baca kembali master plan dan progres untuk memulai Phase 2. Tujuannya menyatukan konfigurasi publik dan daftar navigasi. Risiko utamanya adalah perubahan posisi indikator, anchor pada halaman pendek, progress scroll serta integrasi CMS dan CSP. Gunakan `npm run check` dan pertahankan baseline. Hash commit checkpoint ini dapat dilihat dengan `git log -1 --format=%H -- docs/refactor/progress.md` sebelum fase berikutnya.
+Tunggu persetujuan untuk Phase 3. Baca kembali master plan dan progres sebelum memisahkan struktur berdasarkan fitur. Periksa import, urutan CSS, path aset, transformasi X di Vite, integrasi CMS, Formspree dan inisialisasi tema setiap kali memindahkan berkas. Jalankan `npm run check` dengan baseline yang sama. Hash commit checkpoint ini dapat dilihat dengan `git log -1 --format=%H -- docs/refactor/progress.md` sebelum fase berikutnya.

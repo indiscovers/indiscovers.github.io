@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useSubmit } from '@formspree/react';
-import { formId } from '../contact.js';
+import { formId } from '../config/contact.js';
 import Icon from './Icon.jsx';
 import contact from '../Contact.module.css';
 export default function ContactForm({ t }) {

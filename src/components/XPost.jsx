@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { logo } from '../config/site.js';
+import { xOrigin, xTimeoutMs, xWidgetUrl } from '../config/social.js';
+import { asset } from '../utils.js';
 import Icon from './Icon.jsx';
 import './XPost.css';
 
@@ -20,11 +23,7 @@ export function PostDialog({ post, title, language, close }) {
   useEffect(() => {
     dialog.current.showModal();
     function receive(event) {
-      if (
-        event.origin !== 'https://platform.twitter.com' ||
-        event.source !== frame.current?.contentWindow
-      )
-        return;
+      if (event.origin !== xOrigin || event.source !== frame.current?.contentWindow) return;
       // Accept only dimension updates from the currently displayed X frame.
       const message = event.data?.['twttr.embed'];
       if (message?.method !== 'twttr.private.resize') return;
@@ -33,7 +32,7 @@ export function PostDialog({ post, title, language, close }) {
       clearTimeout(timer);
       setHeight(size);
     }
-    const timer = setTimeout(() => setHeight(0), 15000);
+    const timer = setTimeout(() => setHeight(0), xTimeoutMs);
     window.addEventListener('message', receive);
     return () => {
       window.removeEventListener('message', receive);
@@ -75,7 +74,7 @@ export function PostDialog({ post, title, language, close }) {
         <div className="postScroll" tabIndex={0} aria-label={en ? 'Post' : 'Isi postingan'}>
           {!height && (
             <div className="postWait" role="status">
-              <img width="56" height="56" src="/assets/logo.png" alt="" />
+              <img width="56" height="56" src={asset(logo)} alt="" />
               {height === null ? (
                 en ? (
                   'Loading post…'
@@ -98,7 +97,7 @@ export function PostDialog({ post, title, language, close }) {
               title={title}
               className="postWidget"
               referrerPolicy="no-referrer"
-              src={'https://platform.twitter.com/embed/Tweet.html?' + params}
+              src={xWidgetUrl + '?' + params}
               height={height ?? 1}
             />
           )}

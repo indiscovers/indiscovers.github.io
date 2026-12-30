@@ -1,6 +1,7 @@
 import Icon from './Icon.jsx';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import useNavigation from '../hooks/useNavigation.js';
+import { languages, logo, siteName } from '../config/site.js';
 import { cx, asset } from '../utils.js';
 import layout from '../Layout.module.css';
 import header from '../Header.module.css';
@@ -10,7 +11,7 @@ export default function Header({ t, language, setLanguage, theme, setTheme }) {
   const progress = useRef(null);
   const nav = useRef(null);
   const toggle = useRef(null);
-  const { active, compact } = useNavigation(progress);
+  const { active, compact, links } = useNavigation(progress);
   useLayoutEffect(() => {
     const bar = nav.current;
     const measure = () => {
@@ -23,7 +24,7 @@ export default function Header({ t, language, setLanguage, theme, setTheme }) {
     const observer = new ResizeObserver(measure);
     observer.observe(bar);
     return () => observer.disconnect();
-  }, [active, language]);
+  }, [active, language, links]);
   useEffect(() => {
     if (!menuOpen) return;
     function close(e) {
@@ -44,35 +45,41 @@ export default function Header({ t, language, setLanguage, theme, setTheme }) {
       document.removeEventListener('pointerdown', close);
     };
   }, [menuOpen]);
-  const links = [
-    ['about', 'aboutNav'],
-    ['social', 'socialNav'],
-    ['contact', 'contactNav'],
-  ];
+  const isDark = theme === 'dark';
+  const themeLabel = isDark ? t.lightMode : t.themeLabel;
+  function renderLinks(onClick) {
+    return links.map(({ id, label }) => (
+      <a
+        key={id}
+        href={`#${id}`}
+        aria-current={active === id ? 'location' : undefined}
+        onClick={onClick}
+      >
+        {t[label]}
+      </a>
+    ));
+  }
   return (
     <div className={cx(header.shell, compact && header.scrolled)}>
       <header className={cx(header.header, layout.wrap)}>
         <a className={layout.brand} href="#home" aria-label={t.homeLabel}>
-          <img src={asset('logo.png')} alt="" width="38" height="38" />
+          <img src={asset(logo)} alt="" width="38" height="38" />
           <span>
-            indiscovers<span className={layout.dot}>.</span>
+            {siteName.toLowerCase()}
+            <span className={layout.dot}>.</span>
           </span>
         </a>
         <nav ref={nav} className={header.desktopNav} aria-label={t.navLabel}>
-          {links.map(([id, key]) => (
-            <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>
-              {t[key]}
-            </a>
-          ))}
+          {renderLinks()}
           <span className={header.underline} aria-hidden="true" />
         </nav>
         <div className={header.languageSwitch} role="group" aria-label={t.languageLabel}>
-          {['id', 'en'].map((lang) => (
+          {Object.entries(languages).map(([lang, label]) => (
             <button
               key={lang}
               type="button"
               lang={lang}
-              aria-label={lang === 'id' ? 'ID — Bahasa Indonesia' : 'EN — English'}
+              aria-label={label}
               aria-pressed={language === lang}
               onClick={() => setLanguage(lang)}
             >
@@ -83,12 +90,12 @@ export default function Header({ t, language, setLanguage, theme, setTheme }) {
         <button
           className={header.themeToggle}
           type="button"
-          aria-label={theme === 'dark' ? t.lightMode : t.themeLabel}
-          title={theme === 'dark' ? t.lightMode : t.themeLabel}
-          aria-pressed={theme === 'dark'}
-          onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+          aria-label={themeLabel}
+          title={themeLabel}
+          aria-pressed={isDark}
+          onClick={() => setTheme(isDark ? 'light' : 'dark')}
         >
-          <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={20} />
+          <Icon name={isDark ? 'sun' : 'moon'} size={20} />
         </button>
         <button
           ref={toggle}
@@ -107,16 +114,7 @@ export default function Header({ t, language, setLanguage, theme, setTheme }) {
           aria-label={t.navLabel}
           hidden={!menuOpen}
         >
-          {links.map(([id, key]) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              aria-current={active === id ? 'location' : undefined}
-              onClick={() => setMenuOpen(false)}
-            >
-              {t[key]}
-            </a>
-          ))}
+          {renderLinks(() => setMenuOpen(false))}
         </nav>
       </header>
       <div ref={progress} className={header.progress} aria-hidden="true" />

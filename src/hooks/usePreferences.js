@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { translations } from '../translations.js';
+import { defaultLanguage, languages, storageKeys, themeColors } from '../config/site.js';
 
 const readPreference = (key) => {
   try {
@@ -15,21 +16,20 @@ const savePreference = (key, value) => {
 };
 
 export default function usePreferences() {
-  const [language, setLanguage] = useState(() =>
-    readPreference('indiscovers-language') === 'en' ? 'en' : 'id',
-  );
+  const [language, setLanguage] = useState(() => {
+    const saved = readPreference(storageKeys.language);
+    return Object.hasOwn(languages, saved) ? saved : defaultLanguage;
+  });
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme);
   useEffect(() => {
     document.documentElement.lang = language;
     document.querySelector('meta[name="description"]').content = translations[language].description;
-    savePreference('indiscovers-language', language);
+    savePreference(storageKeys.language, language);
   }, [language]);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#101e2b' : '#f1efe8');
-    savePreference('indiscovers-theme', theme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColors[theme]);
+    savePreference(storageKeys.theme, theme);
   }, [theme]);
   return { language, setLanguage, theme, setTheme };
 }

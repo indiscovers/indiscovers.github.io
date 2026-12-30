@@ -1,6 +1,7 @@
 import XPost, { PostDialog } from './XPost.jsx';
 import { useRef, useState } from 'react';
 import useAutoplay from '../hooks/useAutoplay.js';
+import { carousel } from '../config/social.js';
 import Icon from './Icon.jsx';
 import social from '../Social.module.css';
 
@@ -11,7 +12,7 @@ function visiblePosts({ posts, hosts }) {
       const link = new URL(post.url);
       return link.protocol === 'https:' && hosts.includes(link.hostname);
     })
-    .slice(0, 3);
+    .slice(0, carousel.maxPosts);
 }
 
 export default function Carousel({ profile, language, t }) {
@@ -42,7 +43,7 @@ export default function Carousel({ profile, language, t }) {
     setIndex((current) => (current + count + delta) % count);
   }
   function onKeyDown(event) {
-    if (count < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    if (!hasMultiplePosts || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
     const delta = event.key === 'ArrowLeft' ? -1 : 1;
     move(delta);
@@ -58,10 +59,11 @@ export default function Carousel({ profile, language, t }) {
     setReading(false);
     const point = start.current;
     start.current = null;
-    if (!point || count < 2) return;
+    if (!point || !hasMultiplePosts) return;
     const dx = event.changedTouches[0].clientX - point.clientX;
     const dy = event.changedTouches[0].clientY - point.clientY;
-    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    if (Math.abs(dx) < carousel.swipeDistance || Math.abs(dx) < Math.abs(dy) * carousel.swipeRatio)
+      return;
     move(dx < 0 ? 1 : -1);
   }
 

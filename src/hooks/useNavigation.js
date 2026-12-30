@@ -1,11 +1,17 @@
 import { useLayoutEffect, useState } from 'react';
+import { navigation } from '../config/navigation.js';
+
+function findSections() {
+  return navigation.map(({ id }) => document.getElementById(id)).filter(Boolean);
+}
 
 export default function useNavigation(progress) {
   const [active, setActive] = useState('');
   const [compact, setCompact] = useState(false);
+  const [links, setLinks] = useState(navigation);
 
   useLayoutEffect(() => {
-    const sections = ['about', 'social', 'contact'].map((id) => document.getElementById(id));
+    let sections = findSections();
     let frame = 0;
     let target = location.hash.slice(1);
     let previous = window.scrollY;
@@ -18,10 +24,11 @@ export default function useNavigation(progress) {
       setCompact(y > 28);
 
       // Reserve room for each section even when several fit in one viewport.
-      const gap = Math.min(max / 4, innerHeight * 0.23);
+      const gap = Math.min(max / (sections.length + 1), innerHeight * 0.23);
       let current = '';
       sections.forEach((el, i) => {
-        const threshold = Math.min(el.offsetTop - innerHeight * 0.37, max - (2 - i) * gap);
+        const remaining = sections.length - i - 1;
+        const threshold = Math.min(el.offsetTop - innerHeight * 0.37, max - remaining * gap);
         if (y > 1 && y >= threshold - 1) current = el.id;
       });
       if (y < previous - 1 && y < max - 2) target = '';
@@ -48,7 +55,15 @@ export default function useNavigation(progress) {
       target = location.hash.slice(1);
       schedule();
     }
-    const observer = new ResizeObserver(schedule);
+    const observer = new ResizeObserver(() => {
+      sections = findSections();
+      setLinks(
+        sections.length === navigation.length
+          ? navigation
+          : navigation.filter(({ id }) => sections.some((el) => el.id === id)),
+      );
+      schedule();
+    });
     observer.observe(document.body);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
@@ -64,5 +79,5 @@ export default function useNavigation(progress) {
       document.removeEventListener('click', select);
     };
   }, [progress]);
-  return { active, compact };
+  return { active, compact, links };
 }

@@ -4,9 +4,20 @@ import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-import { formId } from './src/contact.js';
+import { formEndpoint } from './src/config/contact.js';
+import { defaultLanguage, siteName, siteUrl, storageKeys, themeColors } from './src/config/site.js';
+import { tiktokProfile, xProfile, xWidgetUrl } from './src/config/social.js';
 
 export default defineConfig({
+  define: {
+    'import.meta.env.SITE_NAME': JSON.stringify(siteName),
+    'import.meta.env.SITE_URL': JSON.stringify(siteUrl),
+    'import.meta.env.DEFAULT_LANGUAGE': JSON.stringify(defaultLanguage),
+    'import.meta.env.THEME_COLOR': JSON.stringify(themeColors.light),
+    'import.meta.env.TIKTOK_URL': JSON.stringify(tiktokProfile.url),
+    'import.meta.env.X_URL': JSON.stringify(xProfile.url),
+    'import.meta.env.X_HANDLE': JSON.stringify(xProfile.handle),
+  },
   plugins: [
     react(),
     {
@@ -22,6 +33,7 @@ export default defineConfig({
       transformIndexHtml(_, ctx) {
         const theme = readFileSync(new URL('./theme.js', import.meta.url), 'utf8')
           .trim()
+          .replace('%THEME_STORAGE_KEY%', storageKeys.theme)
           .replace(/\r\n?/g, '\n');
         const script = { tag: 'script', injectTo: 'head-prepend', children: theme };
         if (ctx.server) return [script];
@@ -33,7 +45,7 @@ export default defineConfig({
             injectTo: 'head-prepend',
             attrs: {
               'http-equiv': 'Content-Security-Policy',
-              content: `default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'sha256-${hash}'; frame-src https://platform.twitter.com/embed/Tweet.html; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://formspree.io/f/${formId}`,
+              content: `default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'sha256-${hash}'; frame-src ${xWidgetUrl}; style-src 'self'; img-src 'self'; font-src 'self'; connect-src ${formEndpoint}`,
             },
           },
           script,

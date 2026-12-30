@@ -1,18 +1,19 @@
 import ContactForm from './ContactForm.jsx';
 import Icon from './Icon.jsx';
 import { useRef, useEffect, useState } from 'react';
+import { copyFeedbackMs, email } from '../config/contact.js';
+import { contactSection } from '../config/navigation.js';
 import { cx } from '../utils.js';
 import SectionHead from './SectionHead.jsx';
 import layout from '../Layout.module.css';
 import contact from '../Contact.module.css';
 
-const email = 'indiscovers@gmail.com';
 export default function Contact({ t }) {
   const [feedback, setFeedback] = useState('');
   const address = useRef(null);
   useEffect(() => {
     if (!feedback) return;
-    const timer = setTimeout(() => setFeedback(''), 4500);
+    const timer = setTimeout(() => setFeedback(''), copyFeedbackMs);
     return () => clearTimeout(timer);
   }, [feedback]);
   const copyEmail = async () => {
@@ -32,7 +33,7 @@ export default function Contact({ t }) {
     }
   };
   return (
-    <section id="contact" className={cx(contact.contact, layout.wrap)} data-reveal>
+    <section id={contactSection.id} className={cx(contact.contact, layout.wrap)} data-reveal>
       <SectionHead>{t.contactIndex}</SectionHead>
       <div className={contact.panel}>
         <div className={contact.info}>

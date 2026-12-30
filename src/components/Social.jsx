@@ -2,27 +2,15 @@ import Icon from './Icon.jsx';
 import Carousel from './Carousel.jsx';
 import tiktok from '../content/tiktok.json';
 import x from '../content/x.json';
+import { socialSection } from '../config/navigation.js';
+import { tiktokProfile, xProfile } from '../config/social.js';
 import SectionHead from './SectionHead.jsx';
 import layout from '../Layout.module.css';
 import social from '../Social.module.css';
 
 const profiles = [
-  {
-    id: 'tiktok',
-    name: 'TikTok',
-    handle: '@indiscoverss',
-    url: 'https://www.tiktok.com/@indiscoverss',
-    posts: tiktok.posts,
-    hosts: ['tiktok.com', 'www.tiktok.com', 'm.tiktok.com', 'vm.tiktok.com', 'vt.tiktok.com'],
-  },
-  {
-    id: 'twitter',
-    name: 'Twitter / X',
-    handle: '@indiscovers',
-    url: 'https://x.com/indiscovers',
-    posts: x.posts,
-    hosts: ['x.com', 'www.x.com', 'twitter.com', 'www.twitter.com'],
-  },
+  { ...tiktokProfile, posts: tiktok.posts },
+  { ...xProfile, posts: x.posts },
 ];
 
 function Profile({ profile, language, t }) {
@@ -51,7 +39,7 @@ function Profile({ profile, language, t }) {
 
 export default function Social({ t, language }) {
   return (
-    <section id="social" className={social.social} data-reveal>
+    <section id={socialSection.id} className={social.social} data-reveal>
       <div className={layout.wrap}>
         <SectionHead>{t.socialIndex}</SectionHead>
         <div className={social.title}>

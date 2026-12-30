@@ -1,6 +1,8 @@
 import Icon from './Icon.jsx';
 import { useRef } from 'react';
 import { asset } from '../utils.js';
+import { mediaKit } from '../config/site.js';
+import { socialSection } from '../config/navigation.js';
 import layout from '../Layout.module.css';
 import hero from '../Hero.module.css';
 
@@ -45,7 +47,6 @@ function InteractiveArt({ alt }) {
 }
 
 export default function Hero({ t }) {
-  const mediaKit = asset('Indiscovers-Media-Kit.pdf');
   return (
     <div className={layout.wrap}>
       <section className={hero.hero} aria-labelledby="hero-title">
@@ -62,12 +63,12 @@ export default function Hero({ t }) {
           </h1>
           <p>{t.intro}</p>
           <div className={hero.actions}>
-            <a className="pixelLink solid" href="#social">
+            <a className="pixelLink solid" href={`#${socialSection.id}`}>
               {t.browse} <Icon name="heart" size={18} />
             </a>
             <a
               className="pixelLink"
-              href={mediaKit}
+              href={asset(mediaKit)}
               target="_blank"
               rel="noopener noreferrer"
               title={t.openKit}

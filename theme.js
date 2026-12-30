@@ -1,7 +1,7 @@
 (() => {
   let theme;
   try {
-    theme = localStorage.getItem('indiscovers-theme');
+    theme = localStorage.getItem('%THEME_STORAGE_KEY%');
   } catch {}
   if (theme !== 'light' && theme !== 'dark') {
     theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';

@@ -1,6 +1,8 @@
 import { prepareXPost } from './x-embed.js';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
+import { languages } from '../src/config/site.js';
+import { carousel } from '../src/config/social.js';
 
 // Use the same account and post URL patterns as the Pages CMS editor.
 const { content } = parse(readFileSync('.pages.yml', 'utf8'));
@@ -20,7 +22,7 @@ function requireText(value, field) {
 }
 
 export function checkDescriptions(data) {
-  for (const lang of ['id', 'en']) {
+  for (const lang of Object.keys(languages)) {
     for (const key of ['intro', 'aboutText', 'contactText']) {
       requireText(data?.[lang]?.[key], lang + '.' + key);
     }
@@ -28,7 +30,8 @@ export function checkDescriptions(data) {
 }
 
 export function checkPosts(platform, posts, images) {
-  if (!Array.isArray(posts) || posts.length > 3) throw new Error('Invalid posts: ' + platform);
+  if (!Array.isArray(posts) || posts.length > carousel.maxPosts)
+    throw new Error('Invalid posts: ' + platform);
   posts.forEach((post, index) => {
     const label = platform + ' #' + (index + 1);
     requireText(post?.title, label);
