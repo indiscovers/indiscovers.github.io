@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useSubmit } from '@formspree/react';
-import { formId } from '../config/contact.js';
-import Icon from './Icon.jsx';
-import contact from '../Contact.module.css';
+import { formId } from '../../config/contact.js';
+import Icon from '../../components/ui/Icon.jsx';
+import contact from './Contact.module.css';
 export default function ContactForm({ t }) {
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState('');

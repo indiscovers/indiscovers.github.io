@@ -15,10 +15,12 @@ Buka alamat yang ditampilkan Vite. Untuk membuat build produksi, jalankan `npm r
 
 ## Struktur
 
-- `src/main.jsx` memuat `src/App.jsx`. Komponen dan hook ada di `src/components` dan `src/hooks`.
-- `src/translations.js` berisi teks Indonesia dan Inggris.
-- `src/global.css` dan `src/*.module.css` berisi gaya dan tema.
-- `public/assets` berisi logo dan ilustrasi.
+- `src/main.jsx` memuat `src/styles/global.css` sebelum merender `src/app/App.jsx`. App mengatur preferensi, tautan lewati navigasi, header, halaman utama dan footer.
+- `src/pages/HomePage.jsx` menyusun isi `<main>` dari `src/features/hero`, `about`, `social` dan `contact`. Komponen, hook dan CSS khusus setiap fitur berada dalam folder fitur tersebut.
+- `src/components/ui` berisi ikon bersama. `src/components/layout` berisi header, footer, navigasi, judul section dan CSS tata letak bersama. `Section.module.css` dipakai oleh SectionHead, About dan useReveal.
+- `src/hooks` berisi usePreferences dan useReveal. Fungsi pembentuk URL aset dan penggabung nama kelas berada di `src/utils`.
+- `src/i18n/translations.js` berisi teks antarmuka Indonesia dan Inggris. Konten Pages CMS berada di `src/content` dan konfigurasi publik di `src/config`.
+- `public/assets` berisi font, logo, ilustrasi dan Media Kit. Thumbnail CMS berada di `public/uploads`.
 
 Metadata pencarian dan kartu sosial ada di `index.html`. Saat mengganti domain, perbarui juga `public/robots.txt` dan `public/sitemap.xml`.
 

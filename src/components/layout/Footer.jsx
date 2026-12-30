@@ -1,8 +1,9 @@
-import Icon from './Icon.jsx';
-import { cx, asset } from '../utils.js';
-import { iconsUrl, licenseUrl, logo, siteName } from '../config/site.js';
-import layout from '../Layout.module.css';
-import footer from '../Footer.module.css';
+import Icon from '../ui/Icon.jsx';
+import { cx } from '../../utils/cx.js';
+import { asset } from '../../utils/asset.js';
+import { iconsUrl, licenseUrl, logo, siteName } from '../../config/site.js';
+import layout from './Layout.module.css';
+import footer from './Footer.module.css';
 
 export default function Footer({ t }) {
   return (

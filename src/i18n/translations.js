@@ -1,4 +1,4 @@
-import descriptions from './content/descriptions.json';
+import descriptions from '../content/descriptions.json';
 
 export const translations = {
   id: {

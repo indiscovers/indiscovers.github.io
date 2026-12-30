@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import section from '../Section.module.css';
+import section from '../components/layout/Section.module.css';
 
 export default function useReveal() {
   useEffect(() => {

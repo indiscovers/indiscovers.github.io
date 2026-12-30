@@ -1,6 +1,6 @@
 # Progres refactor Indiscovers
 
-**Checkpoint Phase 2 — COMPLETED.** Berhenti dan tunggu persetujuan eksplisit sebelum Phase 3.
+**Checkpoint Phase 3 — COMPLETED.** Berhenti dan tunggu persetujuan eksplisit sebelum Phase 4.
 
 Master plan lokal berada di [Indiscovers-Foundation-Refactor.md](../Indiscovers-Foundation-Refactor.md). File asli pengguna tetap untracked. Branch kerja `refactor/indiscovers-foundation`. Acuan sebelum audit `7036390d2f4ba564f64ccda32417a896cbb81a77`. Commit Phase 0 adalah `a33a8d0`.
 
@@ -9,7 +9,7 @@ Master plan lokal berada di [Indiscovers-Foundation-Refactor.md](../Indiscovers-
 | 0 Audit dan baseline | COMPLETED | Audit lokal dan pengukuran selesai, temuan lama dicatat |
 | 1 Kualitas kode dan pengujian | COMPLETED | 9 tes Node dan 55 tes Playwright lulus. Nama aksesibel ID dan EN diperbaiki sesuai persetujuan |
 | 2 Konfigurasi dan logika | COMPLETED | Konfigurasi publik terpusat, navigasi mengikuti section yang tersedia, 11 tes Node dan 59 tes Playwright lulus |
-| 3 Struktur berdasarkan fitur | Belum dimulai | Pertahankan transformasi X, CMS dan import |
+| 3 Struktur berdasarkan fitur | COMPLETED | App dan HomePage terpisah, empat fitur tertata, 74 import lokal valid dan 632 PNG identik |
 | 4 Fondasi design system | Belum dimulai | Pertahankan nilai, cascade dan motion |
 | 5 Komponen UI bersama | Belum dimulai | Pertahankan semantik dan DOM |
 | 6 Carousel dan media sosial | Belum dimulai | Pertahankan fokus, swipe, timer dan dialog |
@@ -71,6 +71,22 @@ Acuan kode Phase 1 adalah `68031f6`. Acuan visual tetap 632 PNG Phase 0. Tidak a
 - JavaScript berubah dari 278.483 menjadi 278.924 byte (+441). CSS tetap 23.975 byte. Total dist berubah dari 5.042.023 menjadi 5.042.464 byte. Sebanyak 19 dari 21 berkas identik. HTML hasil build sama setelah nama bundle JavaScript dinormalisasi.
 - Cakupan browser terbatas pada Edge lokal. Clipboard, iframe X dan Formspree disimulasikan. Axe tidak menemukan pelanggaran. Kontras tetap memerlukan pemeriksaan manual. Tidak ada push, merge, PR atau deploy.
 
+## Phase 3
+
+Acuan kode Phase 2 adalah `a1927c8`. Acuan visual tetap 632 PNG Phase 0. Lihat [struktur terkini](../../README.md#struktur) dan [arsitektur awal](architecture.md) untuk perbandingan.
+
+- Sebelumnya App menyusun seluruh halaman dan komponen dari berbagai fitur berada di satu folder. Kini `app/App.jsx` mengatur preferensi, skip link, header, halaman dan footer. `pages/HomePage.jsx` merender elemen main dan keempat section dalam urutan semula. Tidak ada router atau elemen pembungkus baru.
+- `components/ui` menyimpan Icon. `components/layout` menyimpan Header, Footer, SectionHead, useNavigation dan CSS tata letak. Section.module.css tetap utuh karena dipakai oleh SectionHead, About dan useReveal. Urutan CSS tetap sama.
+- Komponen hero, about, social dan contact berada di `features/`. Carousel, useAutoplay dan XPost berada di fitur social. ContactForm tetap memakai Formspree langsung di fitur contact. Hook bersama, terjemahan, gaya global dan fungsi umum berada di `hooks/`, `i18n/`, `styles/` dan `utils/`.
+- Jalur publik aset, konfigurasi, konten CMS dan entry point tetap sama. Tidak diperlukan perubahan pada tes, dependensi, Vite, .pages.yml atau Cloudflare. Pemindahan useAutoplay memerlukan izin Windows khusus satu perintah Git. Prettier memperbaiki format dua berkas layout sebelum pengujian akhir.
+
+### Hasil verifikasi
+
+- Build setelah pemindahan komponen bersama dan setelah pemindahan fitur masing-masing menghasilkan 21/21 berkas identik dengan Phase 2. Setelah HomePage dipisahkan, 19/21 berkas tetap identik. HTML hanya berbeda pada nama bundle JavaScript. Ukuran JavaScript naik 74 byte dari 278.924 ke 278.998 byte. CSS tetap identik sebesar 23.975 byte. Total dist berubah dari 5.042.464 ke 5.042.538 byte.
+- Pemeriksaan lokal menelusuri 74 import relatif dari main.jsx. Seluruh 37 berkas src terjangkau dengan kapitalisasi jalur yang sesuai dan tanpa dependensi melingkar. Ketiga jalur JSON Pages CMS sesuai. Transformasi Vite mode pengembangan untuk HTML, tema dan tiga postingan X lulus.
+- `npm run check` lulus. ESLint, Prettier, 11/11 tes Node, validasi konten, build produksi, 15/15 E2E, 8/8 pemindaian axe dan 36/36 skenario visual lulus. Perbandingan byte terpisah mengonfirmasi 632/632 PNG identik. Tidak ada regresi visual atau fungsi yang terdeteksi.
+- Browser yang diuji adalah Edge 159.0.4402.78 di Windows. Clipboard, iframe X dan Formspree disimulasikan. Axe tidak menemukan pelanggaran. Kontras masih memerlukan tinjauan manual. Tidak ada push, merge, PR atau deploy.
+
 ## Langkah berikutnya
 
-Tunggu persetujuan untuk Phase 3. Baca kembali master plan dan progres sebelum memisahkan struktur berdasarkan fitur. Periksa import, urutan CSS, path aset, transformasi X di Vite, integrasi CMS, Formspree dan inisialisasi tema setiap kali memindahkan berkas. Jalankan `npm run check` dengan baseline yang sama. Hash commit checkpoint ini dapat dilihat dengan `git log -1 --format=%H -- docs/refactor/progress.md` sebelum fase berikutnya.
+Tunggu persetujuan untuk Phase 4. Baca kembali master plan dan progres sebelum menginventarisasi nilai desain dan menyusun token. Pertahankan nilai, urutan CSS, specificity, tema, breakpoint dan reduced motion. Jalankan `npm run check` dengan baseline yang sama. Hash commit checkpoint ini dapat dilihat dengan `git log -1 --format=%H -- docs/refactor/progress.md` sebelum fase berikutnya.

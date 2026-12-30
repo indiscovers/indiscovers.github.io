@@ -1,9 +1,9 @@
 import XPost, { PostDialog } from './XPost.jsx';
 import { useRef, useState } from 'react';
-import useAutoplay from '../hooks/useAutoplay.js';
-import { carousel } from '../config/social.js';
-import Icon from './Icon.jsx';
-import social from '../Social.module.css';
+import useAutoplay from './useAutoplay.js';
+import { carousel } from '../../config/social.js';
+import Icon from '../../components/ui/Icon.jsx';
+import social from './Social.module.css';
 
 function visiblePosts({ posts, hosts }) {
   return posts

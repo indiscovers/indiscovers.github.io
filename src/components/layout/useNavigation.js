@@ -1,5 +1,5 @@
 import { useLayoutEffect, useState } from 'react';
-import { navigation } from '../config/navigation.js';
+import { navigation } from '../../config/navigation.js';
 
 function findSections() {
   return navigation.map(({ id }) => document.getElementById(id)).filter(Boolean);

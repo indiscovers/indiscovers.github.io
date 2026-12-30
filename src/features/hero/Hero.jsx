@@ -1,10 +1,10 @@
-import Icon from './Icon.jsx';
+import Icon from '../../components/ui/Icon.jsx';
 import { useRef } from 'react';
-import { asset } from '../utils.js';
-import { mediaKit } from '../config/site.js';
-import { socialSection } from '../config/navigation.js';
-import layout from '../Layout.module.css';
-import hero from '../Hero.module.css';
+import { asset } from '../../utils/asset.js';
+import { mediaKit } from '../../config/site.js';
+import { socialSection } from '../../config/navigation.js';
+import layout from '../../components/layout/Layout.module.css';
+import hero from './Hero.module.css';
 
 function InteractiveArt({ alt }) {
   const ref = useRef(null);

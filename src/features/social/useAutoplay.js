@@ -1,6 +1,5 @@
 import { useEffect, useEffectEvent, useState } from 'react';
-
-import { carousel } from '../config/social.js';
+import { carousel } from '../../config/social.js';
 
 export default function useAutoplay(slides, enabled, index, reading, onAdvance) {
   const advance = useEffectEvent(onAdvance);

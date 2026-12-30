@@ -1,9 +1,9 @@
-import { cx } from '../utils.js';
-import { aboutSection } from '../config/navigation.js';
-import { siteName } from '../config/site.js';
-import SectionHead from './SectionHead.jsx';
-import layout from '../Layout.module.css';
-import section from '../Section.module.css';
+import { cx } from '../../utils/cx.js';
+import { aboutSection } from '../../config/navigation.js';
+import { siteName } from '../../config/site.js';
+import SectionHead from '../../components/layout/SectionHead.jsx';
+import layout from '../../components/layout/Layout.module.css';
+import section from '../../components/layout/Section.module.css';
 
 export default function About({ t }) {
   return (

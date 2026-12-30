@@ -1,4 +1,4 @@
-import section from '../Section.module.css';
+import section from './Section.module.css';
 
 export default function SectionHead({ children }) {
   return (

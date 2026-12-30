@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { logo } from '../config/site.js';
-import { xOrigin, xTimeoutMs, xWidgetUrl } from '../config/social.js';
-import { asset } from '../utils.js';
-import Icon from './Icon.jsx';
+import { logo } from '../../config/site.js';
+import { xOrigin, xTimeoutMs, xWidgetUrl } from '../../config/social.js';
+import { asset } from '../../utils/asset.js';
+import Icon from '../../components/ui/Icon.jsx';
 import './XPost.css';
 
 export function PostDialog({ post, title, language, close }) {

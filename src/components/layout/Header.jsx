@@ -1,10 +1,11 @@
-import Icon from './Icon.jsx';
+import Icon from '../ui/Icon.jsx';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import useNavigation from '../hooks/useNavigation.js';
-import { languages, logo, siteName } from '../config/site.js';
-import { cx, asset } from '../utils.js';
-import layout from '../Layout.module.css';
-import header from '../Header.module.css';
+import useNavigation from './useNavigation.js';
+import { languages, logo, siteName } from '../../config/site.js';
+import { cx } from '../../utils/cx.js';
+import { asset } from '../../utils/asset.js';
+import layout from './Layout.module.css';
+import header from './Header.module.css';
 
 export default function Header({ t, language, setLanguage, theme, setTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);

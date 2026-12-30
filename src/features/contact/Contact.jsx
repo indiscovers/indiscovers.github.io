@@ -1,12 +1,12 @@
 import ContactForm from './ContactForm.jsx';
-import Icon from './Icon.jsx';
+import Icon from '../../components/ui/Icon.jsx';
 import { useRef, useEffect, useState } from 'react';
-import { copyFeedbackMs, email } from '../config/contact.js';
-import { contactSection } from '../config/navigation.js';
-import { cx } from '../utils.js';
-import SectionHead from './SectionHead.jsx';
-import layout from '../Layout.module.css';
-import contact from '../Contact.module.css';
+import { copyFeedbackMs, email } from '../../config/contact.js';
+import { contactSection } from '../../config/navigation.js';
+import { cx } from '../../utils/cx.js';
+import SectionHead from '../../components/layout/SectionHead.jsx';
+import layout from '../../components/layout/Layout.module.css';
+import contact from './Contact.module.css';
 
 export default function Contact({ t }) {
   const [feedback, setFeedback] = useState('');

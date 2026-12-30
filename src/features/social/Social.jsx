@@ -1,12 +1,12 @@
-import Icon from './Icon.jsx';
+import Icon from '../../components/ui/Icon.jsx';
 import Carousel from './Carousel.jsx';
-import tiktok from '../content/tiktok.json';
-import x from '../content/x.json';
-import { socialSection } from '../config/navigation.js';
-import { tiktokProfile, xProfile } from '../config/social.js';
-import SectionHead from './SectionHead.jsx';
-import layout from '../Layout.module.css';
-import social from '../Social.module.css';
+import tiktok from '../../content/tiktok.json';
+import x from '../../content/x.json';
+import { socialSection } from '../../config/navigation.js';
+import { tiktokProfile, xProfile } from '../../config/social.js';
+import SectionHead from '../../components/layout/SectionHead.jsx';
+import layout from '../../components/layout/Layout.module.css';
+import social from './Social.module.css';
 
 const profiles = [
   { ...tiktokProfile, posts: tiktok.posts },

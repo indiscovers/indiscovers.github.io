@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { translations } from '../translations.js';
+import { translations } from '../i18n/translations.js';
 import { defaultLanguage, languages, storageKeys, themeColors } from '../config/site.js';
 
 const readPreference = (key) => {
