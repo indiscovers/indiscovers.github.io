@@ -1,7 +1,12 @@
 import { test, expect } from './fixtures.js';
 import { build } from 'vite';
-import { xOrigin, xProfile } from '../src/config/social.js';
+import { carousel, xOrigin, xProfile } from '../src/config/social.js';
+import tiktokContent from '../src/content/tiktok.json' with { type: 'json' };
 
+const tiktokCount = Math.min(
+  tiktokContent.posts.filter((post) => post.visible).length,
+  carousel.maxPosts,
+);
 const tiktok = (page) => page.getByRole('group', { name: /TikTok ·/ });
 const twitter = (page) => page.getByRole('group', { name: /Twitter/ });
 const post = (group, index) => group.getByRole('button', { name: 'Buka konten ' + index });
@@ -67,7 +72,7 @@ test('carousel arrows, dots, keyboard focus and wrapping', async ({ page }) => {
   await current(group, 1);
   await expect(link).toHaveAttribute('href', first);
   await group.getByRole('button', { name: 'Konten sebelumnya' }).click();
-  await current(group, 2);
+  await current(group, tiktokCount);
   await group.getByRole('button', { name: 'Konten berikutnya' }).click();
   await current(group, 1);
   await post(group, 2).click();
@@ -167,17 +172,18 @@ for (const reduced of [false, true]) {
       await current(group, 2);
       await group.getByRole('button', { name: /^Putar otomatis/ }).click();
       await page.clock.fastForward(8100);
-      await current(group, 1);
+      const next = tiktokCount === 2 ? 1 : 3;
+      await current(group, next);
       await current(x, 1);
       await group.getByRole('link').hover();
       await page.clock.fastForward(8100);
       await current(x, 2);
-      await current(group, 1);
+      await current(group, next);
       await group.getByRole('link').focus();
       await page.mouse.move(1, 1);
       await page.clock.fastForward(8100);
       await current(x, 3);
-      await current(group, 1);
+      await current(group, next);
     },
   );
 }
@@ -202,7 +208,7 @@ test('touch pauses autoplay and a backward swipe preserves the slide animation',
   await slides.dispatchEvent('touchend', {
     changedTouches: [{ identifier: 0, clientX: 50, clientY: 20 }],
   });
-  await current(group, 2);
+  await current(group, tiktokCount);
   await expect(slides).toHaveAttribute('data-direction', '-1');
   await expect(group.getByRole('link')).toHaveCSS('animation-duration', '0.35s');
   await expect(group.getByRole('link')).toHaveCSS('animation-timing-function', 'ease-out');
