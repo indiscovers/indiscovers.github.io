@@ -1,21 +1,24 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { formEndpoint } from '../../src/config/contact.js';
-import { storageKeys } from '../../src/config/site.js';
+import { siteUrl, storageKeys } from '../../src/config/site.js';
 import { xWidgetUrl } from '../../src/config/social.js';
 
 function contentSecurityPolicy(theme) {
   const hash = createHash('sha256').update(theme).digest('base64');
+  // Cloudflare can append a version segment to the beacon script URL.
+  const beacon = 'https://static.cloudflareinsights.com/beacon.min.js';
+  const rum = new URL('/cdn-cgi/rum', siteUrl).href;
   return [
     "default-src 'none'",
     "base-uri 'none'",
     "form-action 'none'",
-    `script-src 'self' 'sha256-${hash}'`,
+    `script-src 'self' 'sha256-${hash}' ${beacon} ${beacon}/`,
     `frame-src ${xWidgetUrl}`,
     "style-src 'self'",
     "img-src 'self'",
     "font-src 'self'",
-    `connect-src ${formEndpoint}`,
+    `connect-src ${formEndpoint} ${rum}`,
   ].join('; ');
 }
 

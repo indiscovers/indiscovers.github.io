@@ -98,16 +98,34 @@ test('production metadata, theme bootstrap and CSP match public settings', async
     "default-src 'none'",
     "base-uri 'none'",
     "form-action 'none'",
-    `script-src 'self' 'sha256-${hash}'`,
+    `script-src 'self' 'sha256-${hash}' https://static.cloudflareinsights.com/beacon.min.js https://static.cloudflareinsights.com/beacon.min.js/`,
     `frame-src ${xWidgetUrl}`,
     "style-src 'self'",
     "img-src 'self'",
     "font-src 'self'",
-    `connect-src ${formEndpoint}`,
+    `connect-src ${formEndpoint} ${siteUrl}cdn-cgi/rum`,
   ]);
   expect(await page.locator('head').evaluate((head) => head.firstElementChild.httpEquiv)).toBe(
     'Content-Security-Policy',
   );
+});
+
+test('CSP allows Cloudflare Web Analytics to load and report metrics', async ({ page }) => {
+  const beacon = 'https://static.cloudflareinsights.com/beacon.min.js';
+  const rum = `${siteUrl}cdn-cgi/rum`;
+  await page.route(rum, (route) => route.fulfill({ status: 204 }));
+  await page.goto('/');
+  for (const url of [beacon, `${beacon}/v123`]) {
+    await page.route(url, (route) =>
+      route.fulfill({
+        contentType: 'application/javascript',
+        body: `navigator.sendBeacon('${rum}', 'test')`,
+      }),
+    );
+    const request = page.waitForRequest(rum);
+    await page.addScriptTag({ url });
+    expect((await request).method()).toBe('POST');
+  }
 });
 
 test('invalid language falls back to Indonesian and share metadata stays Indonesian', async ({
