@@ -4,7 +4,7 @@ import Section from '../../components/layout/Section.jsx';
 import layout from '../../components/layout/Layout.module.css';
 import section from '../../components/layout/Section.module.css';
 
-export default function About({ t }) {
+export default function About({ t, text }) {
   return (
     <Section id={aboutSection.id} className={section.about} index={t.aboutIndex}>
       <div className={section.aboutGrid}>
@@ -15,7 +15,7 @@ export default function About({ t }) {
           <span className={layout.dot}>.</span>
         </h2>
         <div className={section.dialog}>
-          <p>{t.aboutText}</p>
+          <p>{text}</p>
           <span aria-hidden="true">▼</span>
         </div>
       </div>

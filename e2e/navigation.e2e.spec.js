@@ -2,6 +2,7 @@ import { test, expect } from './fixtures.js';
 import { siteName, siteUrl, storageKeys } from '../src/config/site.js';
 import { tiktokProfile, xProfile, xWidgetUrl } from '../src/config/social.js';
 import { formEndpoint } from '../src/config/contact.js';
+import { translations } from '../src/i18n/index.js';
 
 // Hit sticky controls where the user sees them, without scrolling them into view.
 async function clickAtCenter(page, control) {
@@ -82,6 +83,7 @@ test('production metadata, theme bootstrap and CSP match public settings', async
   const data = await page.locator('script[type="application/ld+json"]').textContent();
   expect(JSON.parse(data)).toMatchObject({
     name: siteName,
+    jobTitle: 'Game Content Creator',
     url: siteUrl,
     sameAs: [tiktokProfile.url, xProfile.url],
   });
@@ -93,6 +95,55 @@ test('production metadata, theme bootstrap and CSP match public settings', async
   );
   const bootstrap = await page.locator('head script:not([type])').textContent();
   expect(bootstrap).toContain(storageKeys.theme);
+});
+
+test('invalid language falls back to Indonesian and share metadata stays Indonesian', async ({
+  page,
+}) => {
+  await page.addInitScript((key) => localStorage.setItem(key, 'toString'), storageKeys.language);
+  await page.goto('/');
+  const description = page.locator('meta[name="description"]');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'id');
+  await expect(description).toHaveAttribute('content', translations.id.description);
+  await page.getByRole('button', { name: 'EN — English' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(description).toHaveAttribute('content', translations.en.description);
+  await expect(page.getByRole('img', { name: translations.en.artAlt })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Copy email' })).toHaveAttribute(
+    'title',
+    'Copy email',
+  );
+  await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'id_ID');
+  for (const [attribute, prefix] of [
+    ['property', 'og'],
+    ['name', 'twitter'],
+  ]) {
+    const meta = (key) => page.locator(`meta[${attribute}="${prefix}:${key}"]`);
+    await expect(meta('description')).toHaveAttribute('content', translations.id.description);
+    await expect(meta('title')).toHaveAttribute('content', siteName + ' — Temukan game indie seru');
+    await expect(meta('image:alt')).toHaveAttribute(
+      'content',
+      siteName + ' dan logo pixel art di atas platform berlatar pegunungan',
+    );
+  }
+});
+
+test('language switching works when storage is unavailable', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw new DOMException('Blocked', 'SecurityError');
+      },
+    });
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'EN — English' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'ID — Bahasa Indonesia' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
 });
 
 test('language and theme persist across reloads', async ({ page }) => {

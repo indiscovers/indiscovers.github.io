@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { translations } from '../i18n/translations.js';
+import { translations } from '../i18n/index.js';
 import { defaultLanguage, languages, storageKeys, themeColors } from '../config/site.js';
 
 const readPreference = (key) => {
@@ -21,15 +21,16 @@ export default function usePreferences() {
     return Object.hasOwn(languages, saved) ? saved : defaultLanguage;
   });
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme);
+  const t = translations[language];
   useEffect(() => {
     document.documentElement.lang = language;
-    document.querySelector('meta[name="description"]').content = translations[language].description;
+    document.querySelector('meta[name="description"]').content = t.description;
     savePreference(storageKeys.language, language);
-  }, [language]);
+  }, [language, t]);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColors[theme]);
     savePreference(storageKeys.theme, theme);
   }, [theme]);
-  return { language, setLanguage, theme, setTheme };
+  return { t, language, setLanguage, theme, setTheme };
 }

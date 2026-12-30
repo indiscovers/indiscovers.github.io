@@ -6,7 +6,7 @@ import { contactSection } from '../../config/navigation.js';
 import Section from '../../components/layout/Section.jsx';
 import contact from './Contact.module.css';
 
-export default function Contact({ t }) {
+export default function Contact({ t, text }) {
   const [feedback, setFeedback] = useState('');
   const address = useRef(null);
   useEffect(() => {
@@ -35,8 +35,8 @@ export default function Contact({ t }) {
       <div className={contact.panel}>
         <div className={contact.info}>
           <h2>{t.contactHeading}</h2>
-          <p>{t.contactText}</p>
-          <div className={contact.label}>Email</div>
+          <p>{text}</p>
+          <div className={contact.label}>{t.email}</div>
           <div className={contact.email}>
             <a href={'mailto:' + email} ref={address}>
               {email}

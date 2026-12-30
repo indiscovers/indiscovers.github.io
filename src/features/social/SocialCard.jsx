@@ -30,7 +30,7 @@ export default function SocialCard({ profile, language, t }) {
           post={post}
           title={title}
           active={active}
-          language={language}
+          t={t}
           onPopup={setPopup}
         />
       );
@@ -63,7 +63,7 @@ export default function SocialCard({ profile, language, t }) {
         renderSlide={renderSlide}
         suspended={Boolean(popup)}
       />
-      {popup && <XPostDialog {...popup} language={language} close={() => setPopup(null)} />}
+      {popup && <XPostDialog {...popup} language={language} t={t} close={() => setPopup(null)} />}
     </article>
   );
 }

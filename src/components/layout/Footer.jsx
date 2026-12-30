@@ -12,8 +12,11 @@ export default function Footer({ t }) {
         © {new Date().getFullYear()}
         {` ${siteName}`}
         <small>
-          Icons by HackerNoon · <a href={iconsUrl}>Pixel Icon Library</a> ·{' '}
-          <a href={licenseUrl}>CC BY 4.0</a> · {t.iconChanges}
+          {`${t.iconCredit} · `}
+          <a href={iconsUrl}>{t.iconLibrary}</a>
+          {' ·'} <a href={licenseUrl}>{t.iconLicense}</a>
+          {' · '}
+          {t.iconChanges}
         </small>
       </div>
       <a href="#home">

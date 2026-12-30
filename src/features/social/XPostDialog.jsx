@@ -7,11 +7,10 @@ import ExternalLink from '../../components/ui/ExternalLink.jsx';
 import Icon from '../../components/ui/Icon.jsx';
 import styles from './XPost.module.css';
 
-export default function XPostDialog({ post, title, language, close }) {
+export default function XPostDialog({ post, title, language, t, close }) {
   const dialog = useRef(null);
   const frame = useRef(null);
   const [height, setHeight] = useState(null);
-  const en = language === 'en';
   const theme = document.documentElement.dataset.theme;
   const params = new URLSearchParams({
     id: post.embed.id,
@@ -59,31 +58,23 @@ export default function XPostDialog({ post, title, language, close }) {
             {title}
           </strong>
           <span className={styles.postLines} />
-          <ExternalLink href={post.url}>{en ? 'Open X' : 'Buka X'} ↗</ExternalLink>
-          <button
-            type="button"
-            aria-label={en ? 'Close' : 'Tutup'}
-            onClick={() => dialog.current.close()}
-          >
+          <ExternalLink href={post.url}>{t.openX} ↗</ExternalLink>
+          <button type="button" aria-label={t.close} onClick={() => dialog.current.close()}>
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
               <path d="M3 3L15 15M3 15L15 3" stroke="currentColor" strokeWidth="2.5" />
             </svg>
           </button>
         </div>
-        <div className={styles.postScroll} tabIndex={0} aria-label={en ? 'Post' : 'Isi postingan'}>
+        <div className={styles.postScroll} tabIndex={0} aria-label={t.postContent}>
           {!height && (
             <div className={styles.postWait} role="status">
               <img width="56" height="56" src={asset(logo)} alt="" />
               {height === null ? (
-                en ? (
-                  'Loading post…'
-                ) : (
-                  'Memuat postingan…'
-                )
+                t.loadingPost
               ) : (
                 <>
-                  {en ? 'Could not load this post.' : 'Postingan belum bisa dimuat.'}
-                  <ExternalLink href={post.url}>{en ? 'Read on X' : 'Baca di X'} ↗</ExternalLink>
+                  {t.postLoadError}
+                  <ExternalLink href={post.url}>{t.readPost} ↗</ExternalLink>
                 </>
               )}
             </div>

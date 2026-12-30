@@ -45,6 +45,8 @@ test('profiles stay visible with zero or one post and no carousel controls', asy
   await link.press('ArrowRight');
   await expect(link).toBeFocused();
   await expect(link).toHaveAttribute('aria-hidden', 'false');
+  await page.getByRole('button', { name: 'EN — English' }).click();
+  await expect(link).toHaveAccessibleName(/Satu game.*Read on X/);
 });
 
 test('carousel arrows, dots, keyboard focus and wrapping', async ({ page }) => {
@@ -302,4 +304,15 @@ test('X dialog loads on demand, accepts frame resize and offers fallback on time
   await page.mouse.click(2, 2);
   await expect(dialog).toBeHidden();
   await expect(open).toBeFocused();
+
+  await page.getByRole('button', { name: 'EN — English' }).click();
+  await x.getByRole('button', { name: 'View post' }).click();
+  await expect(dialog.getByRole('status')).toHaveText('Loading post…');
+  await expect(dialog.getByRole('link', { name: /Open X/ })).toBeVisible();
+  await expect(frame).toHaveAttribute('src', /[?&]lang=en&/);
+  await page.clock.fastForward(15001);
+  await expect(dialog.getByRole('status')).toContainText('Could not load this post.');
+  await expect(dialog.getByRole('link', { name: /Read on X/ })).toBeVisible();
+  await dialog.getByRole('button', { name: 'Close' }).click();
+  await expect(dialog).toBeHidden();
 });

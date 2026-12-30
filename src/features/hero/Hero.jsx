@@ -47,14 +47,14 @@ function InteractiveArt({ alt }) {
   );
 }
 
-export default function Hero({ t }) {
+export default function Hero({ t, intro }) {
   return (
     <Container>
       <section className={hero.hero} aria-labelledby="hero-title">
         <div className={hero.copy}>
           <div className={hero.eyebrow}>
             <img src={asset('hearts.svg')} width="46" height="14" alt="" />
-            GAME CONTENT CREATOR
+            {t.heroRole}
           </div>
           <h1 id="hero-title">
             {t.heroLine1}
@@ -62,7 +62,7 @@ export default function Hero({ t }) {
             {t.heroLine2}
             <em>{t.heroAccent}</em>
           </h1>
-          <p>{t.intro}</p>
+          <p>{intro}</p>
           <div className={hero.actions}>
             <Button href={`#${socialSection.id}`}>
               {t.browse} <Icon name="heart" size={18} />

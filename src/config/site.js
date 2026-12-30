@@ -1,4 +1,5 @@
 export const siteName = 'Indiscovers';
+export const jobTitle = 'Game Content Creator';
 export const siteUrl = 'https://indiscovers.com/';
 export const defaultLanguage = 'id';
 export const languages = {

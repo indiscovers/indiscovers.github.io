@@ -19,7 +19,8 @@ Buka alamat yang ditampilkan Vite. Untuk membuat build produksi, jalankan `npm r
 - `src/pages/HomePage.jsx` menyusun isi `<main>` dari `src/features/hero`, `about`, `social` dan `contact`. Komponen, hook dan CSS khusus setiap fitur berada dalam folder fitur tersebut.
 - `src/components/ui` berisi tombol, ikon, tautan dan carousel bersama. `src/components/layout` berisi header, footer, navigasi, logo, container, section dan CSS tata letak bersama. `Section.module.css` dipakai oleh SectionHead, About dan useReveal.
 - `src/hooks` berisi usePreferences dan useReveal. Fungsi pembentuk URL aset dan penggabung nama kelas berada di `src/utils`.
-- `src/i18n/translations.js` berisi teks antarmuka Indonesia dan Inggris. Konten Pages CMS berada di `src/content` dan konfigurasi publik di `src/config`.
+- Tambahkan teks antarmuka dengan kunci yang sama di `src/i18n/id.js` dan `src/i18n/en.js`. Label merek yang sama untuk kedua bahasa ada di `src/i18n/index.js`. Deskripsi halaman mengikuti bahasa aktif. Kartu Open Graph dan Twitter tetap memakai metadata Indonesia dari `id.js`.
+- Konten Pages CMS berada di `src/content`. HomePage membaca paragraf dari `descriptions.json` sesuai bahasa aktif. Judul postingan memakai judul utama bila `titleEn` kosong. Konfigurasi publik berada di `src/config`.
 - `public/assets` berisi font, logo, ilustrasi dan Media Kit. Thumbnail CMS berada di `public/uploads`.
 
 Token warna, tipografi, jarak, bayangan dan animasi berada di [tokens.css](src/styles/tokens.css). Lihat [panduan desain](docs/design-system.md) untuk nilai tema, breakpoint dan pemeriksaan visual.

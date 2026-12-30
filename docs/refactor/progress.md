@@ -1,6 +1,6 @@
 # Progres refactor Indiscovers
 
-**Checkpoint Phase 6 — COMPLETED.** Berhenti dan tunggu persetujuan eksplisit sebelum Phase 7.
+**Checkpoint Phase 7 — COMPLETED.** Berhenti dan tunggu persetujuan eksplisit sebelum Phase 8.
 
 Master plan lokal berada di [Indiscovers-Foundation-Refactor.md](../Indiscovers-Foundation-Refactor.md). File asli pengguna tetap untracked. Branch kerja `refactor/indiscovers-foundation`. Acuan sebelum audit `7036390d2f4ba564f64ccda32417a896cbb81a77`. Commit Phase 0 adalah `a33a8d0`.
 
@@ -13,7 +13,7 @@ Master plan lokal berada di [Indiscovers-Foundation-Refactor.md](../Indiscovers-
 | 4 Fondasi design system | COMPLETED | 71 token, 99 perbandingan gaya dan 632 PNG identik. Dialog X memakai CSS Modules |
 | 5 Komponen UI bersama | COMPLETED | Enam komponen bersama, 7 perbandingan DOM, 99 perbandingan gaya dan 632 PNG identik |
 | 6 Carousel dan media sosial | COMPLETED | Carousel generik, tampilan postingan dan dialog terpisah. 13 tes Node dan 64 tes Playwright lulus |
-| 7 Bahasa | Belum dimulai | UI dan konten editorial |
+| 7 Bahasa | COMPLETED | 63 kunci per bahasa, konten CMS terpisah, 15 tes Node dan 66 tes Playwright lulus |
 | 8 Aset dan build | Belum dimulai | Gambar, CSP dan deployment |
 | 9 Kesiapan TypeScript | Opsional, belum dimulai | Konversi memerlukan persetujuan eksplisit |
 | 10 QA akhir | Belum dimulai | Bandingkan dengan Phase 0 sebelum publikasi |
@@ -134,6 +134,22 @@ Acuan kode Phase 5 adalah `cdea678`. Acuan visual tetap 632 PNG Phase 0. [Pandua
 - JavaScript naik dari 279.257 ke 279.860 byte (+603), CSS dari 29.393 ke 29.643 byte (+250). Total dist naik dari 5.048.215 ke 5.049.068 byte (+853). Sebanyak 18 dari 21 berkas identik. HTML hanya berbeda pada nama bundle CSS dan JavaScript.
 - Pengujian menggunakan Edge 159.0.4402.78 di Windows. Clipboard, iframe X, Formspree dan status tab tersembunyi disimulasikan. Axe tidak menemukan pelanggaran. Kontras tetap perlu diperiksa manual. Tidak ada push, merge, PR atau deploy.
 
+## Phase 7
+
+Acuan kode Phase 6 adalah `db1a37f`. Acuan visual tetap 632 PNG Phase 0.
+
+- Sebelumnya kamus UI memuat paragraf CMS, beberapa teks X berada langsung di komponen dan deskripsi Indonesia disalin ke tiga metadata HTML. Sekarang `src/i18n/id.js` dan `en.js` memuat terjemahan. `index.js` menyatukan label yang sama dan `usePreferences` memilih kamus aktif. HomePage membaca tiga paragraf editorial langsung dari `descriptions.json`. Skema dan berkas CMS tetap sama.
+- Bahasa awal dan cadangan tetap Indonesia. Atribut lang, label tombol ID dan EN, kunci penyimpanan, pilihan judul utama saat titleEn kosong serta bahasa iframe X dipertahankan. Deskripsi halaman mengikuti pilihan bahasa. Open Graph dan Twitter tetap berbahasa Indonesia. Teks peran di hero dan JSON-LD bersumber dari konfigurasi yang sama.
+- Perbandingan awal DOM mendeteksi pemisahan spasi yang berbeda di antara tautan kredit footer setelah pemformatan. Susunan teks dikembalikan ke bentuk semula lalu seluruh pengujian diulang.
+
+### Hasil verifikasi
+
+- `npm run check` lulus. ESLint dan Prettier sesuai, 15/15 tes Node, validasi CMS, build produksi, 22/22 E2E, 8/8 pemindaian axe dan 36/36 skenario visual lulus. Perbandingan byte independen mengonfirmasi 632/632 PNG identik tanpa perubahan baseline atau toleransi.
+- Semua 52 teks kamus lama per bahasa identik. Audit menemukan 63 kunci terpakai per bahasa, lengkap dan tidak kosong. Tes baru memeriksa kesetaraan kunci, label navigasi, status kontak, preferensi tidak valid, penyimpanan diblokir, metadata, alt, tooltip, judul tanpa terjemahan serta dialog X dalam bahasa Inggris.
+- Seluruh 10 perbandingan DOM termasuk metadata dan atribut cocok setelah mengurutkan atribut. Seluruh 99 perbandingan gaya dan dimensi cocok tanpa overflow horizontal. Sebanyak 102 import relatif valid tanpa siklus. Pemeriksaan Vite dalam mode pengembangan lulus tanpa error atau peringatan di konsol.
+- JavaScript berubah dari 279.860 ke 280.078 byte (+218), CSS tetap 29.643 byte. Total dist berubah dari 5.049.068 ke 5.049.286 byte (+218). Sebanyak 19 dari 21 berkas identik. HTML sama setelah normalisasi nama bundle JavaScript dan akhir baris.
+- Pengujian memakai Edge 159.0.4402.78 di Windows. Clipboard, iframe X, Formspree dan status tab tersembunyi disimulasikan. Axe tidak menemukan pelanggaran. Kontras tetap perlu pemeriksaan manual. Tidak ada perubahan dependensi, CSS, aset atau konfigurasi deployment. Tidak ada push, merge, PR atau deploy.
+
 ## Langkah berikutnya
 
-Tunggu persetujuan untuk Phase 7. Baca kembali master plan dan progres sebelum mengaudit terjemahan UI, konten editorial dan metadata. Pertahankan teks, fallback bahasa, atribut lang, nama aksesibel, kunci penyimpanan serta jalur Pages CMS. Jalankan `npm run check` dengan baseline yang sama. Hash commit checkpoint ini dapat dilihat dengan `git log -1 --format=%H -- docs/refactor/progress.md` sebelum fase berikutnya.
+Tunggu persetujuan untuk Phase 8. Baca kembali master plan dan progres sebelum mengaudit aset dan build. Ukur dampak optimasi serta lindungi unggahan asli, pixel art, transparansi, animasi, validasi CMS, sanitasi X, CSP dan output Cloudflare. Jalankan `npm run check` dengan baseline yang sama. Hash commit checkpoint ini dapat dilihat dengan `git log -1 --format=%H -- docs/refactor/progress.md` sebelum fase berikutnya.
