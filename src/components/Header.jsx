@@ -72,7 +72,7 @@ export default function Header({ t, language, setLanguage, theme, setTheme }) {
               key={lang}
               type="button"
               lang={lang}
-              aria-label={lang === 'id' ? 'Bahasa Indonesia' : 'English'}
+              aria-label={lang === 'id' ? 'ID — Bahasa Indonesia' : 'EN — English'}
               aria-pressed={language === lang}
               onClick={() => setLanguage(lang)}
             >

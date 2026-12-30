@@ -1,13 +1,13 @@
 # Progres refactor Indiscovers
 
-**Checkpoint Phase 0 — COMPLETED. Berhenti dan tunggu persetujuan eksplisit sebelum Phase 1.**
+**Checkpoint Phase 1 — COMPLETED.** Berhenti dan tunggu persetujuan eksplisit sebelum Phase 2.
 
-Master plan lokal berada di [Indiscovers-Foundation-Refactor.md](../Indiscovers-Foundation-Refactor.md). File asli pengguna tetap untracked. Branch kerja `refactor/indiscovers-foundation`. Acuan sebelum audit `7036390d2f4ba564f64ccda32417a896cbb81a77`. Cari commit lokal fase ini dengan `git log -1 --format=%H -- docs/refactor/progress.md` pada checkpoint ini.
+Master plan lokal berada di [Indiscovers-Foundation-Refactor.md](../Indiscovers-Foundation-Refactor.md). File asli pengguna tetap untracked. Branch kerja `refactor/indiscovers-foundation`. Acuan sebelum audit `7036390d2f4ba564f64ccda32417a896cbb81a77`. Commit Phase 0 adalah `a33a8d0`.
 
 | Fase | Status | Catatan |
 |---|---|---|
 | 0 Audit dan baseline | COMPLETED | Audit lokal dan pengukuran selesai, temuan lama dicatat |
-| 1 Kualitas kode dan pengujian | Menunggu persetujuan | Evaluasi lint, format, pengujian browser dan aksesibilitas |
+| 1 Kualitas kode dan pengujian | COMPLETED | 9 tes Node dan 55 tes Playwright lulus. Nama aksesibel ID dan EN diperbaiki sesuai persetujuan |
 | 2 Konfigurasi dan logika | Belum dimulai | Navigasi, section dan konfigurasi publik |
 | 3 Struktur berdasarkan fitur | Belum dimulai | Pertahankan transformasi X, CMS dan import |
 | 4 Fondasi design system | Belum dimulai | Pertahankan nilai, cascade dan motion |
@@ -18,7 +18,7 @@ Master plan lokal berada di [Indiscovers-Foundation-Refactor.md](../Indiscovers-
 | 9 Kesiapan TypeScript | Opsional, belum dimulai | Konversi memerlukan persetujuan eksplisit |
 | 10 QA akhir | Belum dimulai | Bandingkan dengan Phase 0 sebelum publikasi |
 
-## Bukti dan batas pekerjaan
+## Bukti dan batas pekerjaan Phase 0
 
 - [Baseline](baseline.md), [arsitektur](architecture.md), [utang teknis](technical-debt.md) dan [matriks visual](visual-regression.md). Dua alat lokal berada di capture.mjs dan observe.mjs. Tidak ada perubahan produksi, package.json, lockfile atau konfigurasi deployment.
 - Sebelum dan sesudah dokumentasi, 9/9 tes lulus. Build awal 3,2865 detik dan build ulang 2,0145 detik. Seluruh 21 file dist identik berdasarkan SHA-256. Waktu dua eksekusi ini tidak cukup untuk menyimpulkan peningkatan performa.
@@ -26,6 +26,36 @@ Master plan lokal berada di [Indiscovers-Foundation-Refactor.md](../Indiscovers-
 - Pemeriksaan aksesibilitas menemukan pelanggaran lama pada kedua tombol bahasa dan pemeriksaan kontras yang belum konklusif. Cakupan hanya Edge lokal dan layanan simulasi. Detail yang belum diuji ada di baseline.md.
 - Tidak ada push, merge, PR atau deploy. Identitas Git tidak tersedia di sandbox. Commit memakai identitas Codex khusus perintah, tanpa mengubah pengaturan pengguna.
 
-## Setelah disetujui
+## Phase 1
 
-Baca ulang master plan dan progres, cek branch, perubahan lokal dan ketersediaan artefak. Kerjakan hanya Phase 1. Pertahankan tes Node. Pisahkan formatting massal dari logika, cegah pengiriman nyata, dan periksa perbedaan rendering sebelum menetapkan toleransi. Jangan menimpa baseline. Perbaikan perilaku lama menunggu persetujuan tersendiri.
+Commit format `d890447` menghasilkan build yang identik dengan Phase 0. Perubahan berikutnya mencakup alat uji dan nama aksesibel `ID — Bahasa Indonesia` serta `EN — English`. Teks yang terlihat tetap ID dan EN. ESLint juga mendorong dua penyesuaian kecil. Penulisan transform progress memakai style.setProperty dengan nilai dan rumus yang sama. Validator X meneruskan penyebab error dengan cause tanpa mengubah syarat validasi atau teks pesan.
+
+### Cara menjalankan
+
+Gunakan Node 26.14.0, npm 11.21.3 dan Edge 159.0.4402.78 seperti pada baseline. Jalankan `npm ci` di root repo. Tes browser membangun dist lalu membuka Vite preview pada 127.0.0.1 port 4173 dan menutupnya otomatis. Jalankan satu perintah browser pada satu waktu. Tes visual dan check memerlukan folder [baseline Phase 0](visual-regression.md) di luar Git. Hasil lokal ada di test-results dan akan diganti pada eksekusi berikutnya.
+
+| Perintah | Cakupan |
+|---|---|
+| `npm run lint` | ESLint dan React Hooks. Warning menggagalkan pemeriksaan |
+| `npm run format:check` | Memeriksa JS, JSX, MJS dan CSS dengan Prettier |
+| `npm run format` | Menulis format file kode. Konten CMS dan Markdown tetap di luar cakupan |
+| `npm test` | Runner Node untuk tes validasi CMS dan persiapan embed X |
+| `npm run test:e2e` | Interaksi navigasi, preferensi, artwork, carousel, swipe, reduced motion, dialog, kontak dan form |
+| `npm run test:a11y` | axe pada 390 × 844 dan 1366 × 768, dua bahasa dan dua tema. Pelanggaran menggagalkan tes, hasil tidak konklusif dicatat untuk tinjauan manual |
+| `npm run test:visual` | Memeriksa daftar PNG, hash, keterlihatan menu, overflow, console dan status form pada 36 kombinasi |
+| `npm run check` | Lint, format:check, tes Node, satu build dan ketiga kelompok Playwright |
+
+### Catatan verifikasi
+
+- `npm run check` lulus setelah instalasi bersih. ESLint tanpa warning, Prettier sesuai, 9/9 tes Node, build produksi, 11/11 tes interaksi, 8/8 pemindaian axe dan 36/36 tes visual lulus. Perbandingan byte independen mengonfirmasi 632/632 PNG identik dengan acuan. Tidak ditemukan overflow horizontal atau error console pada matriks. Tidak ada regresi baru yang terdeteksi.
+- Tidak ada pelanggaran axe pada delapan pemindaian. Aturan label-content-name-mismatch lulus. Aturan color-contrast masih berstatus incomplete seperti pada Phase 0.
+
+- Instalasi bersih berhasil. Versi dependensi yang sudah terpasang sebelum Phase 1 dipertahankan dalam lockfile. Tidak ada perubahan CSS, aset, konten CMS atau konfigurasi deployment.
+- Build menghasilkan 5.042.023 byte, naik 29 byte pada JS (278.483 byte). CSS tetap 23.975 byte. Sebanyak 19 dari 21 file dist identik. Satu perubahan lain hanya nama bundle JS pada index.html, diverifikasi dengan hash.
+- Selama pengembangan tes, klik otomatis pada header sticky dapat memicu scroll tambahan. Tes navigasi sekarang mengklik posisi kontrol di viewport, menunggu scrollend dan memeriksa section serta indikator aktif. Anchor kontak tidak selalu di ujung halaman. Tombol End menguji progress penuh secara terpisah.
+- Latar buram dialog menunjukkan variasi satu tingkat RGB saat komposisi frame. Pengujian mempertahankan hash acuan asli dan menunggu gambar yang sama persis. Dua putaran khusus pada 1024 × 768 dan 1920 × 1080 menghasilkan 16/16 skenario lulus. Rincian ada di [prosedur visual](visual-regression.md).
+- Browser yang diuji hanya Edge di Windows. Clipboard, iframe X dan Formspree disimulasikan. Swipe memakai sentuhan Chromium melalui CDP. Pemeriksaan otomatis belum menggantikan tinjauan kontras dan pembaca layar. Tidak ada push, merge, PR atau deploy.
+
+## Langkah berikutnya
+
+Hanya setelah mendapat persetujuan, baca kembali master plan dan progres untuk memulai Phase 2. Tujuannya menyatukan konfigurasi publik dan daftar navigasi. Risiko utamanya adalah perubahan posisi indikator, anchor pada halaman pendek, progress scroll serta integrasi CMS dan CSP. Gunakan `npm run check` dan pertahankan baseline. Hash commit checkpoint ini dapat dilihat dengan `git log -1 --format=%H -- docs/refactor/progress.md` sebelum fase berikutnya.

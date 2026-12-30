@@ -2,6 +2,8 @@
 
 Acuan `7036390`. Semua temuan di bawah mendahului refactor. Tidak ada perbaikan produk dalam Phase 0. Prioritas tinggi berarti berdampak pada penggunaan atau dapat menghentikan render, sedang berarti berisiko ketika kode berkembang, rendah berarti perawatan. Perubahan perilaku memerlukan persetujuan.
 
+**Pembaruan Phase 1.** Pengguna menyetujui perbaikan nama aksesibel tombol bahasa. Header kini memakai `ID — Bahasa Indonesia` dan `EN — English`. Aturan label-content-name-mismatch lulus dalam delapan pemindaian. Lint, format dan tes browser tersedia melalui npm. Workflow CI tidak diubah. Tabel berikut mempertahankan catatan awal untuk perbandingan.
+
 ## Teramati atau dapat dibuktikan dari kode
 
 | Prioritas | Lokasi | Bukti dan dampak | Tindak lanjut yang diusulkan |

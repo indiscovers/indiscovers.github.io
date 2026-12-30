@@ -14,7 +14,7 @@ export default function useNavigation(progress) {
       const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
       const y = Math.max(0, Math.min(max, window.scrollY));
       const ratio = max ? y / max : 0;
-      progress.current.style.transform = 'scaleX(' + ratio + ')';
+      progress.current.style.setProperty('transform', 'scaleX(' + ratio + ')');
       setCompact(y > 28);
 
       // Reserve room for each section even when several fit in one viewport.

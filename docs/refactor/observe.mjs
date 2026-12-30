@@ -1,11 +1,8 @@
-// Observations for the Phase 0 report. Use the same local tools as capture.mjs.
-import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
+// Repeat the Phase 0 observations against a local preview.
+import { chromium } from '@playwright/test';
+import axe from 'axe-core';
 import { writeFile } from 'node:fs/promises';
 
-const tools = createRequire(resolve('../indiscovers-phase0-tools/package.json'));
-const { chromium } = tools('playwright-core');
-const axe = tools('axe-core');
 const origin = 'http://127.0.0.1:4173';
 const browser = await chromium.launch({ channel: 'msedge' });
 const report = {

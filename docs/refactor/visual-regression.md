@@ -31,13 +31,20 @@ Angka menunjukkan jumlah PNG tiap kombinasi. Lima viewport sampai 780 px menampi
 | x-loading, x-fallback, x-loaded | Dialog ketika memuat, setelah timeout, lalu setelah dibuka kembali dan menerima tinggi dari iframe tiruan. Isi widget asli tidak direkam |
 | form-empty, form-invalid, form-sending, form-error, form-sent | Kosong, email invalid dengan fokus, proses kirim, gagal, sukses. Bubble native browser di luar DOM tidak dijadikan acuan |
 
-## Mengulang tanpa menimpa acuan
+## Pemeriksaan otomatis mulai Phase 1
 
-Gunakan Windows dan Edge 159.0.4402.78 yang sama. Dari root repo jalankan perintah berikut bila menyiapkan lingkungan baru. Instalasi alat terpisah diperlukan hanya jika belum tersedia.
+Dari root repo jalankan `npm ci` lalu `npm run test:visual`. Sediakan Edge versi acuan dan folder baseline di atas. Kosongkan port 4173 sebelum tes. Playwright membangun ulang situs, menjalankan preview Vite di loopback, lalu menutup server setelah tes. Setiap kombinasi memiliki konteks baru. Hasil disimpan di `test-results/` dan dapat diganti oleh eksekusi berikutnya. Folder acuan tetap terpisah.
+
+`e2e/visual.spec.js` memeriksa hash manifest asli, daftar file, SHA-256 acuan dan hasil tangkapan. Tidak ada pembaruan snapshot otomatis. Skrip `e2e/capture.js` dipakai bersama oleh CLI dan Playwright. Masing-masing memeriksa pemuatan font, aset, target anchor, overflow horizontal, console, validasi dan respons form tiruan.
+
+Pada dialog X, browser dapat menggambar iframe dan latar buram pada frame yang berbeda. Tes menunggu frame yang identik dengan PNG acuan. Alur memajukan waktu 15 detik hingga tautan alternatif terlihat. Pada layout satu kolom, tes merekam keadaan itu langsung. Pada dua kolom, carousel di sebelahnya juga dapat bergerak. Tes membuka kembali dialog dengan tinggi nol dari iframe tiruan agar browser menggambar ulang latar. Tinggi 220 px mensimulasikan widget berhasil dimuat. Tes interaksi terpisah memeriksa timeout dan tujuan tautan fallback tanpa membuka ulang dialog.
+
+## Mengulang secara manual tanpa menimpa acuan
+
+Gunakan Windows dan Edge 159.0.4402.78 yang sama. Dependensi tes sekarang tersedia melalui lockfile proyek.
 
 ```powershell
 npm ci
-npm install --prefix ../indiscovers-phase0-tools --no-save --no-package-lock --ignore-scripts --no-audit --no-fund playwright-core@1.66.1 axe-core@4.14.1
 npm test
 npm run build
 npm run preview -- --port 4173 --strictPort

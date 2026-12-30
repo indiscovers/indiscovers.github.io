@@ -43,7 +43,7 @@ export function checkPosts(platform, posts, images) {
       try {
         prepareXPost(post);
       } catch (error) {
-        throw new Error(label + ': ' + error.message);
+        throw new Error(label + ': ' + error.message, { cause: error });
       }
     }
     if (post.image != null && post.image !== '' && !images.has(post.image)) {
