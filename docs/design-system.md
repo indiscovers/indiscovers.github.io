@@ -4,7 +4,7 @@
 
 ## Warna dan tema
 
-Tema terang memakai `:root`. Tema gelap menimpa nilai melalui `:root[data-theme='dark']`. `theme.js` menetapkan tema sebelum React merender halaman. Saat mengubah warna dasar, samakan juga `themeColors` di [konfigurasi situs](../src/config/site.js) untuk meta theme-color.
+Tema terang memakai `:root`. Tema gelap menimpa nilai melalui `:root[data-theme='dark']`. [Skrip tema](../src/theme.js) menetapkan tema sebelum React merender halaman. Saat mengubah warna dasar, samakan juga `themeColors` di [konfigurasi situs](../src/config/site.js) untuk meta theme-color.
 
 | Token | Terang | Gelap |
 |---|---|---|
@@ -38,6 +38,13 @@ Pada tema gelap, `--color-logo-background` bernilai #e6e4dc, `--color-switch-bor
 | `--font-size-caption`, `--font-size-small`, `--font-size-control` | 12px, 13px, 14px |
 
 Judul hero memakai `min(7.7vw, 6.4375rem)`, 7.7vw pada 701–980px dan `min(14.7vw, 88px)` sampai 700px. Tinggi barisnya 0.89 dan jarak hurufnya −0.012em. Ukuran khusus judul hero, logo, judul kartu dan kutipan X tetap di modul pemilik. Pertahankan perbedaan satuan rem dan px.
+
+## Prosedur perubahan
+
+1. Tentukan cakupan. Untuk warna bersama, ubah pasangan token terang dan gelap di `src/styles/tokens.css`. Untuk satu komponen, periksa CSS Module pemilik dan pemakaian token yang sama di tempat lain. Periksa juga hover, fokus, pilihan aktif, status nonaktif dan warna bayangan.
+2. Jika warna dasar berubah, perbarui `themeColors` dan cek meta theme-color setelah pergantian tema dan reload. Uji kunjungan pertama dengan preferensi sistem terang serta gelap. Plugin build menghitung hash skrip tema secara otomatis.
+3. Untuk mengganti font, simpan WOFF2 dan lisensinya di `public/assets`. Sesuaikan `@font-face`, bobot, `--font-display` atau `--font-body` dan preload di `index.html`. Pertahankan kesesuaian URL, tipe font dan atribut crossorigin. Pastikan tes pemuatan font masih memeriksa keluarga yang dipakai.
+4. Bandingkan pemenggalan judul, tinggi kartu, posisi indikator navigasi, label tombol, formulir dan footer dalam ID serta EN. Periksa lebar di kedua sisi breakpoint, zoom, keterbacaan dan kontras. Gunakan [prosedur pengujian](testing.md) dan tinjau selisih sebelum menyetujui perubahan visual.
 
 ## Ruang dan tata letak
 

@@ -1,6 +1,6 @@
 # Progres refactor Indiscovers
 
-**Checkpoint Phase 9 — COMPLETED.** Evaluasi selesai. JavaScript dipertahankan. Tunggu persetujuan sebelum konversi atau Phase 10.
+**Checkpoint Phase 10 — COMPLETED.** QA akhir selesai dengan JavaScript. [Laporan akhir](final-report.md) mencatat hasil dan batas verifikasi. Berhenti sebelum publikasi.
 
 Master plan lokal berada di [Indiscovers-Foundation-Refactor.md](../Indiscovers-Foundation-Refactor.md). File asli pengguna tetap untracked. Branch kerja `refactor/indiscovers-foundation`. Acuan sebelum audit `7036390d2f4ba564f64ccda32417a896cbb81a77`. Commit Phase 0 adalah `a33a8d0`.
 
@@ -16,7 +16,7 @@ Master plan lokal berada di [Indiscovers-Foundation-Refactor.md](../Indiscovers-
 | 7 Bahasa | COMPLETED | 63 kunci per bahasa, konten CMS terpisah, 15 tes Node dan 66 tes Playwright lulus |
 | 8 Aset dan build | COMPLETED | 21 berkas dist dan 632 PNG identik. 17 tes Node, 66 tes Playwright dan dry-run Wrangler lulus |
 | 9 Kesiapan TypeScript | COMPLETED | Evaluasi selesai. Konversi ditunda dan memerlukan persetujuan eksplisit |
-| 10 QA akhir | Belum dimulai | Bandingkan dengan Phase 0 sebelum publikasi |
+| 10 QA akhir | COMPLETED | Instalasi bersih, 17 tes Node, 66 tes Playwright dan dry-run Wrangler lulus. 632 PNG identik dengan Phase 0 |
 
 ## Bukti dan batas pekerjaan Phase 0
 
@@ -199,6 +199,16 @@ Acuan kode Phase 8 adalah `977b885`. [Evaluasi kesiapan TypeScript](typescript-r
 - `npm run check` lulus. ESLint dan Prettier sesuai, 17/17 tes Node, validasi CMS, build produksi, 22/22 E2E, 8/8 pemindaian axe dan 36/36 skenario visual lulus. Perbandingan independen mengonfirmasi 632/632 PNG identik dengan Phase 0 dan 21/21 berkas dist identik dengan Phase 8 berdasarkan SHA-256. Total dist tetap 5.049.286 byte.
 - Pemeriksaan strict eksperimental belum lulus dan terpisah dari pengujian aplikasi. Tidak ada regresi visual atau fungsi yang terdeteksi. Pengujian memakai Edge lokal di Windows dengan simulasi clipboard, iframe X, Formspree serta status tab tersembunyi. Kontras tetap memerlukan pemeriksaan manual. Tidak ada push, merge, PR atau deploy.
 
-## Langkah berikutnya
+## Phase 10
 
-Berhenti di checkpoint Phase 9. Tunggu persetujuan eksplisit untuk migrasi bertahap atau arahan melanjutkan Phase 10 dengan JavaScript. Phase 10 mencakup QA akhir, perbandingan dengan Phase 0 dan dokumentasi sebelum publikasi. Pertahankan baseline dan catat keterbatasan pengujian. Jangan deploy. Hash checkpoint ini dapat dilihat dengan `git log -1 --format=%H -- docs/refactor/progress.md` sebelum fase berikutnya.
+Acuan kode `a29cef5` dibandingkan dengan aplikasi awal `7036390`. Pengguna memilih tetap menggunakan JavaScript. Pada fase ini hanya README dan dokumentasi yang berubah. Lihat [laporan akhir](final-report.md) untuk inventaris fungsi, pengukuran, selisih dan batas pengujian.
+
+- Instalasi bersih dari cache npm di salinan terpisah berhasil. `npm ls --all` tanpa masalah. `npm run check` lulus, termasuk lint, format, 17 tes Node, validasi CMS, build, 22 E2E, 8 pemindaian axe dan 36 skenario visual. Preview, uji dev dan Wrangler 4.177.0 dengan `--dry-run` lulus.
+- Seluruh 632 PNG identik hingga tingkat byte. Semua 36 laporan cocok setelah urutan permintaan dan nama bundle dinormalisasi. Hasil observasi fungsi sama, kecuali perbaikan aksesibilitas tombol bahasa dari Phase 1. Hanya simbol dekoratif di About yang ditandai untuk pemeriksaan kontras, dengan rasio terukur 7,03:1 dan 7,69:1.
+- Terhadap Phase 0, 18 dari 21 berkas dist identik. JavaScript bertambah 1.624 byte dan CSS 5.668 byte. HTML hanya berbeda pada dua nama bundle. Terhadap Phase 9, semua berkas dist identik. Tidak ada perubahan baseline atau toleransi.
+- Pemeriksaan impor dan cleanup tidak menemukan siklus atau penumpukan listener, observer, timer dan dialog yang dipantau. Tidak ada regresi baru terdeteksi. Pengujian memakai Edge di Windows dan layanan simulasi. Browser lain, perangkat fisik, pembaca layar serta integrasi eksternal nyata belum diuji.
+- Panduan [arsitektur](../architecture.md), [desain](../design-system.md), [komponen](../component-guidelines.md), [pengembangan](../development.md), [pengujian](../testing.md) dan [konten](../content-management.md) tersedia dari README. Aturan AGENTS.md yang ada tetap sesuai.
+
+## Checkpoint akhir
+
+Seluruh fase master plan selesai. Tidak ada push, PR, merge atau deploy. Tunggu instruksi pengguna sebelum publikasi. Commit terakhir dokumentasi dapat dilihat dengan `git log -1 --format=%H -- docs/refactor/progress.md`.

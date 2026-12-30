@@ -2,6 +2,20 @@
 
 Landing page Indiscovers dengan React dan Vite.
 
+## Panduan proyek
+
+Proyek tetap menggunakan JavaScript dan JSX. Gunakan panduan berikut sesuai pekerjaan yang akan dilakukan.
+
+| Kebutuhan | Panduan |
+|---|---|
+| Memahami alur data, state dan build | [Arsitektur](docs/architecture.md) |
+| Menambahkan section, fitur, halaman, bahasa atau platform | [Pengembangan](docs/development.md) |
+| Menggunakan komponen bersama dan carousel | [Panduan komponen](docs/component-guidelines.md) |
+| Mengubah tema, tipografi dan gerak | [Sistem desain](docs/design-system.md) |
+| Mengedit deskripsi, postingan dan gambar | [Pengelolaan konten](docs/content-management.md) |
+| Menjalankan tes dan memeriksa perbedaan | [Pengujian](docs/testing.md) |
+| Meninjau hasil refactor | [Laporan akhir](docs/refactor/final-report.md) dan [progres](docs/refactor/progress.md) |
+
 ## Pengembangan lokal
 
 Gunakan Node.js versi yang didukung Vite, lalu jalankan
@@ -12,6 +26,8 @@ npm run dev
 ```
 
 Buka alamat yang ditampilkan Vite. Untuk membuat build produksi, jalankan `npm run build`.
+
+Gunakan `npm run preview` untuk meninjau dist. Jalankan `npm run check` untuk pemeriksaan lengkap. Tes browser memakai Edge dan port 4173. Tes visual juga memerlukan folder acuan Phase 0 di samping repositori. Lihat [persiapan pengujian](docs/testing.md#persiapan).
 
 ## Struktur
 
