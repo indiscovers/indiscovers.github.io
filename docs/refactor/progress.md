@@ -1,6 +1,6 @@
 # Progres refactor Indiscovers
 
-**Checkpoint Phase 5 — COMPLETED.** Berhenti dan tunggu persetujuan eksplisit sebelum Phase 6.
+**Checkpoint Phase 6 — COMPLETED.** Berhenti dan tunggu persetujuan eksplisit sebelum Phase 7.
 
 Master plan lokal berada di [Indiscovers-Foundation-Refactor.md](../Indiscovers-Foundation-Refactor.md). File asli pengguna tetap untracked. Branch kerja `refactor/indiscovers-foundation`. Acuan sebelum audit `7036390d2f4ba564f64ccda32417a896cbb81a77`. Commit Phase 0 adalah `a33a8d0`.
 
@@ -12,7 +12,7 @@ Master plan lokal berada di [Indiscovers-Foundation-Refactor.md](../Indiscovers-
 | 3 Struktur berdasarkan fitur | COMPLETED | App dan HomePage terpisah, empat fitur tertata, 74 import lokal valid dan 632 PNG identik |
 | 4 Fondasi design system | COMPLETED | 71 token, 99 perbandingan gaya dan 632 PNG identik. Dialog X memakai CSS Modules |
 | 5 Komponen UI bersama | COMPLETED | Enam komponen bersama, 7 perbandingan DOM, 99 perbandingan gaya dan 632 PNG identik |
-| 6 Carousel dan media sosial | Belum dimulai | Pertahankan fokus, swipe, timer dan dialog |
+| 6 Carousel dan media sosial | COMPLETED | Carousel generik, tampilan postingan dan dialog terpisah. 13 tes Node dan 64 tes Playwright lulus |
 | 7 Bahasa | Belum dimulai | UI dan konten editorial |
 | 8 Aset dan build | Belum dimulai | Gambar, CSP dan deployment |
 | 9 Kesiapan TypeScript | Opsional, belum dimulai | Konversi memerlukan persetujuan eksplisit |
@@ -118,6 +118,22 @@ Acuan kode Phase 4 adalah `b66daf7`. Acuan visual tetap 632 PNG Phase 0. [Pandua
 - Uji tambahan server pengembangan sempat menghasilkan pesan React `Invalid hook call` saat optimasi dependensi Vite dengan HMR dimatikan. Masalah tidak muncul kembali dengan konfigurasi proyek maupun cache baru dengan dan tanpa HMR. Menu, Escape dan pemulihan fokus lulus sebelum dan sesudah reload tanpa error atau warning. Tidak ada perubahan konfigurasi.
 - Browser yang diuji adalah Edge 159.0.4402.78 di Windows. Clipboard, iframe X dan Formspree disimulasikan. Axe tidak menemukan pelanggaran. Kontras tetap perlu ditinjau manual. Tidak ada push, merge, PR atau deploy.
 
+## Phase 6
+
+Acuan kode Phase 5 adalah `cdea678`. Acuan visual tetap 632 PNG Phase 0. [Panduan carousel](../../README.md#carousel) menjelaskan pemakaian dan tanggung jawab renderer.
+
+- Sebelumnya Carousel menangani navigasi sekaligus membaca skema postingan dan memilih tampilan platform. Kini `src/components/ui/Carousel/` memuat Carousel, CarouselControls, useSwipe, useAutoplay dan CSS kontrol. Inputnya berupa daftar item, fungsi render, label, pengaturan dan status jeda dari pemanggil.
+- Di `features/social/`, SocialCard mengelola profil dan dialog. posts.js menyaring konten. PostLink menangani kartu manual dan thumbnail TikTok maupun X. XPost dan XPostDialog menangani kutipan serta dialog X. Pemeriksaan asal dan sumber iframe, batas tinggi, timeout dan sanitasi saat build dipertahankan. Tidak ada perubahan CMS, dependensi atau konfigurasi deployment.
+- Nilai tetap 8.000 ms untuk autoplay, 50% untuk ambang visibilitas, 40px dan rasio 1,4 untuk swipe, 350 ms untuk animasi slide serta 15.000 ms untuk fallback X. Pemindahan dan pemformatan useAutoplay memerlukan izin Windows khusus berkas tersebut.
+
+### Hasil verifikasi
+
+- `npm run check` lulus. ESLint dan Prettier sesuai, 13/13 tes Node, validasi CMS, build produksi, 20/20 E2E, 8/8 pemindaian axe dan 36/36 skenario visual lulus. Perbandingan byte independen mengonfirmasi 632/632 PNG identik tanpa perubahan toleransi. Seluruh 98 import relatif valid tanpa siklus.
+- Tes mencakup nol, satu dan beberapa postingan, filter dan batas konten, fokus melingkar antara kartu manual dan embed, slide nonaktif, swipe, arah animasi, hover, fokus, sentuhan, visibilitas dokumen dan reduced motion. Dialog diuji dengan pesan yang salah asal atau sumbernya, resize valid, fallback, Escape, tombol tutup dan klik latar. Fixture untuk nol dan satu postingan dibuat di memori.
+- Uji lokal terpisah merender empat item teks tanpa memuat modul fitur sosial, konfigurasi sosial atau CMS. Panah, titik dan perpindahan fokus keyboard berfungsi. Tujuh perbandingan DOM cocok setelah mengabaikan urutan atribut dan akhiran kelas buatan CSS Modules. Seluruh 99 perbandingan gaya dan dimensi cocok tanpa overflow horizontal.
+- JavaScript naik dari 279.257 ke 279.860 byte (+603), CSS dari 29.393 ke 29.643 byte (+250). Total dist naik dari 5.048.215 ke 5.049.068 byte (+853). Sebanyak 18 dari 21 berkas identik. HTML hanya berbeda pada nama bundle CSS dan JavaScript.
+- Pengujian menggunakan Edge 159.0.4402.78 di Windows. Clipboard, iframe X, Formspree dan status tab tersembunyi disimulasikan. Axe tidak menemukan pelanggaran. Kontras tetap perlu diperiksa manual. Tidak ada push, merge, PR atau deploy.
+
 ## Langkah berikutnya
 
-Tunggu persetujuan untuk Phase 6. Baca kembali master plan dan progres sebelum memisahkan mekanisme carousel dari konten media sosial. Pertahankan fokus keyboard, swipe, autoplay, reduced motion, slide nonaktif, sanitasi embed, perilaku dialog dan pemeriksaan pesan iframe. Uji nol, satu dan beberapa postingan. Jalankan `npm run check` dengan baseline yang sama. Hash commit checkpoint ini dapat dilihat dengan `git log -1 --format=%H -- docs/refactor/progress.md` sebelum fase berikutnya.
+Tunggu persetujuan untuk Phase 7. Baca kembali master plan dan progres sebelum mengaudit terjemahan UI, konten editorial dan metadata. Pertahankan teks, fallback bahasa, atribut lang, nama aksesibel, kunci penyimpanan serta jalur Pages CMS. Jalankan `npm run check` dengan baseline yang sama. Hash commit checkpoint ini dapat dilihat dengan `git log -1 --format=%H -- docs/refactor/progress.md` sebelum fase berikutnya.

@@ -102,12 +102,6 @@
 [data-platform='twitter'] .profile:is(:hover, :focus-visible) .icon svg {
   transform: scale(1.12);
 }
-.slides {
-  display: grid;
-  flex: 1;
-  grid-template-columns: minmax(0, 1fr);
-  touch-action: pan-y pinch-zoom;
-}
 .pick {
   display: flex;
   align-items: center;
@@ -163,52 +157,6 @@
   width: 100%;
   height: auto;
 }
-.navigation {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  border-top: var(--border-divider);
-  color: var(--color-accent);
-  margin-inline: var(--inset);
-  padding: 12px 0 14px;
-}
-.dots,
-.arrows {
-  display: flex;
-  align-items: center;
-}
-.arrows {
-  justify-self: end;
-  gap: var(--space-compact);
-}
-.navigation button {
-  display: grid;
-  place-items: center;
-  background: none;
-  color: inherit;
-  padding: 0;
-  border: none;
-  width: var(--target-min);
-  height: var(--target-min);
-}
-.dots button::before {
-  content: '';
-  background: currentColor;
-  transition:
-    width var(--duration-normal),
-    opacity var(--duration-normal);
-  height: 6px;
-  width: 30px;
-}
-.arrows button {
-  border: var(--border-control);
-  border-radius: var(--radius-control);
-  box-shadow: var(--shadow-control);
-}
-.arrows button:is(:hover, :focus-visible) {
-  background: var(--color-accent);
-  color: var(--color-background);
-}
 [data-platform='twitter'] .pick {
   display: grid;
   gap: var(--space-group);
@@ -222,20 +170,6 @@
 [data-platform='twitter'] .pick span {
   margin: 0;
   flex: none;
-}
-.navigation .playback {
-  border-radius: var(--radius-control);
-  border: var(--border-control);
-}
-.playback:is(:hover, :focus-visible) {
-  background: var(--color-accent);
-  color: var(--color-background);
-}
-.dots button:not([aria-current])::before {
-  opacity: 0.24;
-}
-.dots button[aria-current]::before {
-  width: 40px;
 }
 @media (max-width: 960px) {
   .cards {
@@ -301,14 +235,6 @@
   [data-platform='twitter'] .pick span {
     margin-top: var(--space-control);
   }
-  .navigation {
-    padding: 9px 0 11px;
-    grid-template-columns: auto 1fr auto;
-    gap: 6px;
-  }
-  .dots {
-    justify-self: center;
-  }
 }
 @media (max-width: 360px) {
   .card {
@@ -323,22 +249,9 @@
   .pick {
     gap: var(--space-compact);
   }
-  .navigation {
-    gap: 4px;
-  }
-  .dots button {
-    width: 34px;
-  }
-  .dots button[aria-current]::before {
-    width: 32px;
-  }
-  .arrows {
-    gap: 6px;
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .pick :is(img, span, svg),
-  .arrows button {
+  .pick :is(img, span, svg) {
     transition:
       transform var(--duration-feedback) var(--ease-standard),
       box-shadow var(--duration-feedback),
@@ -351,16 +264,11 @@
   .pick:is(:hover, :focus-visible) svg {
     transform: translate(2px, -2px);
   }
-  .pick:active span,
-  .arrows button:active {
+  .pick:active span {
     transform: translateY(2px);
     box-shadow: none;
   }
-  .slides[data-direction='-1'] {
-    --entry: -14px;
-  }
-
-  .slides .pick[aria-hidden='false'] {
+  [data-direction] .pick[aria-hidden='false'] {
     animation: slideIn var(--duration-slow) var(--ease-out);
   }
 }

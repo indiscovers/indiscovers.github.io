@@ -1,7 +1,14 @@
 import { useEffect, useEffectEvent, useState } from 'react';
-import { carousel } from '../../config/social.js';
 
-export default function useAutoplay(slides, enabled, index, reading, onAdvance) {
+export default function useAutoplay({
+  slides,
+  enabled,
+  index,
+  reading,
+  onAdvance,
+  intervalMs,
+  visibilityThreshold,
+}) {
   const advance = useEffectEvent(onAdvance);
   const [paused, setPaused] = useState(
     () => matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -18,10 +25,10 @@ export default function useAutoplay(slides, enabled, index, reading, onAdvance) 
     const update = () => setVisible(inView && !document.hidden);
     const observer = new IntersectionObserver(
       ([entry]) => {
-        inView = entry.intersectionRatio >= carousel.visibilityThreshold;
+        inView = entry.intersectionRatio >= visibilityThreshold;
         update();
       },
-      { threshold: carousel.visibilityThreshold },
+      { threshold: visibilityThreshold },
     );
     observer.observe(slides.current);
     motion.addEventListener('change', stop);
@@ -31,13 +38,13 @@ export default function useAutoplay(slides, enabled, index, reading, onAdvance) 
       motion.removeEventListener('change', stop);
       document.removeEventListener('visibilitychange', update);
     };
-  }, [enabled, slides]);
+  }, [enabled, slides, visibilityThreshold]);
 
   useEffect(() => {
     if (!enabled || paused || reading || !visible) return;
-    const timer = setTimeout(() => advance(), carousel.intervalMs);
+    const timer = setTimeout(() => advance(), intervalMs);
     return () => clearTimeout(timer);
-  }, [enabled, paused, reading, visible, index]);
+  }, [enabled, paused, reading, visible, index, intervalMs]);
 
   return [paused, setPaused];
 }

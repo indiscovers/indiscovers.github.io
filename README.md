@@ -17,7 +17,7 @@ Buka alamat yang ditampilkan Vite. Untuk membuat build produksi, jalankan `npm r
 
 - `src/main.jsx` memuat `src/styles/global.css` sebelum merender `src/app/App.jsx`. App mengatur preferensi, tautan lewati navigasi, header, halaman utama dan footer.
 - `src/pages/HomePage.jsx` menyusun isi `<main>` dari `src/features/hero`, `about`, `social` dan `contact`. Komponen, hook dan CSS khusus setiap fitur berada dalam folder fitur tersebut.
-- `src/components/ui` berisi tombol, ikon dan tautan bersama. `src/components/layout` berisi header, footer, navigasi, logo, container, section dan CSS tata letak bersama. `Section.module.css` dipakai oleh SectionHead, About dan useReveal.
+- `src/components/ui` berisi tombol, ikon, tautan dan carousel bersama. `src/components/layout` berisi header, footer, navigasi, logo, container, section dan CSS tata letak bersama. `Section.module.css` dipakai oleh SectionHead, About dan useReveal.
 - `src/hooks` berisi usePreferences dan useReveal. Fungsi pembentuk URL aset dan penggabung nama kelas berada di `src/utils`.
 - `src/i18n/translations.js` berisi teks antarmuka Indonesia dan Inggris. Konten Pages CMS berada di `src/content` dan konfigurasi publik di `src/config`.
 - `public/assets` berisi font, logo, ilustrasi dan Media Kit. Thumbnail CMS berada di `public/uploads`.
@@ -36,6 +36,15 @@ Metadata pencarian dan kartu sosial ada di `index.html`. Saat mengganti domain, 
 | `BrandLink` | Logo menuju `#home`. Header memakai ukuran 38 dengan label beranda, footer memakai ukuran 26 dengan nama merek sebagai teks tautan. |
 | `Container` | Menerapkan lebar konten pada elemen itu sendiri. Gunakan `as` untuk header, footer atau section. Elemen awalnya div. |
 | `Section` | Menggabungkan id navigasi, `data-reveal` dan SectionHead. Isi `index` dengan label section. Opsi `fullWidth` mempertahankan latar selebar layar dan membatasi lebar isi seperti pada Media Sosial. |
+
+### Carousel
+
+Komponen [Carousel](src/components/ui/Carousel/Carousel.jsx) mengatur indeks, arah, fokus keyboard, sentuhan dan autoplay. [CarouselControls](src/components/ui/Carousel/CarouselControls.jsx) menampilkan tombol putar atau jeda, titik dan panah. Jika daftar kosong, carousel tidak merender elemen. Jika hanya ada satu item, kontrol dan autoplay tidak aktif.
+
+- Berikan `items`, `name` dan `labels` untuk nama grup, putar, jeda, sebelumnya, berikutnya dan tujuan tiap titik. Lihat [SocialCard](src/features/social/SocialCard.jsx) untuk contoh.
+- `renderSlide(item, active, index)` mengembalikan satu elemen utama per item dengan key. Renderer mengatur tampilan slide nonaktif, `aria-hidden` dan `tabIndex` atau `inert`. Saat panah keyboard dipakai di dalam slide, fokus berpindah ke tombol pertama atau elemen utama slide tujuan.
+- `settings` memuat `intervalMs`, `visibilityThreshold`, `swipeDistance` dan `swipeRatio`. Gunakan `suspended` untuk menjeda sementara selama dialog terbuka tanpa mengubah pilihan putar atau jeda pengguna.
+- Filter URL, judul, batas jumlah postingan dan thumbnail berada di `src/features/social`. PostLink menampilkan kartu manual TikTok dan X. XPost menampilkan kutipan dan XPostDialog memuat iframe melalui portal. Validasi embed sebelum build tetap di `scripts/x-embed.js`.
 
 ## Deployment Cloudflare Workers
 

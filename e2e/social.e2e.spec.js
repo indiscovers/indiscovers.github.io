@@ -1,10 +1,51 @@
 import { test, expect } from './fixtures.js';
+import { build } from 'vite';
+import { xOrigin, xProfile } from '../src/config/social.js';
 
 const tiktok = (page) => page.getByRole('group', { name: /TikTok ·/ });
 const twitter = (page) => page.getByRole('group', { name: /Twitter/ });
 const post = (group, index) => group.getByRole('button', { name: 'Buka konten ' + index });
 const current = (group, index) =>
   expect(post(group, index)).toHaveAttribute('aria-current', 'true');
+
+test('profiles stay visible with zero or one post and no carousel controls', async ({ page }) => {
+  // Use the production entry and CSS without writing fixtures to the CMS or dist.
+  const url = xProfile.url + '/status/123';
+  const result = await build({
+    logLevel: 'error',
+    build: { write: false },
+    plugins: [
+      {
+        name: 'social-test-content',
+        enforce: 'pre',
+        load(id) {
+          if (id.endsWith('/src/content/tiktok.json')) return JSON.stringify({ posts: [] });
+          if (id.endsWith('/src/content/x.json')) {
+            return JSON.stringify({ posts: [{ visible: true, title: 'Satu game', url }] });
+          }
+        },
+      },
+    ],
+  });
+  const entry = result.output.find((file) => file.type === 'chunk' && file.isEntry);
+  await page.route('**/assets/index-*.js', (route) =>
+    route.fulfill({ contentType: 'text/javascript', body: entry.code }),
+  );
+  await page.goto('/');
+  const empty = page.locator('[data-platform="tiktok"]');
+  await expect(empty.getByRole('link', { name: /TikTok/ })).toBeVisible();
+  await expect(empty.getByRole('group')).toHaveCount(0);
+  await expect(
+    page.locator('[data-platform="twitter"]').getByRole('link', { name: /Profil/ }),
+  ).toBeVisible();
+  const single = twitter(page);
+  await expect(single.getByRole('button')).toHaveCount(0);
+  const link = single.getByRole('link', { name: /Satu game/ });
+  await expect(link).toHaveAttribute('href', url);
+  await link.press('ArrowRight');
+  await expect(link).toBeFocused();
+  await expect(link).toHaveAttribute('aria-hidden', 'false');
+});
 
 test('carousel arrows, dots, keyboard focus and wrapping', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -30,6 +71,25 @@ test('carousel arrows, dots, keyboard focus and wrapping', async ({ page }) => {
   await post(group, 2).click();
   await current(group, 2);
   await current(twitter(page), 1);
+});
+
+test('keyboard focus loops between manual links and the active X embed', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const group = twitter(page);
+  const embed = group.locator('[aria-hidden]:has([aria-haspopup=dialog])');
+  await expect(embed).toHaveJSProperty('inert', true);
+  await expect(group.locator('a[aria-hidden=true]')).toHaveAttribute('tabindex', '-1');
+  await group.getByRole('link').press('ArrowLeft');
+  await current(group, 3);
+  const open = group.getByRole('button', { name: 'Lihat postingan' });
+  await expect(open).toBeFocused();
+  await expect(embed).toHaveJSProperty('inert', false);
+  await expect(group.locator('a[aria-hidden=true][tabindex="-1"]')).toHaveCount(2);
+  await page.keyboard.press('ArrowRight');
+  await current(group, 1);
+  await expect(group.getByRole('link')).toBeFocused();
+  await expect(embed).toHaveJSProperty('inert', true);
 });
 
 test('touch swipe changes the visible post only for a horizontal gesture', async ({ page }) => {
@@ -120,6 +180,61 @@ for (const reduced of [false, true]) {
   );
 }
 
+test('touch pauses autoplay and a backward swipe preserves the slide animation', async ({
+  page,
+}) => {
+  await freeze(page);
+  await page.goto('/');
+  await page.mouse.move(1, 1);
+  const group = tiktok(page);
+  const slides = group.locator('[data-direction]');
+  await page.locator('#social').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+  await expect(slides).toBeInViewport({ ratio: 0.5 });
+  await page.clock.runFor(64);
+  await slides.dispatchEvent('touchstart', {
+    touches: [{ identifier: 0, clientX: 10, clientY: 20 }],
+  });
+  await page.clock.runFor(64);
+  await page.clock.fastForward(8100);
+  await current(group, 1);
+  await slides.dispatchEvent('touchend', {
+    changedTouches: [{ identifier: 0, clientX: 50, clientY: 20 }],
+  });
+  await current(group, 2);
+  await expect(slides).toHaveAttribute('data-direction', '-1');
+  await expect(group.getByRole('link')).toHaveCSS('animation-duration', '0.35s');
+  await expect(group.getByRole('link')).toHaveCSS('animation-timing-function', 'ease-out');
+  await page.clock.runFor(64);
+  await page.clock.fastForward(8100);
+  await current(group, 1);
+  await expect(slides).toHaveAttribute('data-direction', '1');
+});
+
+test('autoplay stops while the document is hidden and resumes on visibility change', async ({
+  page,
+}) => {
+  await freeze(page);
+  await page.goto('/');
+  await page.mouse.move(1, 1);
+  const group = tiktok(page);
+  await page.locator('#social').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+  await expect(group.getByRole('link')).toBeInViewport({ ratio: 0.5 });
+  await page.clock.runFor(64);
+  const setHidden = (hidden) =>
+    page.evaluate((value) => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value });
+      document.dispatchEvent(new Event('visibilitychange'));
+    }, hidden);
+  await setHidden(true);
+  await page.clock.runFor(64);
+  await page.clock.fastForward(8100);
+  await current(group, 1);
+  await setHidden(false);
+  await page.clock.runFor(64);
+  await page.clock.fastForward(8100);
+  await current(group, 2);
+});
+
 test('X dialog loads on demand, accepts frame resize and offers fallback on timeout', async ({
   page,
   baseURL,
@@ -143,6 +258,16 @@ test('X dialog loads on demand, accepts frame resize and offers fallback on time
   await expect(dialog).toHaveCSS('animation-duration', '0.2s');
   await expect(dialog.getByRole('status')).toContainText('Memuat postingan');
   const frame = dialog.locator('iframe');
+  await frame.evaluate((iframe, origin) => {
+    const data = { 'twttr.embed': { method: 'twttr.private.resize', params: [{ height: 300 }] } };
+    for (const [from, source] of [
+      [origin, window],
+      [location.origin, iframe.contentWindow],
+    ]) {
+      window.dispatchEvent(new MessageEvent('message', { origin: from, source, data }));
+    }
+  }, xOrigin);
+  await expect(frame).toHaveAttribute('height', '1');
   await page
     .frameLocator('dialog iframe')
     .getByText('Mock X')
@@ -156,6 +281,8 @@ test('X dialog loads on demand, accepts frame resize and offers fallback on time
   expect(requests[0].searchParams.get('lang')).toBe('id');
   await expect(frame).toHaveAttribute('height', '220');
   await expect(dialog.getByRole('status')).toBeHidden();
+  await page.clock.fastForward(8100);
+  await current(x, 3);
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
   await expect(page.locator('html')).toHaveCSS('overflow', 'visible');
@@ -170,4 +297,9 @@ test('X dialog loads on demand, accepts frame resize and offers fallback on time
   await expect(frame).toHaveCount(0);
   await dialog.getByRole('button', { name: 'Tutup' }).click();
   await expect(dialog).toBeHidden();
+  await open.click();
+  await expect(dialog).toBeVisible();
+  await page.mouse.click(2, 2);
+  await expect(dialog).toBeHidden();
+  await expect(open).toBeFocused();
 });
