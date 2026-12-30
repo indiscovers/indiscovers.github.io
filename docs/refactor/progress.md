@@ -1,6 +1,6 @@
 # Progres refactor Indiscovers
 
-**Checkpoint Phase 8 — COMPLETED.** Berhenti dan tunggu persetujuan eksplisit sebelum Phase 9 atau Phase 10.
+**Checkpoint Phase 9 — COMPLETED.** Evaluasi selesai. JavaScript dipertahankan. Tunggu persetujuan sebelum konversi atau Phase 10.
 
 Master plan lokal berada di [Indiscovers-Foundation-Refactor.md](../Indiscovers-Foundation-Refactor.md). File asli pengguna tetap untracked. Branch kerja `refactor/indiscovers-foundation`. Acuan sebelum audit `7036390d2f4ba564f64ccda32417a896cbb81a77`. Commit Phase 0 adalah `a33a8d0`.
 
@@ -15,7 +15,7 @@ Master plan lokal berada di [Indiscovers-Foundation-Refactor.md](../Indiscovers-
 | 6 Carousel dan media sosial | COMPLETED | Carousel generik, tampilan postingan dan dialog terpisah. 13 tes Node dan 64 tes Playwright lulus |
 | 7 Bahasa | COMPLETED | 63 kunci per bahasa, konten CMS terpisah, 15 tes Node dan 66 tes Playwright lulus |
 | 8 Aset dan build | COMPLETED | 21 berkas dist dan 632 PNG identik. 17 tes Node, 66 tes Playwright dan dry-run Wrangler lulus |
-| 9 Kesiapan TypeScript | Opsional, belum dimulai | Konversi memerlukan persetujuan eksplisit |
+| 9 Kesiapan TypeScript | COMPLETED | Evaluasi selesai. Konversi ditunda dan memerlukan persetujuan eksplisit |
 | 10 QA akhir | Belum dimulai | Bandingkan dengan Phase 0 sebelum publikasi |
 
 ## Bukti dan batas pekerjaan Phase 0
@@ -186,6 +186,19 @@ Build masing-masing 1.880 / 1.730 / 1.694 ms dan 1.936 / 1.741 / 1.724 ms. Selis
 - Tes browser menghitung ulang hash dari skrip inline dan memeriksa sembilan direktif CSP termasuk Formspree dan iframe X. Mode pengembangan lulus tanpa error atau peringatan konsol. Wrangler 4.177.0 berhasil memeriksa `wrangler.json` dan membaca dist dengan `--dry-run` setelah izin akses direktori pengguna. Tidak ada perubahan Wrangler, dependensi, CMS, unggahan, CSS atau konfigurasi deployment.
 - Pengujian terbatas pada Edge lokal. Clipboard, iframe X, Formspree dan tab tersembunyi disimulasikan. Axe tidak menemukan pelanggaran. Kontras masih memerlukan pemeriksaan manual. Tidak ada push, merge, PR atau deploy.
 
+## Phase 9
+
+Acuan kode Phase 8 adalah `977b885`. [Evaluasi kesiapan TypeScript](typescript-readiness.md) memuat manfaat, biaya, risiko, metode pengukuran dan urutan migrasi jika disetujui.
+
+- Rekomendasi saat ini adalah mempertahankan JavaScript. Belum ada persetujuan eksplisit untuk konversi. Hanya dokumentasi yang berubah. Kode website, dependensi, konfigurasi, konten, aset dan baseline tetap utuh.
+- Pemeriksaan eksperimental TypeScript 6.0.3 dijalankan tanpa emit dari folder sementara dengan paket cache npm. Pemeriksaan strict terhadap 39 berkas JS dan JSX menghasilkan 149 diagnostik di 29 berkas, termasuk 104 terkait tipe implisit. Ada tiga diagnostik tambahan pada deklarasi Stripe melalui Formspree. Hasil ini mengukur kesiapan migrasi dan tidak menunjukkan jumlah kegagalan saat aplikasi berjalan.
+- Perhatian utama meliputi modul yang dipakai bersama oleh Node dan browser, perbedaan bentuk embed X sebelum dan sesudah transformasi Vite, props opsional, ref DOM, serta tipe bahasa dan tema. Validasi runtime CMS tetap diperlukan.
+
+### Hasil verifikasi
+
+- `npm run check` lulus. ESLint dan Prettier sesuai, 17/17 tes Node, validasi CMS, build produksi, 22/22 E2E, 8/8 pemindaian axe dan 36/36 skenario visual lulus. Perbandingan independen mengonfirmasi 632/632 PNG identik dengan Phase 0 dan 21/21 berkas dist identik dengan Phase 8 berdasarkan SHA-256. Total dist tetap 5.049.286 byte.
+- Pemeriksaan strict eksperimental belum lulus dan terpisah dari pengujian aplikasi. Tidak ada regresi visual atau fungsi yang terdeteksi. Pengujian memakai Edge lokal di Windows dengan simulasi clipboard, iframe X, Formspree serta status tab tersembunyi. Kontras tetap memerlukan pemeriksaan manual. Tidak ada push, merge, PR atau deploy.
+
 ## Langkah berikutnya
 
-Tunggu arahan untuk Phase 9 opsional atau Phase 10. Baca kembali master plan dan progres. Phase 9 mengevaluasi manfaat, biaya dan risiko TypeScript. Konversi memerlukan persetujuan eksplisit. Jika ditunda, pertahankan JavaScript dan tunggu persetujuan untuk QA akhir. Hash commit checkpoint ini dapat dilihat dengan `git log -1 --format=%H -- docs/refactor/progress.md` sebelum fase berikutnya.
+Berhenti di checkpoint Phase 9. Tunggu persetujuan eksplisit untuk migrasi bertahap atau arahan melanjutkan Phase 10 dengan JavaScript. Phase 10 mencakup QA akhir, perbandingan dengan Phase 0 dan dokumentasi sebelum publikasi. Pertahankan baseline dan catat keterbatasan pengujian. Jangan deploy. Hash checkpoint ini dapat dilihat dengan `git log -1 --format=%H -- docs/refactor/progress.md` sebelum fase berikutnya.
