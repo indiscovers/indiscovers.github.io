@@ -41,7 +41,7 @@ async function scan(width) {
   for (const lang of ['id', 'en']) {
     await page.locator('button[lang=' + lang + ']').click();
     for (const theme of ['light', 'dark']) {
-      const toggle = page.locator('header > button[aria-pressed]');
+      const toggle = page.getByRole('switch');
       if ((await page.locator('html').getAttribute('data-theme')) !== theme) await toggle.click();
       await page.mouse.move(0, 0);
       await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));

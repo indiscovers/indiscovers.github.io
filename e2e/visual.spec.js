@@ -4,12 +4,12 @@ import { readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { capture, sizes } from './capture.js';
 
-const baseline = resolve('../indiscovers-visual-7036390');
+const baseline = resolve('../indiscovers-visual-theme-switch');
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 let hashes;
 test.beforeAll(async () => {
   const manifest = await readFile(resolve(baseline, 'comparison.json'));
-  expect(sha256(manifest)).toBe('1b273e0bcfba738a355159b2d1f1f677a398e0cfa968b1196fd43d7e720a75b8');
+  expect(sha256(manifest)).toBe('af9517a90d938472e358872d1709ebd7da3b698f4603b08265f927dc585accd1');
   hashes = JSON.parse(manifest).sha256;
   expect(Object.keys(hashes)).toHaveLength(632);
   expect(sizes).toHaveLength(9);
@@ -37,7 +37,7 @@ for (const [width, height] of sizes) {
         expect(files).toEqual(expected);
         for (const file of files) {
           const hash = hashes[prefix + file];
-          expect(sha256(await readFile(resolve(baseline, key, file))), 'Phase 0 ' + file).toBe(
+          expect(sha256(await readFile(resolve(baseline, key, file))), 'Baseline ' + file).toBe(
             hash,
           );
           expect.soft(sha256(await readFile(resolve(dir, file))), file).toBe(hash);

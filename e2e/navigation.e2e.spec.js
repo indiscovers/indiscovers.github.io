@@ -185,17 +185,64 @@ test('language and theme persist across reloads', async ({ page }) => {
   await expect(id).toHaveAttribute('aria-pressed', 'true');
   await expect(html).toHaveAttribute('data-theme', 'light');
   await en.click();
-  await page.getByRole('button', { name: 'Dark mode' }).click();
+  const theme = page.getByRole('switch', { name: 'Dark mode' });
+  await expect(theme).not.toBeChecked();
+  await theme.click();
   await expect(html).toHaveAttribute('data-theme', 'dark');
   await page.reload();
   await expect(html).toHaveAttribute('lang', 'en');
   await expect(html).toHaveAttribute('data-theme', 'dark');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(/Discover great/i);
   await expect(en).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('button', { name: 'Enable light mode' }).click();
+  await expect(theme).toBeChecked();
+  await theme.press('Space');
+  await expect(theme).not.toBeChecked();
   await id.click();
   await expect(html).toHaveAttribute('lang', 'id');
   await expect(html).toHaveAttribute('data-theme', 'light');
+});
+
+test('theme switch commits a drag once and ignores short drags', async ({ page }) => {
+  await page.goto('/');
+  const theme = page.getByRole('switch', { name: 'Mode gelap' });
+  const { x, y, width, height } = await theme.boundingBox();
+  async function drag(from, to) {
+    await page.mouse.move(x + from, y + height / 2);
+    await page.mouse.down();
+    await page.mouse.move(x + to, y + height / 2, { steps: 4 });
+    await page.mouse.up();
+  }
+  await drag(width / 4, width);
+  await expect(theme).toBeChecked();
+  await drag(width * 0.75, width * 0.6);
+  await expect(theme).toBeChecked();
+  await drag(width * 0.75, 0);
+  await expect(theme).not.toBeChecked();
+  await theme.press('Enter');
+  await expect(theme).toBeChecked();
+});
+
+test('a touch drag can be cancelled or followed immediately by a tap', async ({ page }) => {
+  await page.setViewportSize({ width: 378, height: 844 });
+  await page.goto('/');
+  const theme = page.getByRole('switch', { name: 'Mode gelap' });
+  await page.evaluate(() => document.fonts.ready);
+  const { x, y, width, height } = await theme.boundingBox();
+  const session = await page.context().newCDPSession(page);
+  const touch = (type, position) =>
+    session.send('Input.dispatchTouchEvent', {
+      type,
+      touchPoints: position == null ? [] : [{ x: x + width * position, y: y + height / 2 }],
+    });
+  for (const end of ['touchCancel', 'touchEnd']) {
+    await touch('touchStart', 0.25);
+    await touch('touchMove', 0.75);
+    await touch(end);
+    await expect(theme).toBeChecked({ checked: end === 'touchEnd' });
+  }
+  await touch('touchStart', 0.5);
+  await touch('touchEnd');
+  await expect(theme).not.toBeChecked();
 });
 
 test('desktop anchors, active indicator and scroll progress', async ({ page }) => {

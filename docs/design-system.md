@@ -75,13 +75,19 @@ Nama di bawah memakai awalan `--duration-`. Waktu autoplay dan batas waktu jarin
 | feedback | 0.17s | Interaksi kartu dan panah |
 | color | 0.18s | Warna navigasi dan ikon aksi |
 | normal | 0.2s | Kartu, titik carousel dan dialog X |
-| icon | 0.22s | Ikon platform |
+| icon | 0.22s | Ikon platform dan pergeseran sakelar tema |
 | header | 0.24s | Header dan lebar indikator |
 | indicator | 0.28s | Posisi indikator |
 | slow | 0.35s | Ilustrasi dan perpindahan slide |
 | reveal | 0.45s | Kemunculan section |
 
 `--ease-standard` memakai ease, `--ease-out` memakai ease-out dan `--ease-indicator` memakai `cubic-bezier(0.2, 0.7, 0.2, 1)`. Transisi header mencantumkan kedua bentuk backdrop-filter agar daftar properti build tetap sama saat durasi menggunakan variabel. Preferensi reduced motion mematikan transisi, animasi dan smooth scroll. Nilai dinamis `--left`, `--width`, `--shift-x` dan `--shift-y` diisi melalui JavaScript. Variabel `--shrink`, `--inset` dan `--entry` bersifat lokal.
+
+## Sakelar tema
+
+[ThemeSwitch](../src/components/layout/ThemeSwitch.jsx) menerima tema aktif dari [usePreferences](../src/hooks/usePreferences.js). Nama aksesibel mengikuti bahasa dan status `aria-checked` menunjukkan apakah mode gelap aktif. Klik, Space, dan Enter membalik status. Saat digeser, `--drag` mengikuti gerakan horizontal. Tema berubah saat pengguna melepas setelah menggeser minimal seperempat lebar kontrol.
+
+[CSS Module sakelar](../src/components/layout/ThemeSwitch.module.css) mengatur diameter penanda dan jarak geser melalui `--diameter` sebesar 34 px di desktop dan 28 px hingga lebar layar 780 px. Tinggi area sentuh tetap mengikuti `--target-toggle`.
 
 ## Breakpoint dan verifikasi
 
@@ -96,4 +102,4 @@ Media query tetap memakai angka langsung pada modul terkait. Semua batas berikut
 | Social dan dialog X | 960, 640, 560, 360 |
 | Contact dan footer | 1000, 960, 780, 430 |
 
-Jalankan `npm run check` dengan [acuan Phase 0](refactor/visual-regression.md). Saat mengubah token, bandingkan juga gaya terhitung dan dimensi di kedua sisi breakpoint, tema terang dan gelap, serta mode gerak normal dan reduced motion. Untuk dialog X, periksa animasi pembukaan, penguncian scroll, fallback dan pengembalian fokus.
+Jalankan `npm run check` dengan [acuan visual aktif](refactor/visual-regression.md). Saat mengubah token, bandingkan juga gaya terhitung dan dimensi di kedua sisi breakpoint, tema terang dan gelap, serta mode gerak normal dan reduced motion. Untuk dialog X, periksa animasi pembukaan, penguncian scroll, fallback dan pengembalian fokus.

@@ -27,7 +27,7 @@ npm run dev
 
 Buka alamat yang ditampilkan Vite. Untuk membuat build produksi, jalankan `npm run build`.
 
-Gunakan `npm run preview` untuk meninjau dist. Jalankan `npm run check` untuk pemeriksaan lengkap. Tes browser memakai Edge dan port 4173. Tes visual juga memerlukan folder acuan Phase 0 di samping repositori. Lihat [persiapan pengujian](docs/testing.md#persiapan).
+Gunakan `npm run preview` untuk meninjau dist. Jalankan `npm run check` untuk pemeriksaan lengkap. Tes browser memakai Edge dan port 4173. Tes visual memerlukan folder `indiscovers-visual-theme-switch` di samping repositori. Lihat [persiapan pengujian](docs/testing.md#persiapan).
 
 ## Struktur
 

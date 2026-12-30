@@ -3,6 +3,7 @@ import useNavigation from './useNavigation.js';
 import { languages } from '../../config/site.js';
 import { cx } from '../../utils/cx.js';
 import { IconButton } from '../ui/Button.jsx';
+import ThemeSwitch from './ThemeSwitch.jsx';
 import BrandLink from './BrandLink.jsx';
 import Container from './Container.jsx';
 import header from './Header.module.css';
@@ -46,8 +47,6 @@ export default function Header({ t, language, setLanguage, theme, setTheme }) {
       document.removeEventListener('pointerdown', close);
     };
   }, [menuOpen]);
-  const isDark = theme === 'dark';
-  const themeLabel = isDark ? t.lightMode : t.themeLabel;
   function renderLinks(onClick) {
     return links.map(({ id, label }) => (
       <a
@@ -82,14 +81,7 @@ export default function Header({ t, language, setLanguage, theme, setTheme }) {
             </button>
           ))}
         </div>
-        <IconButton
-          className={header.themeToggle}
-          icon={isDark ? 'sun' : 'moon'}
-          label={themeLabel}
-          title={themeLabel}
-          aria-pressed={isDark}
-          onClick={() => setTheme(isDark ? 'light' : 'dark')}
-        />
+        <ThemeSwitch t={t} theme={theme} setTheme={setTheme} />
         <IconButton
           ref={toggle}
           className={header.menuToggle}

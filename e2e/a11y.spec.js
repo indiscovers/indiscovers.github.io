@@ -14,7 +14,7 @@ for (const [width, height] of [
         const en = page.getByRole('button', { name: 'EN — English', exact: true });
         await expect(id).toHaveText('ID');
         await expect(en).toHaveText('EN');
-        if (theme === 'dark') await page.getByRole('button', { name: 'Mode gelap' }).click();
+        if (theme === 'dark') await page.getByRole('switch', { name: 'Mode gelap' }).click();
         if (lang === 'en') await en.click();
         await expect(page.locator('html')).toHaveAttribute('lang', lang);
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme);

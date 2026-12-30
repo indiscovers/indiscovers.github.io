@@ -159,13 +159,15 @@ export async function capture(page, out, lang, theme, checkDialog) {
   await loc(open).evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
   await settle();
   await click(open);
-  await loc('dialog[open] iframe').waitFor();
+  // Wait for the mock document to paint its one-pixel loading frame.
+  const frame = page.frameLocator('dialog[open] iframe');
+  await frame.locator('p').waitFor();
   await loc('dialog img').evaluate((img) => img.decode());
+  await settle();
   await view('x-loading');
   await page.clock.fastForward(15001);
   await loc('dialog [role=status] a').waitFor();
   // Reopen the mock widget with a controlled response from the iframe.
-  const frame = page.frameLocator('dialog iframe');
   async function openFrame(height) {
     await page.keyboard.press('Escape');
     await loc('dialog').waitFor({ state: 'detached' });
