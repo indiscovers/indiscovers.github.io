@@ -1,8 +1,8 @@
 import { prepareXPost } from './x-embed.js';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
-import { languages } from '../src/config/site.js';
-import { carousel } from '../src/config/social.js';
+import { languages } from '../../src/config/site.js';
+import { carousel } from '../../src/config/social.js';
 
 // Use the same account and post URL patterns as the Pages CMS editor.
 const { content } = parse(readFileSync('.pages.yml', 'utf8'));

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkDescriptions, checkPosts } from '../scripts/content.js';
+import { checkDescriptions, checkPosts } from '../scripts/content/validate.js';
 
 const image = '/uploads/Gambar (1).png';
 const images = new Set([image]);

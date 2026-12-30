@@ -7,7 +7,7 @@ export default defineConfig([
   globalIgnores(['dist/', 'test-results/', 'playwright-report/', '.wrangler/']),
   js.configs.recommended,
   {
-    files: ['src/**/*.{js,jsx}', 'theme.js'],
+    files: ['src/**/*.{js,jsx}'],
     extends: [reactHooks.configs.flat.recommended],
     languageOptions: {
       globals: globals.browser,
@@ -17,7 +17,6 @@ export default defineConfig([
   },
   {
     files: ['*.{js,mjs}', 'scripts/**/*.js', 'tests/**/*.js'],
-    ignores: ['theme.js'],
     languageOptions: { globals: globals.nodeBuiltin },
   },
   {

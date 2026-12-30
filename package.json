@@ -13,8 +13,8 @@
     "test:visual": "npm run build && playwright test --project=visual",
     "test:a11y": "npm run build && playwright test --project=a11y",
     "check": "npm run lint && npm run format:check && npm test && npm run build && playwright test",
-    "prebuild": "node scripts/check-content.js",
-    "build": "vite build && node optimize-images.mjs",
+    "prebuild": "node scripts/content/check.js",
+    "build": "vite build && node scripts/images/optimize.js",
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {

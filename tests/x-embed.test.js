@@ -2,8 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
-import { checkPosts } from '../scripts/content.js';
-import { prepareXPost } from '../scripts/x-embed.js';
+import { checkPosts } from '../scripts/content/validate.js';
+import { prepareXPost } from '../scripts/content/x-embed.js';
 
 const id = '2131941306893222154';
 const url = 'https://x.com/indiscovers/status/' + id;

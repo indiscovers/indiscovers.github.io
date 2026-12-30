@@ -45,7 +45,17 @@ Komponen [Carousel](src/components/ui/Carousel/Carousel.jsx) mengatur indeks, ar
 - Berikan `items`, `name` dan `labels` untuk nama grup, putar, jeda, sebelumnya, berikutnya dan tujuan tiap titik. Lihat [SocialCard](src/features/social/SocialCard.jsx) untuk contoh.
 - `renderSlide(item, active, index)` mengembalikan satu elemen utama per item dengan key. Renderer mengatur tampilan slide nonaktif, `aria-hidden` dan `tabIndex` atau `inert`. Saat panah keyboard dipakai di dalam slide, fokus berpindah ke tombol pertama atau elemen utama slide tujuan.
 - `settings` memuat `intervalMs`, `visibilityThreshold`, `swipeDistance` dan `swipeRatio`. Gunakan `suspended` untuk menjeda sementara selama dialog terbuka tanpa mengubah pilihan putar atau jeda pengguna.
-- Filter URL, judul, batas jumlah postingan dan thumbnail berada di `src/features/social`. PostLink menampilkan kartu manual TikTok dan X. XPost menampilkan kutipan dan XPostDialog memuat iframe melalui portal. Validasi embed sebelum build tetap di `scripts/x-embed.js`.
+- Filter URL, judul, batas jumlah postingan dan thumbnail berada di `src/features/social`. PostLink menampilkan kartu manual TikTok dan X. XPost menampilkan kutipan dan XPostDialog memuat iframe melalui portal.
+
+## Build dan aset
+
+Jalankan `npm run build` dari root proyek untuk menjalankan ketiga tahap berikut secara berurutan.
+
+1. npm menjalankan `prebuild` melalui `scripts/content/check.js`. Validasi membaca pola URL dari `.pages.yml`, memeriksa deskripsi dan postingan serta mencocokkan nama dan format unggahan dengan Sharp di `scripts/images/check-uploads.js`. Kesalahan menghentikan build sebelum Vite berjalan.
+2. Vite memakai plugin di `scripts/build`. Validasi dan plugin X memakai `scripts/content/x-embed.js` untuk memeriksa akun dan ID serta mengambil teks dari embed. Plugin tema menyisipkan `src/theme.js` sebelum aplikasi dimuat. Pada build produksi, plugin menghitung hash CSP dari teks skrip yang telah disisipkan kunci penyimpanan dan dinormalisasi akhir barisnya.
+3. Sharp menjalankan optimasi di `scripts/images/optimize.js` hanya pada salinan di `dist`. Logo ditargetkan 128 × 128, sedangkan JPEG dan PNG unggahan ditargetkan maksimal 720 × 480 tanpa memperbesar atau memotong gambar. Skrip memilih hasil yang lebih kecil antara versi olahan dan sumber. Untuk PNG unggahan, file asli tetap tersedia dan thumbnail produksi memakai WebP dengan akhiran `.png.webp`. GIF, WebP dan AVIF unggahan disalin apa adanya.
+
+Pertahankan file sumber di `public`. Periksa hasil dengan `npm run preview`. Tampilan thumbnail memakai `object-fit: cover` dengan rasio 9:16 untuk TikTok dan 16:9 untuk X. Gambar yang berbeda rasio dapat terpotong di kartu.
 
 ## Deployment Cloudflare Workers
 

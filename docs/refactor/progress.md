@@ -1,6 +1,6 @@
 # Progres refactor Indiscovers
 
-**Checkpoint Phase 7 — COMPLETED.** Berhenti dan tunggu persetujuan eksplisit sebelum Phase 8.
+**Checkpoint Phase 8 — COMPLETED.** Berhenti dan tunggu persetujuan eksplisit sebelum Phase 9 atau Phase 10.
 
 Master plan lokal berada di [Indiscovers-Foundation-Refactor.md](../Indiscovers-Foundation-Refactor.md). File asli pengguna tetap untracked. Branch kerja `refactor/indiscovers-foundation`. Acuan sebelum audit `7036390d2f4ba564f64ccda32417a896cbb81a77`. Commit Phase 0 adalah `a33a8d0`.
 
@@ -14,7 +14,7 @@ Master plan lokal berada di [Indiscovers-Foundation-Refactor.md](../Indiscovers-
 | 5 Komponen UI bersama | COMPLETED | Enam komponen bersama, 7 perbandingan DOM, 99 perbandingan gaya dan 632 PNG identik |
 | 6 Carousel dan media sosial | COMPLETED | Carousel generik, tampilan postingan dan dialog terpisah. 13 tes Node dan 64 tes Playwright lulus |
 | 7 Bahasa | COMPLETED | 63 kunci per bahasa, konten CMS terpisah, 15 tes Node dan 66 tes Playwright lulus |
-| 8 Aset dan build | Belum dimulai | Gambar, CSP dan deployment |
+| 8 Aset dan build | COMPLETED | 21 berkas dist dan 632 PNG identik. 17 tes Node, 66 tes Playwright dan dry-run Wrangler lulus |
 | 9 Kesiapan TypeScript | Opsional, belum dimulai | Konversi memerlukan persetujuan eksplisit |
 | 10 QA akhir | Belum dimulai | Bandingkan dengan Phase 0 sebelum publikasi |
 
@@ -150,6 +150,42 @@ Acuan kode Phase 6 adalah `db1a37f`. Acuan visual tetap 632 PNG Phase 0.
 - JavaScript berubah dari 279.860 ke 280.078 byte (+218), CSS tetap 29.643 byte. Total dist berubah dari 5.049.068 ke 5.049.286 byte (+218). Sebanyak 19 dari 21 berkas identik. HTML sama setelah normalisasi nama bundle JavaScript dan akhir baris.
 - Pengujian memakai Edge 159.0.4402.78 di Windows. Clipboard, iframe X, Formspree dan status tab tersembunyi disimulasikan. Axe tidak menemukan pelanggaran. Kontras tetap perlu pemeriksaan manual. Tidak ada perubahan dependensi, CSS, aset atau konfigurasi deployment. Tidak ada push, merge, PR atau deploy.
 
+## Phase 8
+
+Acuan kode Phase 7 adalah `468283c`. Acuan visual tetap 632 PNG Phase 0. Lihat [alur build dan aset](../../README.md#build-dan-aset).
+
+- Validasi deskripsi dan postingan serta pembacaan embed X berada di `scripts/content`. Pemeriksaan unggahan dan optimasi Sharp berada di `scripts/images`. Vite memuat plugin transformasi X serta injeksi tema dan CSP dari `scripts/build`. Sumber skrip browser pindah ke `src/theme.js`. Urutan validasi, Vite dan Sharp serta output `./dist` tetap sama.
+- Audit menemukan delapan gambar sumber yang semuanya dipakai, tanpa duplikat identik. Artwork WebP 1280 × 1280 berukuran 4.494 byte. Gambar berbagi PNG 1200 × 630, ikon hati SVG 46 × 14 dan logo transparan 256 × 256 tetap utuh di public. Salinan logo produksi tetap 128 × 128.
+- Dua PNG TikTok 1080 × 1920 berukuran total 2.347.729 byte. Keduanya dipertahankan di dist untuk menjaga akses langsung. Halaman produksi hanya meminta turunan WebP 270 × 480 sebesar 119.734 byte. JPEG X 584 × 508 dan 589 × 277 menjadi 552 × 480 dan 589 × 277 dengan total 71.739 byte. Tidak ada bukti penghematan transfer dari menghapus sumber atau menambah varian gambar. Pengaturan Sharp dan pemilihan gambar tidak diubah.
+- Pada sembilan viewport, thumbnail TikTok berukuran 101 × 179 sampai 226 × 402 px dan X 258 × 145 sampai 539 × 303 px. Rasio tampilan tetap 9:16 dan 16:9 dengan object-fit cover. Pemotongan dua foto X yang rasionya berbeda terjadi di kartu seperti sebelumnya.
+
+### Pengukuran lokal
+
+Windows, Node 26.14.0, npm 11.21.3, Edge 159.0.4402.78. Median tiga kali `npm run build` menggunakan Stopwatch termasuk prebuild dan Sharp. Lighthouse 13.9.1 dijalankan tiga kali per versi dengan profil mobile simulasi di Vite preview lokal, Edge headless baru setiap kali, GPU dinonaktifkan. Angka Lighthouse dan Web Vitals merupakan hasil lab lokal.
+
+| Metrik | Phase 7 | Phase 8 |
+|---|---:|---:|
+| JavaScript (byte) | 280.078 | 280.078 |
+| CSS (byte) | 29.643 | 29.643 |
+| Gambar di dist termasuk SVG dan PNG asli (byte) | 2.583.082 | 2.583.082 |
+| Total dist (byte) | 5.049.286 | 5.049.286 |
+| Transfer Lighthouse (byte) | 329.322 | 329.322 |
+| Request Lighthouse | 13 | 13 |
+| Build lengkap (ms) | 1.730 | 1.741 |
+| Lighthouse Performance | 100 | 100 |
+| LCP (ms) | 981,8 | 980,5 |
+| CLS | 0 | 0 |
+| TBT (ms) | 30 | 29,5 |
+
+Build masing-masing 1.880 / 1.730 / 1.694 ms dan 1.936 / 1.741 / 1.724 ms. Selisih median berada dalam variasi pengukuran. Tidak ada klaim peningkatan kecepatan.
+
+### Hasil verifikasi
+
+- `npm run check` lulus. ESLint dan Prettier sesuai, 17/17 tes Node, validasi CMS, build produksi, 22/22 E2E, 8/8 pemindaian axe dan 36/36 skenario visual lulus. Perbandingan byte independen mengonfirmasi 632/632 PNG identik tanpa perubahan baseline atau toleransi. Semua 21 berkas dist identik berdasarkan SHA-256, termasuk HTML, skrip tema, CSP dan gambar.
+- Tes berkas sementara mencakup nama dan tipe unggahan tidak valid, subfolder, PNG transparan, JPEG, GIF dan WebP dua frame serta AVIF. Pembersihan pertama terkendala penguncian berkas oleh Sharp di Windows. Cache dinonaktifkan khusus di tes gambar dan pengujian diulang. Uji prebuild terpisah menerima konten valid serta menolak thumbnail hilang dan embed X tidak valid.
+- Tes browser menghitung ulang hash dari skrip inline dan memeriksa sembilan direktif CSP termasuk Formspree dan iframe X. Mode pengembangan lulus tanpa error atau peringatan konsol. Wrangler 4.177.0 berhasil memeriksa `wrangler.json` dan membaca dist dengan `--dry-run` setelah izin akses direktori pengguna. Tidak ada perubahan Wrangler, dependensi, CMS, unggahan, CSS atau konfigurasi deployment.
+- Pengujian terbatas pada Edge lokal. Clipboard, iframe X, Formspree dan tab tersembunyi disimulasikan. Axe tidak menemukan pelanggaran. Kontras masih memerlukan pemeriksaan manual. Tidak ada push, merge, PR atau deploy.
+
 ## Langkah berikutnya
 
-Tunggu persetujuan untuk Phase 8. Baca kembali master plan dan progres sebelum mengaudit aset dan build. Ukur dampak optimasi serta lindungi unggahan asli, pixel art, transparansi, animasi, validasi CMS, sanitasi X, CSP dan output Cloudflare. Jalankan `npm run check` dengan baseline yang sama. Hash commit checkpoint ini dapat dilihat dengan `git log -1 --format=%H -- docs/refactor/progress.md` sebelum fase berikutnya.
+Tunggu arahan untuk Phase 9 opsional atau Phase 10. Baca kembali master plan dan progres. Phase 9 mengevaluasi manfaat, biaya dan risiko TypeScript. Konversi memerlukan persetujuan eksplisit. Jika ditunda, pertahankan JavaScript dan tunggu persetujuan untuk QA akhir. Hash commit checkpoint ini dapat dilihat dengan `git log -1 --format=%H -- docs/refactor/progress.md` sebelum fase berikutnya.

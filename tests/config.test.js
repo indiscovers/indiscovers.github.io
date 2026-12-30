@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { siteUrl } from '../src/config/site.js';
 import { carousel, tiktokProfile, xProfile } from '../src/config/social.js';
-import { checkPosts } from '../scripts/content.js';
+import { checkPosts } from '../scripts/content/validate.js';
 
 test('robots and sitemap use the public site URL', () => {
   const robots = readFileSync('public/robots.txt', 'utf8');

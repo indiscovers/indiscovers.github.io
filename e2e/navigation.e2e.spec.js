@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { test, expect } from './fixtures.js';
 import { siteName, siteUrl, storageKeys } from '../src/config/site.js';
 import { tiktokProfile, xProfile, xWidgetUrl } from '../src/config/social.js';
@@ -90,11 +91,23 @@ test('production metadata, theme bootstrap and CSP match public settings', async
   const policy = await page
     .locator('meta[http-equiv="Content-Security-Policy"]')
     .getAttribute('content');
-  expect(policy.split('; ')).toEqual(
-    expect.arrayContaining([`frame-src ${xWidgetUrl}`, `connect-src ${formEndpoint}`]),
-  );
   const bootstrap = await page.locator('head script:not([type])').textContent();
   expect(bootstrap).toContain(storageKeys.theme);
+  const hash = createHash('sha256').update(bootstrap).digest('base64');
+  expect(policy.split('; ')).toEqual([
+    "default-src 'none'",
+    "base-uri 'none'",
+    "form-action 'none'",
+    `script-src 'self' 'sha256-${hash}'`,
+    `frame-src ${xWidgetUrl}`,
+    "style-src 'self'",
+    "img-src 'self'",
+    "font-src 'self'",
+    `connect-src ${formEndpoint}`,
+  ]);
+  expect(await page.locator('head').evaluate((head) => head.firstElementChild.httpEquiv)).toBe(
+    'Content-Security-Policy',
+  );
 });
 
 test('invalid language falls back to Indonesian and share metadata stays Indonesian', async ({
