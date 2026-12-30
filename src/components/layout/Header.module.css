@@ -43,7 +43,6 @@
   color: var(--color-accent);
 }
 .languageSwitch,
-.themeToggle,
 .menuToggle {
   border: var(--border-control);
   border-radius: var(--radius-control);
@@ -72,9 +71,7 @@
   background: var(--color-accent);
   color: var(--color-background);
 }
-.themeToggle,
 .menuToggle {
-  display: grid;
   place-items: center;
   width: var(--target-toggle);
   height: var(--target-toggle);
@@ -82,15 +79,9 @@
   color: var(--color-text-primary);
   cursor: pointer;
 }
-.themeToggle svg {
-  width: 21px;
-  height: 21px;
-}
-.themeToggle:hover,
 .menuToggle:hover {
   background: var(--color-panel);
 }
-:global([data-theme='dark']) .themeToggle,
 :global([data-theme='dark']) .languageSwitch {
   border-color: var(--color-switch-border);
 }
@@ -176,10 +167,6 @@
     padding: 5px 7px;
   }
 
-  .themeToggle svg {
-    width: 19px;
-    height: 19px;
-  }
   .menuToggle {
     display: grid;
     padding: 0;
@@ -223,6 +210,12 @@
   .header a[href='#home'] img {
     width: 26px;
     height: 26px;
+  }
+}
+@media (377px < width <= 420px) {
+  /* Keep the wordmark and all controls on one line before the wordmark hides. */
+  .header {
+    min-width: min(364px, calc(100% - 24px));
   }
 }
 @media (max-width: 377px) {
