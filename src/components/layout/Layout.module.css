@@ -1,23 +1,23 @@
 .wrap {
-  width: min(1190px, calc(100% - 124px));
+  width: min(var(--container-max), calc(100% - 124px));
   margin-inline: auto;
 }
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font: 400 37px/1 var(--pix);
+  font: 400 37px/1 var(--font-display);
   letter-spacing: 0.3px;
 }
 .brand img {
   object-fit: contain;
 }
 :global([data-theme='dark']) .brand img {
-  background: #e6e4dc;
-  border-radius: 5px;
+  background: var(--color-logo-background);
+  border-radius: var(--radius-panel);
 }
 .dot {
-  color: var(--accent);
+  color: var(--color-accent);
 }
 @media (max-width: 1000px) {
   .wrap {

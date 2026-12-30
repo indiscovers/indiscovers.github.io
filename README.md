@@ -22,6 +22,8 @@ Buka alamat yang ditampilkan Vite. Untuk membuat build produksi, jalankan `npm r
 - `src/i18n/translations.js` berisi teks antarmuka Indonesia dan Inggris. Konten Pages CMS berada di `src/content` dan konfigurasi publik di `src/config`.
 - `public/assets` berisi font, logo, ilustrasi dan Media Kit. Thumbnail CMS berada di `public/uploads`.
 
+Token warna, tipografi, jarak, bayangan dan animasi berada di [tokens.css](src/styles/tokens.css). Lihat [panduan desain](docs/design-system.md) untuk nilai tema, breakpoint dan pemeriksaan visual.
+
 Metadata pencarian dan kartu sosial ada di `index.html`. Saat mengganti domain, perbarui juga `public/robots.txt` dan `public/sitemap.xml`.
 
 ## Deployment Cloudflare Workers

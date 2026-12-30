@@ -1,56 +1,6 @@
-@font-face {
-  font-family: Jersey;
-  src: url('/assets/jersey-10-latin-400-normal.woff2') format('woff2');
-  font-display: swap;
-}
-@font-face {
-  font-family: Plex;
-  src: url('/assets/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
-}
-:root {
-  --section-gap: clamp(32px, 4vw, 56px);
-  color-scheme: light;
-  --bg: #f1efe8;
-  --panel: #e6e4dc;
-  --text: #203b4d;
-  --muted: #4b606d;
-  --lime: #33556e;
-  --line: #c8ccc8;
-  --social-bg: #e1e4e0;
-  --card: #f4f2eb;
-  --card-line: #bdc6c8;
-  --icon: #d9e0e0;
-}
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --bg: #101e2b;
-  --panel: #192d3e;
-  --text: #e5edf0;
-  --muted: #b1c1cb;
-  --lime: #9fc4df;
-  --line: #30485a;
-  --social-bg: #142635;
-  --card: #192d3e;
-  --card-line: #344d60;
-  --icon: #243d50;
-}
-:root {
-  --pix: Jersey, monospace;
-  --mono: Plex, monospace;
-  --body-size: clamp(1rem, 1.32vw, 1.125rem);
-  --label-size: clamp(0.75rem, 1vw, 0.8125rem);
-  --action-size: 0.875rem;
-  --heading-size: clamp(2.5rem, 4.4vw, 4rem);
-  --accent: var(--lime);
-  --stroke: var(--text);
-  --shadow: var(--card-line);
-}
-:root[data-theme='dark'] {
-  --stroke: var(--lime);
-  --shadow: var(--bg);
-}
+@import './tokens.css';
+
+/* Base */
 * {
   box-sizing: border-box;
 }
@@ -60,9 +10,9 @@ html {
 }
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--mono);
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
   font-weight: 500;
   -webkit-font-smoothing: antialiased;
 }
@@ -72,6 +22,7 @@ a {
 }
 button {
   font: inherit;
+  cursor: pointer;
 }
 h1,
 h2,
@@ -79,7 +30,7 @@ p {
   margin: 0;
 }
 h2 {
-  font: 400 var(--heading-size) / 0.98 var(--pix);
+  font: 400 var(--font-size-heading) / 0.98 var(--font-display);
   text-transform: uppercase;
 }
 @media (max-width: 850px) {
@@ -104,9 +55,7 @@ h2 {
   }
 }
 
-button {
-  cursor: pointer;
-}
+/* Shared controls and utilities */
 img[src*='svg'] {
   image-rendering: pixelated;
 }
@@ -114,24 +63,24 @@ img[src*='svg'] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  background: var(--bg);
-  border: 2px solid var(--stroke);
-  box-shadow: 0 3px 0 var(--stroke);
-  border-radius: 5px;
+  gap: var(--space-action);
+  background: var(--color-background);
+  border: var(--border-panel);
+  box-shadow: var(--shadow-action);
+  border-radius: var(--radius-panel);
   padding: 12px 18px;
-  font: 500 var(--action-size) / 1.35 var(--mono);
+  font: 500 var(--font-size-action) / 1.35 var(--font-body);
   transition:
-    transform 0.16s,
-    box-shadow 0.16s;
+    transform var(--duration-fast),
+    box-shadow var(--duration-fast);
 }
 .solid {
-  background: var(--lime);
-  color: var(--bg);
+  background: var(--color-accent);
+  color: var(--color-background);
 }
 .pixelLink:hover {
   transform: translateY(-2px);
-  box-shadow: 0 5px 0 var(--stroke);
+  box-shadow: var(--shadow-action-hover);
 }
 .pixelLink:active {
   transform: translateY(2px);
@@ -159,35 +108,35 @@ main p {
 .skip {
   position: fixed;
   top: -100px;
-  background: var(--bg);
+  background: var(--color-background);
   padding: 12px;
-  z-index: 1000;
+  z-index: var(--layer-skip);
 }
 .skip:focus {
   top: 0;
 }
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--color-accent);
   outline-offset: 4px;
 }
 footer > a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--target-min);
   gap: 6px;
 }
 @media (prefers-reduced-motion: no-preference) {
   header button {
     transition:
-      transform 0.14s,
-      background-color 0.18s,
-      color 0.18s;
+      transform var(--duration-press),
+      background-color var(--duration-color),
+      color var(--duration-color);
   }
   header button:active {
     transform: translateY(2px);
   }
   .pixelLink svg {
-    transition: transform 0.18s ease-out;
+    transition: transform var(--duration-color) var(--ease-out);
   }
   .pixelLink:is(:hover, :focus-visible) svg {
     transform: scale(1.14);

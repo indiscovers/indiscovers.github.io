@@ -3,20 +3,20 @@
   display: grid;
   grid-template-columns: 51% 49%;
   align-items: center;
-  border-bottom: 3px solid var(--stroke);
+  border-bottom: 3px solid var(--color-stroke);
   padding-block: clamp(24px, 3vw, 44px);
 }
 .copy {
   position: relative;
-  z-index: 1;
+  z-index: var(--layer-hero-copy);
 }
 .eyebrow {
-  font: 500 var(--label-size) / 1.3 var(--mono);
+  font: 500 var(--font-size-label) / 1.3 var(--font-body);
   letter-spacing: 1.4px;
   text-transform: uppercase;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--space-action);
   margin-bottom: 18px;
 }
 .eyebrow img {
@@ -25,7 +25,7 @@
   image-rendering: pixelated;
 }
 .copy h1 {
-  font: 400 min(7.7vw, 6.4375rem) / 0.89 var(--pix);
+  font: 400 min(7.7vw, 6.4375rem) / 0.89 var(--font-display);
   text-transform: uppercase;
   white-space: nowrap;
   margin: 0;
@@ -33,20 +33,20 @@
 }
 .copy em {
   font-style: normal;
-  color: var(--accent);
+  color: var(--color-accent);
 }
 .copy p {
-  font-size: var(--body-size);
+  font-size: var(--font-size-body);
   line-height: 1.7;
   margin: 20px 0 28px;
   max-width: 43ch;
   width: 91%;
-  color: var(--muted);
+  color: var(--color-text-muted);
   text-wrap: pretty;
 }
 .actions {
   display: flex;
-  gap: 14px;
+  gap: var(--space-action);
   flex-wrap: wrap;
 }
 .art {
@@ -57,8 +57,8 @@
   margin: 0 2px 0 0;
   overflow: hidden;
   border-radius: 10px;
-  background: var(--text);
-  box-shadow: 4px 4px var(--shadow);
+  background: var(--color-text-primary);
+  box-shadow: var(--shadow-panel);
 }
 .landscape {
   width: 100%;
@@ -66,10 +66,10 @@
   display: block;
   object-fit: contain;
   image-rendering: pixelated;
-  transition: transform 0.35s ease-out;
+  transition: transform var(--duration-slow) var(--ease-out);
 }
 .actions a {
-  min-height: 48px;
+  min-height: var(--target-action);
 }
 @media (prefers-reduced-motion: no-preference) {
   .moving .landscape {
@@ -78,8 +78,8 @@
 }
 @media (max-width: 1150px) {
   .actions a {
-    font-size: 13px;
-    padding-inline: 10px;
+    font-size: var(--font-size-small);
+    padding-inline: var(--space-compact);
     gap: 6px;
   }
 }
@@ -98,31 +98,29 @@
   .copy h1 {
     font-size: min(14.7vw, 88px);
   }
-  .copy p {
-    width: 100%;
-  }
   .eyebrow,
   .actions {
     justify-content: center;
   }
   .copy p {
+    width: 100%;
     margin: 14px auto 20px;
     line-height: 1.55;
     text-wrap: balance;
   }
   .eyebrow {
-    margin-bottom: 14px;
+    margin-bottom: var(--space-action);
   }
   .art {
     width: min(89%, 350px);
     margin: 26px auto 4px;
   }
   .actions {
-    gap: 12px;
+    gap: var(--space-control);
   }
   .actions a {
-    padding-inline: 12px;
-    font-size: 14px;
+    padding-inline: var(--space-control);
+    font-size: var(--font-size-control);
   }
 }
 @media (min-width: 701px) and (max-width: 980px) {
@@ -143,11 +141,11 @@
   .actions,
   .eyebrow {
     justify-content: start;
-    gap: 10px;
+    gap: var(--space-compact);
   }
   .actions a {
-    padding-inline: 10px;
-    font-size: 13px;
+    padding-inline: var(--space-compact);
+    font-size: var(--font-size-small);
   }
   .art {
     margin: 0;
@@ -161,6 +159,6 @@
   }
   .actions a {
     padding-inline: 8px;
-    font-size: 13px;
+    font-size: var(--font-size-small);
   }
 }

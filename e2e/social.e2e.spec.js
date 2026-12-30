@@ -75,6 +75,7 @@ for (const reduced of [false, true]) {
       const group = tiktok(page);
       const x = twitter(page);
       const art = page.getByRole('img', { name: /platformer/ });
+      await expect(art).toHaveCSS('transition-duration', reduced ? '0s' : '0.35s');
       if (reduced) {
         await art.hover();
         await expect(art).toHaveCSS('transform', 'none');
@@ -137,6 +138,8 @@ test('X dialog loads on demand, accepts frame resize and offers fallback on time
   await open.click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
+  await expect(page.locator('html')).toHaveCSS('overflow', 'hidden');
+  await expect(dialog).toHaveCSS('animation-duration', '0.2s');
   await expect(dialog.getByRole('status')).toContainText('Memuat postingan');
   const frame = dialog.locator('iframe');
   await page
@@ -154,6 +157,7 @@ test('X dialog loads on demand, accepts frame resize and offers fallback on time
   await expect(dialog.getByRole('status')).toBeHidden();
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
+  await expect(page.locator('html')).toHaveCSS('overflow', 'visible');
   await expect(open).toBeFocused();
   await open.click();
   await expect(dialog.getByRole('status')).toContainText('Memuat postingan');

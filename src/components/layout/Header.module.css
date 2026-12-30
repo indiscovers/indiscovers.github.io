@@ -1,33 +1,32 @@
 .shell {
   position: sticky;
   top: 0;
-  z-index: 20;
-  background: var(--bg);
+  z-index: var(--layer-header);
+  background: var(--color-background);
   --shrink: 0px;
   margin-bottom: var(--shrink);
+  /* Vite does not expand the prefixed transition when timing uses variables. */
   transition:
-    margin-bottom 0.24s ease,
-    background-color 0.24s ease,
-    box-shadow 0.24s ease,
-    backdrop-filter 0.24s ease;
+    margin-bottom var(--duration-header) var(--ease-standard),
+    background-color var(--duration-header) var(--ease-standard),
+    box-shadow var(--duration-header) var(--ease-standard),
+    -webkit-backdrop-filter var(--duration-header) var(--ease-standard),
+    backdrop-filter var(--duration-header) var(--ease-standard);
 }
 .scrolled {
   --shrink: 18px;
-  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  background: color-mix(in srgb, var(--color-background) 90%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 5px 20px #203b4d1a;
-}
-:global([data-theme='dark']) .scrolled {
-  box-shadow: 0 5px 20px #0004;
+  box-shadow: var(--shadow-header);
 }
 .header {
   position: relative;
   height: calc(88px - var(--shrink));
-  transition: height 0.24s ease;
+  transition: height var(--duration-header) var(--ease-standard);
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-control);
 }
 .desktopNav {
   position: relative;
@@ -36,29 +35,33 @@
   display: flex;
   gap: 22px;
   margin-right: 10px;
-  font: 500 14px var(--mono);
-  color: var(--text);
+  font: 500 var(--font-size-control) var(--font-body);
+  color: var(--color-text-primary);
 }
 .desktopNav a:hover,
 .mobileNav a:hover {
-  color: var(--lime);
+  color: var(--color-accent);
+}
+.languageSwitch,
+.themeToggle,
+.menuToggle {
+  border: var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-control);
 }
 .languageSwitch {
   display: inline-flex;
   align-items: center;
   gap: 2px;
   padding: 1px;
-  border: 1px solid var(--stroke);
-  border-radius: 4px;
-  background: var(--card);
-  box-shadow: 0 2px var(--stroke);
   flex: none;
 }
 .languageSwitch button {
-  min-width: 44px;
-  min-height: 44px;
-  font: 500 13px var(--mono);
-  color: var(--muted);
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  font: 500 var(--font-size-small) var(--font-body);
+  color: var(--color-text-muted);
   background: transparent;
   border: 0;
   border-radius: 2px;
@@ -66,21 +69,17 @@
   cursor: pointer;
 }
 .languageSwitch button[aria-pressed='true'] {
-  background: var(--lime);
-  color: var(--bg);
+  background: var(--color-accent);
+  color: var(--color-background);
 }
 .themeToggle,
 .menuToggle {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: var(--target-toggle);
+  height: var(--target-toggle);
   flex: none;
-  border: 1px solid var(--stroke);
-  border-radius: 4px;
-  background: var(--card);
-  box-shadow: 0 2px var(--stroke);
-  color: var(--text);
+  color: var(--color-text-primary);
   cursor: pointer;
 }
 .themeToggle svg {
@@ -89,25 +88,24 @@
 }
 .themeToggle:hover,
 .menuToggle:hover {
-  background: var(--panel);
+  background: var(--color-panel);
 }
 :global([data-theme='dark']) .themeToggle,
 :global([data-theme='dark']) .languageSwitch {
-  border-color: #486174;
+  border-color: var(--color-switch-border);
 }
 :global([data-theme='dark']) .languageSwitch button[aria-pressed='true'] {
-  background: #9fc4df;
-  color: #102333;
+  color: var(--color-switch-selected);
 }
 .menuToggle,
 .mobileNav {
   display: none;
 }
 .desktopNav a {
-  transition: color 0.18s ease;
+  transition: color var(--duration-color) var(--ease-standard);
 }
 .desktopNav a[aria-current] {
-  color: var(--lime);
+  color: var(--color-accent);
 }
 .underline {
   pointer-events: none;
@@ -115,15 +113,15 @@
   left: 0;
   bottom: -8px;
   height: 3px;
-  border-radius: 3px;
-  background: var(--lime);
+  border-radius: var(--radius-small);
+  background: var(--color-accent);
   width: var(--width, 0px);
   transform: translateX(var(--left, 0px));
   opacity: 0;
   transition:
-    transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1),
-    width 0.24s ease,
-    opacity 0.16s ease;
+    transform var(--duration-indicator) var(--ease-indicator),
+    width var(--duration-header) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
 }
 .desktopNav a[aria-current] ~ .underline {
   opacity: 1;
@@ -136,20 +134,20 @@
   height: 2px;
   transform-origin: left;
   transform: scaleX(0);
-  background: linear-gradient(90deg, var(--lime), #69a7cd);
+  background: linear-gradient(90deg, var(--color-accent), var(--color-progress-end));
   pointer-events: none;
 }
 .mobileNav a[aria-current] {
-  background: var(--panel);
-  color: var(--lime);
-  box-shadow: inset 3px 0 var(--lime);
-  border-radius: 5px;
+  background: var(--color-panel);
+  color: var(--color-accent);
+  box-shadow: inset 3px 0 var(--color-accent);
+  border-radius: var(--radius-panel);
 }
 @media (max-width: 1050px) {
   .desktopNav {
-    gap: 16px;
+    gap: var(--space-group);
     margin-right: 4px;
-    font-size: 13px;
+    font-size: var(--font-size-small);
   }
 }
 @media (max-width: 850px) {
@@ -192,27 +190,27 @@
     position: absolute;
     top: calc(100% + 5px);
     right: 0;
-    z-index: 4;
+    z-index: var(--layer-menu);
     flex-direction: column;
     min-width: 165px;
     padding: 5px;
-    background: var(--bg);
-    border: 1px solid var(--line);
+    background: var(--color-background);
+    border: var(--border-divider);
     border-radius: 9px;
-    box-shadow: 0 10px 25px #203b4d22;
+    box-shadow: var(--shadow-menu);
   }
   .mobileNav a {
     padding: 11px 12px;
-    min-height: 46px;
+    min-height: var(--target-toggle);
     display: flex;
     align-items: center;
-    font-size: 14px;
+    font-size: var(--font-size-control);
     font-weight: 600;
   }
 }
 
 .header a[href='#home'] {
-  min-height: 44px;
+  min-height: var(--target-min);
 }
 @media (max-width: 420px) {
   .header {

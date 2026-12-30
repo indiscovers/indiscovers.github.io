@@ -1,6 +1,6 @@
 # Progres refactor Indiscovers
 
-**Checkpoint Phase 3 — COMPLETED.** Berhenti dan tunggu persetujuan eksplisit sebelum Phase 4.
+**Checkpoint Phase 4 — COMPLETED.** Berhenti dan tunggu persetujuan eksplisit sebelum Phase 5.
 
 Master plan lokal berada di [Indiscovers-Foundation-Refactor.md](../Indiscovers-Foundation-Refactor.md). File asli pengguna tetap untracked. Branch kerja `refactor/indiscovers-foundation`. Acuan sebelum audit `7036390d2f4ba564f64ccda32417a896cbb81a77`. Commit Phase 0 adalah `a33a8d0`.
 
@@ -10,7 +10,7 @@ Master plan lokal berada di [Indiscovers-Foundation-Refactor.md](../Indiscovers-
 | 1 Kualitas kode dan pengujian | COMPLETED | 9 tes Node dan 55 tes Playwright lulus. Nama aksesibel ID dan EN diperbaiki sesuai persetujuan |
 | 2 Konfigurasi dan logika | COMPLETED | Konfigurasi publik terpusat, navigasi mengikuti section yang tersedia, 11 tes Node dan 59 tes Playwright lulus |
 | 3 Struktur berdasarkan fitur | COMPLETED | App dan HomePage terpisah, empat fitur tertata, 74 import lokal valid dan 632 PNG identik |
-| 4 Fondasi design system | Belum dimulai | Pertahankan nilai, cascade dan motion |
+| 4 Fondasi design system | COMPLETED | 71 token, 99 perbandingan gaya dan 632 PNG identik. Dialog X memakai CSS Modules |
 | 5 Komponen UI bersama | Belum dimulai | Pertahankan semantik dan DOM |
 | 6 Carousel dan media sosial | Belum dimulai | Pertahankan fokus, swipe, timer dan dialog |
 | 7 Bahasa | Belum dimulai | UI dan konten editorial |
@@ -87,6 +87,21 @@ Acuan kode Phase 2 adalah `a1927c8`. Acuan visual tetap 632 PNG Phase 0. Lihat [
 - `npm run check` lulus. ESLint, Prettier, 11/11 tes Node, validasi konten, build produksi, 15/15 E2E, 8/8 pemindaian axe dan 36/36 skenario visual lulus. Perbandingan byte terpisah mengonfirmasi 632/632 PNG identik. Tidak ada regresi visual atau fungsi yang terdeteksi.
 - Browser yang diuji adalah Edge 159.0.4402.78 di Windows. Clipboard, iframe X dan Formspree disimulasikan. Axe tidak menemukan pelanggaran. Kontras masih memerlukan tinjauan manual. Tidak ada push, merge, PR atau deploy.
 
+## Phase 4
+
+Acuan kode Phase 3 adalah `5e36f87`. Acuan visual tetap 632 PNG Phase 0. [Panduan desain](../design-system.md) mendokumentasikan nilai, pemakaian dan breakpoint.
+
+- `src/styles/tokens.css` memuat 71 token bersama, termasuk warna kedua tema, tipografi, jarak, ukuran kontrol, garis, radius, bayangan, lapisan dan gerak. CSS global mengimpor token sebelum aturan dasar dan utilitas. Variabel dinamis dan breakpoint tetap di komponen yang memakainya.
+- Aturan tombol header yang sama digabungkan. Aturan footer yang tertimpa, flex-wrap berulang dan blok terpisah untuk paragraf hero serta tombol X dirapikan. XPost memakai CSS Modules. Tes visual mencari tautan fallback di dalam status dialog. E2E memeriksa durasi ilustrasi dalam kedua mode gerak, animasi dialog, penguncian dan pemulihan scroll.
+- Pemeriksaan awal menemukan bahwa build kehilangan transisi prefiks `-webkit-backdrop-filter` saat waktu transisi memakai variabel. Setelah properti itu ditulis eksplisit, daftar transisi header kembali identik dengan Phase 3.
+
+### Hasil verifikasi
+
+- Perbandingan lokal terhadap Phase 3 memakai 49 lebar unik pada batas breakpoint dan satu piksel di kedua sisinya untuk masing-masing tema dengan reduced motion. Satu pemeriksaan tambahan memakai gerak normal pada 1366 × 768 dalam tema gelap. Seluruh 99 perbandingan dimensi dan properti CSS yang diperiksa identik. Tidak ditemukan overflow horizontal.
+- `npm run check` lulus. ESLint dan Prettier sesuai, 11/11 tes Node, validasi CMS, build produksi, 15/15 E2E, 8/8 pemindaian axe dan 36/36 skenario visual lulus. Perbandingan byte terpisah mengonfirmasi 632/632 PNG identik. Baseline dan toleransi tetap.
+- CSS bertambah dari 23.975 ke 29.393 byte (+5.418), JavaScript dari 278.998 ke 279.316 byte (+318). Total dist naik dari 5.042.538 ke 5.048.274 byte (+5.736). Sebanyak 18 dari 21 berkas identik. HTML hanya berbeda pada nama bundle CSS dan JavaScript.
+- Browser yang diuji adalah Edge 159.0.4402.78 di Windows. Clipboard, iframe X dan Formspree disimulasikan. Axe tidak menemukan pelanggaran. Kontras tetap perlu diperiksa manual. Tidak ada push, merge, PR atau deploy.
+
 ## Langkah berikutnya
 
-Tunggu persetujuan untuk Phase 4. Baca kembali master plan dan progres sebelum menginventarisasi nilai desain dan menyusun token. Pertahankan nilai, urutan CSS, specificity, tema, breakpoint dan reduced motion. Jalankan `npm run check` dengan baseline yang sama. Hash commit checkpoint ini dapat dilihat dengan `git log -1 --format=%H -- docs/refactor/progress.md` sebelum fase berikutnya.
+Tunggu persetujuan untuk Phase 5. Baca kembali master plan dan progres sebelum mengekstrak pola UI bersama. Pertahankan semantik tombol dan tautan, struktur DOM, nama aksesibel, urutan fokus dan selector animasi. Jalankan `npm run check` dengan baseline yang sama. Hash commit checkpoint ini dapat dilihat dengan `git log -1 --format=%H -- docs/refactor/progress.md` sebelum fase berikutnya.

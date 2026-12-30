@@ -2,32 +2,20 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding-block: 24px;
-  color: var(--muted);
-  font-size: 13px;
+  gap: var(--space-group);
+  padding-block: var(--space-grid);
+  border-top: var(--border-panel);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
 }
 .footer a:hover {
-  color: var(--lime);
-}
-.footer > a:first-child {
-  font-size: 19px;
-  color: var(--text);
-  letter-spacing: -1px;
-  gap: 7px;
-}
-@media (max-width: 640px) {
-  .footer {
-    flex-wrap: wrap;
-  }
-}
-
-.footer {
-  border-top: 2px solid var(--stroke);
+  color: var(--color-accent);
 }
 .footer > a:first-child {
   font-size: 26px;
+  color: var(--color-text-primary);
   letter-spacing: 0;
+  gap: 7px;
 }
 
 .credits {
@@ -35,7 +23,7 @@
 }
 .credits small {
   display: block;
-  font-size: 12px;
+  font-size: var(--font-size-caption);
   line-height: 1.8;
   margin-top: 5px;
 }

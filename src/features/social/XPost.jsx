@@ -4,7 +4,7 @@ import { logo } from '../../config/site.js';
 import { xOrigin, xTimeoutMs, xWidgetUrl } from '../../config/social.js';
 import { asset } from '../../utils/asset.js';
 import Icon from '../../components/ui/Icon.jsx';
-import './XPost.css';
+import styles from './XPost.module.css';
 
 export function PostDialog({ post, title, language, close }) {
   const dialog = useRef(null);
@@ -42,7 +42,7 @@ export function PostDialog({ post, title, language, close }) {
 
   return createPortal(
     <dialog
-      className="postWindow"
+      className={styles.postWindow}
       aria-labelledby="postTitle"
       ref={dialog}
       onClose={close}
@@ -51,13 +51,13 @@ export function PostDialog({ post, title, language, close }) {
         if (event.target === event.currentTarget) dialog.current.close();
       }}
     >
-      <div className="postShell">
-        <div className="postBar">
+      <div className={styles.postShell}>
+        <div className={styles.postBar}>
           <Icon name="x" size={21} />
           <strong id="postTitle" title={title}>
             {title}
           </strong>
-          <span className="postLines" />
+          <span className={styles.postLines} />
           <a href={post.url} target="_blank" rel="noopener noreferrer">
             {en ? 'Open X' : 'Buka X'} ↗
           </a>
@@ -71,9 +71,9 @@ export function PostDialog({ post, title, language, close }) {
             </svg>
           </button>
         </div>
-        <div className="postScroll" tabIndex={0} aria-label={en ? 'Post' : 'Isi postingan'}>
+        <div className={styles.postScroll} tabIndex={0} aria-label={en ? 'Post' : 'Isi postingan'}>
           {!height && (
-            <div className="postWait" role="status">
+            <div className={styles.postWait} role="status">
               <img width="56" height="56" src={asset(logo)} alt="" />
               {height === null ? (
                 en ? (
@@ -95,7 +95,7 @@ export function PostDialog({ post, title, language, close }) {
             <iframe
               ref={frame}
               title={title}
-              className="postWidget"
+              className={styles.postWidget}
               referrerPolicy="no-referrer"
               src={xWidgetUrl + '?' + params}
               height={height ?? 1}
@@ -111,10 +111,10 @@ export function PostDialog({ post, title, language, close }) {
 export default function XPost({ post, title, language, active, onPopup }) {
   const en = language === 'en';
   return (
-    <div className="xp" aria-hidden={!active} inert={!active}>
+    <div className={styles.xp} aria-hidden={!active} inert={!active}>
       <h3>{title}</h3>
       <p>{post.embed.excerpt}</p>
-      <div className="xpActions">
+      <div className={styles.xpActions}>
         <button type="button" aria-haspopup="dialog" onClick={() => onPopup({ post, title })}>
           {en ? 'View post' : 'Lihat postingan'} <span aria-hidden="true">⛶</span>
         </button>

@@ -163,7 +163,7 @@ export async function capture(page, out, lang, theme, checkDialog) {
   await loc('dialog img').evaluate((img) => img.decode());
   await view('x-loading');
   await page.clock.fastForward(15001);
-  await loc('.postWait a').waitFor();
+  await loc('dialog [role=status] a').waitFor();
   // Reopen the mock widget with a controlled response from the iframe.
   const frame = page.frameLocator('dialog iframe');
   async function openFrame(height) {
@@ -183,7 +183,7 @@ export async function capture(page, out, lang, theme, checkDialog) {
   if (width > 960) {
     // Repaint the two-column backdrop after autoplay advances the adjacent slide.
     await openFrame(0);
-    await loc('.postWait a').waitFor();
+    await loc('dialog [role=status] a').waitFor();
   } else {
     await settle();
   }
