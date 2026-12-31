@@ -1,0 +1,33 @@
+@font-face {
+  font-family: Jersey;
+  src: url('/assets/jersey-10-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+
+body {
+  display: grid;
+  min-height: 100svh;
+  margin: 0;
+  place-items: center;
+  text-align: center;
+  background: #17151e;
+  color: #fff9ef;
+  font: 1rem/1.6 monospace;
+}
+
+main {
+  padding: 1rem;
+}
+
+h1 {
+  margin: 0;
+  font: 400 8rem/1 Jersey, monospace;
+}
+
+a {
+  display: inline-block;
+  padding: 0.75rem;
+  background: #ffda70;
+  color: #17151e;
+  box-shadow: 4px 4px #ae6632;
+}
