@@ -37,11 +37,7 @@ export function Header({ language }: { language: Language }) {
         <div className="flex items-center gap-1.5">
           <LanguageToggle language={language} />
           <ThemeToggle label={text.dark} />
-          <MobileMenu
-            links={text.links}
-            label={text.menu}
-            navigationLabel={text.navigation}
-          />
+          <MobileMenu links={text.links} label={text.menu} />
         </div>
       </div>
     </header>

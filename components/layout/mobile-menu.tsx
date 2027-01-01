@@ -1,64 +1,68 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import { Popover } from "radix-ui";
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export function MobileMenu({
   links,
   label,
-  navigationLabel,
 }: {
   links: Record<string, string>;
   label: string;
-  navigationLabel: string;
 }) {
   const navigating = useRef(false);
 
   return (
-    <Popover.Root>
-      <Popover.Trigger asChild>
+    // Non-modal, so the scroll lock cannot interfere with hash navigation.
+    <DropdownMenu modal={false}>
+      <DropdownMenuTrigger asChild>
         <Button
           variant="ghost"
           size="icon"
           aria-label={label}
           className="group tablet:hidden"
         >
-          <Menu size={23} className="group-data-[state=open]:hidden" />
-          <X size={23} className="hidden group-data-[state=open]:block" />
+          <span className="grid *:col-start-1 *:row-start-1 motion-safe:*:transition motion-safe:*:duration-200">
+            <Menu
+              size={23}
+              className="group-data-[state=open]:rotate-90 group-data-[state=open]:opacity-0"
+            />
+            <X
+              size={23}
+              className="-rotate-90 opacity-0 group-data-[state=open]:rotate-0 group-data-[state=open]:opacity-100"
+            />
+          </span>
         </Button>
-      </Popover.Trigger>
-      <Popover.Portal>
-        <Popover.Content
-          align="end"
-          sideOffset={6}
-          collisionPadding={12}
-          onCloseAutoFocus={(event) => {
-            // Let hash navigation keep focus at the destination.
-            if (navigating.current) event.preventDefault();
-            navigating.current = false;
-          }}
-          aria-label={label}
-          className="z-10 w-48 rounded-xl border border-border bg-background p-1.5 shadow-lg tablet:hidden"
-        >
-          <nav aria-label={navigationLabel}>
-            {Object.entries(links).map(([id, name]) => (
-              <Popover.Close key={id} asChild>
-                <a
-                  href={`#${id}`}
-                  onClick={() => {
-                    navigating.current = true;
-                  }}
-                  className="text-link w-full rounded-lg px-3 text-sm font-semibold hover:bg-foreground/5"
-                >
-                  {name}
-                </a>
-              </Popover.Close>
-            ))}
-          </nav>
-        </Popover.Content>
-      </Popover.Portal>
-    </Popover.Root>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        align="end"
+        collisionPadding={12}
+        onCloseAutoFocus={(event) => {
+          // Let hash navigation keep focus at the destination.
+          if (navigating.current) event.preventDefault();
+          navigating.current = false;
+        }}
+        className="w-48 tablet:hidden"
+      >
+        {Object.entries(links).map(([id, name]) => (
+          <DropdownMenuItem
+            key={id}
+            asChild
+            onSelect={() => {
+              navigating.current = true;
+            }}
+          >
+            <a href={`#${id}`}>{name}</a>
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
