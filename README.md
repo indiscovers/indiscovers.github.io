@@ -4,7 +4,7 @@ Jalankan `npm ci` dan `npm run dev` untuk pengembangan. Gunakan `npm run typeche
 
 ## Publikasi
 
-Cloudflare Workers Builds memantau branch `main`. Perintah `npm run build` menghasilkan Worker OpenNext dan aset di `.open-next`. Worker `indiscovers-github-io` melayani https://indiscovers.com. Untuk menguji versi tanpa memindahkan trafik produksi, jalankan `npx wrangler versions upload --preview-alias panorama` setelah build.
+Cloudflare Workers Builds memantau branch `main`. Perintah `npm run build` menghasilkan Worker OpenNext dan aset di `.open-next`. Worker `indiscovers-github-io` melayani https://indiscovers.com. Alamat `workers.dev` dan URL pratinjau dimatikan di `wrangler.json` karena tidak melewati aturan WAF domain. Uji versi baru secara lokal dengan `npm run preview` setelah build.
 
 Setelah rilis, periksa bahasa, tema, thumbnail, PDF Media Kit, dan status HTTP 404. Jika rilis bermasalah, pulihkan versi produksi sebelumnya dari Deployments di Cloudflare. Tag `pre-panorama` menyimpan kode situs sebelum migrasi.
 
