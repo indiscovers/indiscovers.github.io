@@ -20,7 +20,7 @@
       "head_sampling_rate": 1
     }
   },
-  "main": ".open-next/worker.js",
+  "main": "worker.mjs",
   "compatibility_flags": [
     "nodejs_compat",
     "global_fetch_strictly_public"
@@ -34,5 +34,23 @@
       "service": "indiscovers-github-io"
     }
   ],
-  "keep_names": false
+  "keep_names": false,
+  "ratelimits": [
+    {
+      "name": "ACTION_LIMIT",
+      "namespace_id": "73101",
+      "simple": {
+        "limit": 60,
+        "period": 60
+      }
+    },
+    {
+      "name": "READ_LIMIT",
+      "namespace_id": "73102",
+      "simple": {
+        "limit": 300,
+        "period": 60
+      }
+    }
+  ]
 }

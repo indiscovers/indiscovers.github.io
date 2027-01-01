@@ -26,5 +26,6 @@ jobs:
       - name: Install dependencies
         run: npm ci --ignore-scripts
       - run: npm audit --audit-level=high
+      - run: node scripts/traffic-guard.test.mjs
       - run: npm run typecheck
       - run: npm run build

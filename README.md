@@ -11,3 +11,17 @@ Setelah rilis, periksa bahasa, tema, thumbnail, PDF Media Kit, dan status HTTP 4
 ## Konten
 
 Di Pages CMS, pilih branch produksi dan buka Latest Picks. Urutan entri di `content/posts.json` menentukan urutan carousel. Isi judul kedua bahasa dan unggah thumbnail ke `public/uploads`. Teks halaman berada di `content/messages.ts`. Konfigurasi Formspree berada di `config/contact.ts`.
+
+## Operasi produksi
+
+Worker membatasi permintaan per IP per lokasi Cloudflare dalam jendela 60 detik.
+Batas POST adalah 60, sedangkan halaman dan optimasi gambar masing-masing 300.
+Aset yang dilayani langsung oleh Cloudflare dan kiriman langsung ke Formspree
+tidak melewati penghitung ini. Jika ada keluhan HTTP 429 dari jaringan bersama,
+periksa log Worker dan sesuaikan ratelimits di wrangler.json. Jika penghitung
+gagal, Worker meneruskan permintaan dan mencatat peringatan tanpa alamat IP.
+
+Workflow Production health memeriksa halaman, penanda konten dan header setiap
+jam. Jalankan ulang dari Actions setelah pemulihan. Jika rilis merusak situs,
+pulihkan deployment sebelumnya di Cloudflare, lalu revert commit terkait di
+GitHub agar build berikutnya tidak menerbitkan kembali perubahan yang rusak.
