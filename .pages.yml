@@ -13,7 +13,7 @@ content:
         label: Tampilkan di carousel
         type: boolean
         default: true
-        description: Urutan di daftar ini menentukan urutan kartu di website.
+        description: Entri terakhir yang aktif tampil pertama di website. Tambahkan konten baru di akhir daftar.
       - name: platform
         label: Platform
         type: select

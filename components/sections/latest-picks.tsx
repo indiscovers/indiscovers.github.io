@@ -7,7 +7,7 @@ const picks: Post[] = entries;
 
 export function LatestPicks({ language }: { language: Language }) {
   const text = messages[language];
-  const posts = picks.filter((post) => post.visible);
+  const posts = picks.filter((post) => post.visible).reverse();
   return (
     <section
       id="konten"

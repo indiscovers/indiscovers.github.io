@@ -10,7 +10,7 @@ Setelah rilis, periksa bahasa, tema, thumbnail, PDF Media Kit, dan status HTTP 4
 
 ## Konten
 
-Di Pages CMS, pilih branch produksi dan buka Latest Picks. Urutan entri di `content/posts.json` menentukan urutan carousel. Isi judul kedua bahasa dan unggah thumbnail ke `public/uploads`. Teks halaman berada di `content/messages.ts`. Konfigurasi Formspree berada di `config/contact.ts`.
+Di Pages CMS, pilih branch produksi dan buka Latest Picks. Tambahkan entri baru di akhir daftar. Carousel menampilkan entri aktif dari bawah ke atas, sehingga entri baru langsung tampil pertama. Isi judul kedua bahasa dan unggah thumbnail ke `public/uploads`. Teks halaman berada di `content/messages.ts`. Konfigurasi Formspree berada di `config/contact.ts`.
 
 ## Operasi produksi
 
