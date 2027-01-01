@@ -41,6 +41,7 @@ export function ContactForm({ text }: { text: Messages["contact"] }) {
   }
   return (
     <form
+      method="post"
       onSubmit={send}
       aria-busy={pending}
       onChange={() => setStatus(null)}
