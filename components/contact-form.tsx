@@ -3,11 +3,10 @@ import { useState, type FormEvent } from "react";
 import { useSubmit } from "@formspree/react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { formId, maxMessage } from "@/config/contact";
 import type { Messages } from "@/content/messages";
-
-const field =
-  "mt-1.5 block w-full rounded-[5px] border border-foreground/80 bg-white/20 px-4 py-3 text-base font-medium shadow-inner placeholder:text-foreground/55 dark:bg-white/5";
 
 export function ContactForm({ text }: { text: Messages["contact"] }) {
   const submit = useSubmit(formId);
@@ -50,8 +49,8 @@ export function ContactForm({ text }: { text: Messages["contact"] }) {
       <input type="hidden" name="_gotcha" />
       <label>
         {text.name}
-        <input
-          className={field}
+        <Input
+          className="mt-1.5"
           name="name"
           autoComplete="name"
           required
@@ -63,8 +62,8 @@ export function ContactForm({ text }: { text: Messages["contact"] }) {
       </label>
       <label>
         {text.email}
-        <input
-          className={field}
+        <Input
+          className="mt-1.5"
           name="email"
           type="email"
           autoComplete="email"
@@ -81,10 +80,10 @@ export function ContactForm({ text }: { text: Messages["contact"] }) {
             {message.length} / {maxMessage}
           </span>
         </div>
-        <textarea
+        <Textarea
           id="message"
           name="message"
-          className={`${field} min-h-36 resize-y`}
+          className="mt-1.5"
           aria-describedby="message-count"
           value={message}
           onChange={(event) => setMessage(event.target.value)}
