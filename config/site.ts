@@ -2,7 +2,7 @@ export const site = {
   name: "Indiscovers",
   wordmark: "indiscovers.",
   logo: "/logo.png",
-  mediaKit: "/Indiscovers-Media-Kit.pdf",
+  mediaKit: "/assets/Indiscovers-Media-Kit.pdf",
 };
 
 export const profiles = [

@@ -1,0 +1,13 @@
+# Indiscovers Panorama
+
+Jalankan `npm ci` dan `npm run dev` untuk pengembangan. Gunakan `npm run typecheck`, `npm run build`, lalu `npm run preview` untuk menguji Worker lokal.
+
+## Publikasi
+
+Cloudflare Workers Builds memantau branch `main`. Perintah `npm run build` menghasilkan Worker OpenNext dan aset di `.open-next`. Worker `indiscovers-github-io` melayani https://indiscovers.com. Untuk menguji versi tanpa memindahkan trafik produksi, jalankan `npx wrangler versions upload --preview-alias panorama` setelah build.
+
+Setelah rilis, periksa bahasa, tema, thumbnail, PDF Media Kit, dan status HTTP 404. Jika rilis bermasalah, pulihkan versi produksi sebelumnya dari Deployments di Cloudflare. Tag `pre-panorama` menyimpan kode situs sebelum migrasi.
+
+## Konten
+
+Di Pages CMS, pilih branch produksi dan buka Latest Picks. Urutan entri di `content/posts.json` menentukan urutan carousel. Isi judul kedua bahasa dan unggah thumbnail ke `public/uploads`. Teks halaman berada di `content/messages.ts`. Konfigurasi Formspree berada di `config/contact.ts`.
