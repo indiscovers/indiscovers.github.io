@@ -3,116 +3,52 @@ media:
   output: /uploads
 
 content:
-  - name: descriptions
-    label: Deskripsi Website
+  - name: latest-picks
+    label: Latest Picks
     type: file
-    path: src/content/descriptions.json
+    path: content/posts.json
+    list: true
     fields:
-      - name: id
-        label: Bahasa Indonesia
+      - name: visible
+        label: Tampilkan di carousel
+        type: boolean
+        default: true
+        description: Urutan di daftar ini menentukan urutan kartu di website.
+      - name: platform
+        label: Platform
+        type: select
+        required: true
+        options:
+          values: [TikTok, X]
+      - name: title
+        label: Judul
         type: object
         required: true
         fields:
-          - name: intro
-            label: Banner
-            type: text
+          - name: id
+            label: Bahasa Indonesia
+            type: string
             required: true
-          - name: aboutText
-            label: Tentang
-            type: text
+          - name: en
+            label: Bahasa Inggris
+            type: string
             required: true
-          - name: contactText
-            label: Kontak
-            type: text
-            required: true
-      - name: en
-        label: Bahasa Inggris
-        type: object
+      - name: url
+        label: Tautan unggahan
+        type: string
         required: true
-        fields:
-          - name: intro
-            label: Banner
-            type: text
-            required: true
-          - name: aboutText
-            label: Tentang
-            type: text
-            required: true
-          - name: contactText
-            label: Kontak
-            type: text
-            required: true
-  - name: tiktok
-    label: Konten terbaru · TikTok
-    type: file
-    path: src/content/tiktok.json
-    fields:
-      - name: posts
-        label: Daftar konten
-        description: Maksimal 3 konten. Letakkan yang terbaru di atas. Konten tersembunyi tetap memakai satu slot.
-        type: object
-        list:
-          max: 3
-          collapsible:
-            collapsed: true
-            summary: '{index} · {fields.title}'
-        fields:
-          - name: visible
-            label: Tampilkan di website
-            type: boolean
-          - name: title
-            label: Judul Indonesia
-            type: string
-            required: true
-          - name: titleEn
-            label: Judul Inggris (opsional)
-            type: string
-            description: Kosongkan untuk memakai judul Indonesia.
-          - name: url
-            label: Tautan konten TikTok Indiscovers
-            type: string
-            required: true
-            pattern: '^https://(?:(?:www\.|m\.)?tiktok\.com/(?:@indiscoverss/(?:video|photo)/[0-9]+|t/[A-Za-z0-9]+)|(?:vm|vt)\.tiktok\.com/[A-Za-z0-9]+)/?(?:[?#].*)?$'
-          - name: image
-            label: Thumbnail (opsional)
-            type: image
-            description: Gunakan gambar vertikal 9:16, misalnya 1080 × 1920 px.
-  - name: x
-    label: Konten terbaru · X
-    type: file
-    path: src/content/x.json
-    fields:
-      - name: posts
-        label: Daftar konten
-        description: Maksimal 3 konten. Letakkan yang terbaru di atas. Konten tersembunyi tetap memakai satu slot.
-        type: object
-        list:
-          max: 3
-          collapsible:
-            collapsed: true
-            summary: '{index} · {fields.title}'
-        fields:
-          - name: visible
-            label: Tampilkan di website
-            type: boolean
-          - name: title
-            label: Judul Indonesia
-            type: string
-            required: true
-          - name: titleEn
-            label: Judul Inggris (opsional)
-            type: string
-            description: Kosongkan untuk memakai judul Indonesia.
-          - name: url
-            label: Tautan postingan X Indiscovers
-            type: string
-            required: true
-            pattern: '^https://(?:www\.)?(?:x|twitter)\.com/(?:indiscovers|i(?:/web)?)/status/[0-9]+/?(?:[?#].*)?$'
-          - name: image
-            label: Thumbnail (opsional)
-            type: image
-            description: Gunakan gambar horizontal 16:9, misalnya 1920 × 1080 px.
-          - name: embed
-            label: Kode embed X (opsional)
-            type: text
-            description: Tempel kode lengkap dari X Publish untuk postingan yang sama dengan tautan di atas. Kosongkan untuk kartu manual.
+        pattern: '^https://(?:(?:(?:www\.|m\.)?tiktok\.com/(?:@indiscoverss/(?:video|photo)/[0-9]+|t/[A-Za-z0-9]+)|(?:vm|vt)\.tiktok\.com/[A-Za-z0-9]+)|(?:www\.)?(?:x|twitter)\.com/(?:indiscovers|i(?:/web)?)/status/[0-9]+)/?(?:[?#].*)?$'
+      - name: image
+        label: Thumbnail
+        type: image
+        required: true
+        description: Gunakan sampul vertikal rasio 4:5.
+      - name: position
+        label: Posisi vertikal thumbnail (%)
+        type: number
+        required: true
+        default: 50
+        description: 0 untuk bagian atas, 50 untuk tengah, 100 untuk bawah.
+        options:
+          min: 0
+          max: 100

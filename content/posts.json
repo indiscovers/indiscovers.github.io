@@ -1,0 +1,68 @@
+[
+  {
+    "visible": true,
+    "platform": "TikTok",
+    "title": {
+      "id": "Jadi bartender bareng teman di The Barkeeper",
+      "en": "Tend bar with friends in The Barkeeper"
+    },
+    "url": "https://www.tiktok.com/@indiscoverss/video/7724845389093833985",
+    "image": "/uploads/video-4.png",
+    "position": 38
+  },
+  {
+    "visible": true,
+    "platform": "TikTok",
+    "title": {
+      "id": "Fear Not: Christmas Night, horor gratis di Steam",
+      "en": "Fear Not: Christmas Night is free on Steam"
+    },
+    "url": "https://www.tiktok.com/@indiscoverss/video/7722613570835467541",
+    "image": "/uploads/video-3.png",
+    "position": 38
+  },
+  {
+    "visible": true,
+    "platform": "TikTok",
+    "title": {
+      "id": "Alone at School Christmas! Horor saat liburan",
+      "en": "Holiday horror in Alone at School Christmas!"
+    },
+    "url": "https://www.tiktok.com/@indiscoverss/video/7722298754392526100",
+    "image": "/uploads/video-2.png",
+    "position": 8
+  },
+  {
+    "visible": true,
+    "platform": "X",
+    "title": {
+      "id": "Main Hogwarts Legacy bareng lewat mod multiplayer",
+      "en": "Play Hogwarts Legacy with friends using a multiplayer mod"
+    },
+    "url": "https://x.com/indiscovers/status/2135287179572326453",
+    "image": "/uploads/hogwarts-legacy.jpg",
+    "position": 50
+  },
+  {
+    "visible": true,
+    "platform": "X",
+    "title": {
+      "id": "ReStory kini hadir di ponsel",
+      "en": "ReStory is now on mobile"
+    },
+    "url": "https://x.com/indiscovers/status/2135283686883131518",
+    "image": "/uploads/restory.jpg",
+    "position": 50
+  },
+  {
+    "visible": true,
+    "platform": "X",
+    "title": {
+      "id": "REPLACED sudah bisa dimainkan di Android",
+      "en": "REPLACED is now available on Android"
+    },
+    "url": "https://x.com/indiscovers/status/2131941306893222154",
+    "image": "/uploads/replaced.jpg",
+    "position": 50
+  }
+]
