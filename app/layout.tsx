@@ -8,8 +8,25 @@ import { messages } from "@/content/messages";
 import { getLanguage } from "@/lib/language";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { title, description } = messages[await getLanguage()];
-  return { title, description, icons: { icon: site.logo } };
+  const language = await getLanguage();
+  const { title, description } = messages[language];
+  return {
+    title,
+    description,
+    icons: { icon: site.logo },
+    metadataBase: new URL("https://indiscovers.com"),
+    alternates: { canonical: "/" },
+    openGraph: {
+      type: "website",
+      siteName: site.name,
+      url: "/",
+      locale: language === "id" ? "id_ID" : "en_US",
+      title,
+      description,
+      images: [site.logo],
+    },
+    twitter: { card: "summary", creator: "@indiscovers" },
+  };
 }
 
 export default async function RootLayout({

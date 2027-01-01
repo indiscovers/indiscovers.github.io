@@ -12,6 +12,7 @@ export const messages = {
     intro:
       "Aku berbagi temuan game indie, mod unik, dan kabar gaming di TikTok dan X.",
     action: "Lihat konten",
+    skip: "Lewati navigasi",
     latest: "Pilihan terbaru.",
     emptyPicks: "Belum ada konten yang ditampilkan.",
     carousel: "Karosel",
@@ -55,6 +56,7 @@ export const messages = {
     intro:
       "I share indie game finds, unique mods, and gaming news on TikTok and X.",
     action: "View content",
+    skip: "Skip to main content",
     latest: "Latest picks.",
     emptyPicks: "No picks to show yet.",
     carousel: "Carousel",

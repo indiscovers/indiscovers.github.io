@@ -13,10 +13,12 @@ export type Post = {
 
 export function PickCard({
   post,
+  isFirst,
   language,
   readLabel,
 }: {
   post: Post;
+  isFirst: boolean;
   language: Language;
   readLabel: string;
 }) {
@@ -32,6 +34,8 @@ export function PickCard({
       <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-navy">
         <Image
           src={post.image}
+          loading={isFirst ? "eager" : "lazy"}
+          fetchPriority={isFirst ? "high" : "auto"}
           fill
           alt=""
           draggable={false}

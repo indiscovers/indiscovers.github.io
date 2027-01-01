@@ -34,6 +34,7 @@ export function LatestPicks({ language }: { language: Language }) {
             <PickCard
               key={`${post.url}-${index}`}
               post={post}
+              isFirst={index === 0}
               language={language}
               readLabel={text.read}
             />
